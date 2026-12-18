@@ -7,6 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/lamejs@1.2.1/lame.min.js" defer></script>
   <style>
     :root {
       --bg-void: #0f1011;
@@ -87,6 +88,13 @@
       flex-wrap: wrap;
     }
 
+    .toolbar-sep {
+      width: 1px;
+      height: 18px;
+      background: #2f3237;
+      margin: 0 3px;
+    }
+
     .hw-btn {
       appearance: none;
       font-family: var(--sans);
@@ -94,10 +102,10 @@
       color: var(--text-main);
       border: 1px solid var(--bevel-dark);
       box-shadow: inset 0 1px 0 #484c52;
-      padding: 6px 12px;
+      padding: 6px 11px;
       font-size: 11px;
       font-weight: 600;
-      letter-spacing: 1.2px;
+      letter-spacing: 1.1px;
       text-transform: uppercase;
       cursor: pointer;
       display: inline-flex;
@@ -105,6 +113,7 @@
       gap: 6px;
       border-radius: 1px;
       transition: background 0.08s;
+      font-variant-numeric: tabular-nums;
     }
     .hw-btn:hover:not(:disabled) {
       background: linear-gradient(180deg, #3e4247 0%, #303338 100%);
@@ -122,6 +131,9 @@
       height: 6px;
       background: #3e4248;
       border: 1px solid #121315;
+    }
+    .hw-btn .led-round {
+      border-radius: 50%;
     }
     .hw-btn.active-lit {
       background: linear-gradient(180deg, #3e4247 0%, #2d3034 100%);
@@ -141,9 +153,29 @@
       background: var(--mono-silver);
       box-shadow: 0 0 6px rgba(200, 205, 211, 0.8);
     }
+    .hw-btn.active-rec {
+      background: linear-gradient(180deg, #43474d 0%, #2e3136 100%);
+      color: #ffffff;
+      box-shadow: inset 0 1px 0 #666c75, 0 0 8px rgba(244, 246, 248, 0.16);
+    }
+    .hw-btn.active-rec .led {
+      background: #ffffff;
+      box-shadow: 0 0 8px rgba(255, 255, 255, 0.95);
+      animation: recPulse 0.9s ease-in-out infinite;
+    }
+    @keyframes recPulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.3; }
+    }
     .hw-btn-compact {
       padding: 2px 7px;
       font-size: 9px;
+    }
+    .hw-btn-export {
+      padding: 6px 9px;
+      font-family: var(--num);
+      font-size: 10px;
+      letter-spacing: 0.9px;
     }
 
     input[type="file"] { display: none; }
@@ -175,7 +207,7 @@
       font-weight: 500;
       letter-spacing: 0.8px;
       color: var(--mono-silver);
-      max-width: 240px;
+      max-width: 220px;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -281,25 +313,30 @@
     .mode-strip {
       display: flex;
       align-items: center;
+      justify-content: space-between;
+      gap: 8px;
       padding: 8px 10px;
       background: #1f2124;
       border-bottom: 1px solid var(--bevel-dark);
       box-shadow: inset 0 1px 0 #313439;
     }
 
-    /* WASD 샘플러 패드 */
+    /* 8패드 샘플러 (Q W E R / A S D F) */
     .pad-area {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
+      gap: 14px;
       padding: 12px 14px;
       background: var(--panel-alt);
       border-bottom: 1px solid var(--bevel-dark);
     }
 
     .dpad-housing {
+      flex: 1;
+      min-width: 310px;
+      max-width: 520px;
       background: #18191c;
       border: 1px solid #0d0e10;
       box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.7), 0 1px 0 #33363b;
@@ -307,8 +344,8 @@
     }
     .dpad-grid {
       display: grid;
-      grid-template-columns: repeat(3, 90px);
-      grid-template-rows: repeat(2, 72px);
+      grid-template-columns: repeat(4, minmax(68px, 1fr));
+      grid-template-rows: repeat(2, 68px);
       gap: 6px;
     }
     .pad {
@@ -339,7 +376,7 @@
     }
     .pad .key-cap {
       font-family: var(--sans);
-      font-size: 17px;
+      font-size: 16px;
       font-weight: 700;
       letter-spacing: 1px;
       color: #d6dade;
@@ -365,17 +402,12 @@
     }
     .pad.playing .key-cap { color: #ffffff; }
 
-    .pad-w { grid-column: 2; grid-row: 1; --pad-color: var(--mono-bright); }
-    .pad-a { grid-column: 1; grid-row: 2; --pad-color: var(--mono-silver); }
-    .pad-s { grid-column: 2; grid-row: 2; --pad-color: var(--mono-steel); }
-    .pad-d { grid-column: 3; grid-row: 2; --pad-color: var(--mono-stone); }
-
     .choke-switch {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 18px;
-      min-width: 160px;
+      min-width: 146px;
       padding: 8px 12px;
       background: #191b1e;
       border: 1px solid #101113;
@@ -517,9 +549,7 @@
       box-shadow: inset 0 1px 0 #373a40;
       padding: 10px 12px 12px;
     }
-    .fx-unit:last-child {
-      border-bottom: none;
-    }
+    .fx-unit:last-child { border-bottom: none; }
     .fx-unit.bypassed { opacity: 0.45; }
     .fx-unit-head {
       display: flex;
@@ -535,9 +565,7 @@
       gap: 7px;
       cursor: pointer;
     }
-    .fx-title-wrap.static {
-      cursor: default;
-    }
+    .fx-title-wrap.static { cursor: default; }
     .fx-power {
       width: 8px;
       height: 8px;
@@ -626,9 +654,7 @@
       cursor: text;
       transition: border-color 0.1s;
     }
-    .knob-val:hover {
-      border-color: #5c616a;
-    }
+    .knob-val:hover { border-color: #5c616a; }
 
     /* 피치 옆 BPM 모듈 */
     .master-row {
@@ -721,9 +747,7 @@
       cursor: text;
       transition: border-color 0.1s;
     }
-    .bpm-readout:hover {
-      border-color: #686e78;
-    }
+    .bpm-readout:hover { border-color: #686e78; }
     .bpm-readout.empty {
       color: #5d626a;
       cursor: default;
@@ -820,9 +844,13 @@
       <div class="transport-group">
         <label class="hw-btn" for="fileInput">▲ LOAD MP3</label>
         <input type="file" id="fileInput" accept="audio/*" />
-        <button id="btnPlayPause" class="hw-btn" disabled><span class="led"></span>PLAY</button>
+        <button id="btnPlayPause" class="hw-btn" disabled><span class="led"></span><span id="playBtnText">PLAY</span></button>
         <button id="btnStop" class="hw-btn" disabled>■ STOP</button>
-        <button id="btnAutoSlice" class="hw-btn" disabled>AUTO 4-SLICE</button>
+        <button id="btnRecord" class="hw-btn"><span class="led led-round"></span><span id="recBtnText">REC</span></button>
+        <button id="btnExportWav" class="hw-btn hw-btn-export" disabled>WAV</button>
+        <button id="btnExportMp3" class="hw-btn hw-btn-export" disabled>MP3</button>
+        <span class="toolbar-sep"></span>
+        <button id="btnAutoSlice" class="hw-btn" disabled>AUTO 8-SLICE</button>
       </div>
 
       <div class="lcd-readout">
@@ -877,30 +905,13 @@
           </div>
         </div>
 
-        <!-- 03. WASD 샘플러 패드 -->
+        <!-- 03. 8패드 샘플러 (Q W E R / A S D F) -->
         <div class="section-header">
-          <span>03 // WASD SAMPLER PADS</span>
+          <span>03 // SAMPLER PADS</span>
         </div>
         <div class="pad-area">
           <div class="dpad-housing">
-            <div class="dpad-grid">
-              <div class="pad pad-w" data-key="KeyW">
-                <div class="key-cap">W</div>
-                <div class="cue-time" id="cue-KeyW">--:--.--</div>
-              </div>
-              <div class="pad pad-a" data-key="KeyA">
-                <div class="key-cap">A</div>
-                <div class="cue-time" id="cue-KeyA">--:--.--</div>
-              </div>
-              <div class="pad pad-s" data-key="KeyS">
-                <div class="key-cap">S</div>
-                <div class="cue-time" id="cue-KeyS">--:--.--</div>
-              </div>
-              <div class="pad pad-d" data-key="KeyD">
-                <div class="key-cap">D</div>
-                <div class="cue-time" id="cue-KeyD">--:--.--</div>
-              </div>
-            </div>
+            <div class="dpad-grid" id="samplerPadGrid"></div>
           </div>
 
           <label class="choke-switch">
@@ -1122,42 +1133,66 @@
 (() => {
   'use strict';
 
+  /* =========================================================================
+   * 1. CONSTANTS & CONFIGURATION
+   * ========================================================================= */
   const $ = (id) => document.getElementById(id);
 
-  // ====== 상태 ======
-  let audioCtx = null;
-  let audioBuffer = null;
-  let noiseBuffer = null;
-  let snareRoomBuffer = null;
-  let mode = 'SET';
-  let playbackRate = 1.0;
-  let loadSeq = 0;
+  const PADS = [
+    { code: 'KeyQ', label: 'Q', color: '#f4f6f8' },
+    { code: 'KeyW', label: 'W', color: '#dfe3e8' },
+    { code: 'KeyE', label: 'E', color: '#c8cdd3' },
+    { code: 'KeyR', label: 'R', color: '#b2b8c0' },
+    { code: 'KeyA', label: 'A', color: '#e6e3dc' },
+    { code: 'KeyS', label: 'S', color: '#d0cdc4' },
+    { code: 'KeyD', label: 'D', color: '#a8aeb6' },
+    { code: 'KeyF', label: 'F', color: '#9197a0' }
+  ];
+  const PAD_MAP = Object.fromEntries(PADS.map(p => [p.code, p]));
 
-  let hasDetectedBpm = false;
-  let baseBPM = 120.0;
-  let currentBPM = 120.0;
-
-  let activeSources = [];
-  let isPlaying = false;
-  let playheadPos = 0;
-  let lastFrameTime = performance.now();
-  let isScrubbingWave = false;
-
-  let drumToFx = false;
-  let drumVolume = 0.90;
-  let drumGrit = 0.50;
-  let lastGritKey = 0.50;
-  let activeHiHatStopper = null;
-  let activeKickStopper = null;
-  let activeSnareStopper = null;
-
-  const fxEnabled = {
-    filter: true,
-    reverb: true,
-    delay: true,
-    distortion: true
+  const DRUM_KEY_MAP = {
+    Digit7: 'hihat', Numpad7: 'hihat',
+    Digit8: 'kick',  Numpad8: 'kick',
+    Digit9: 'snare', Numpad9: 'snare',
+    Digit0: 'perc',  Numpad0: 'perc'
+  };
+  const DRUM_NAMES = {
+    hihat: '7: AMEN HAT',
+    kick:  '8: SUB KICK',
+    snare: '9: AMEN SNARE',
+    perc:  '0: FM PERC'
   };
 
+  const MPEG_RATES = new Set([8000, 11025, 12000, 16000, 22050, 24000, 32000, 44100, 48000]);
+  const PEAK_BINS = 64;
+  const LOG_MIN_FREQ = Math.log(60);
+  const LOG_MAX_FREQ = Math.log(20000);
+
+  /* =========================================================================
+   * 2. APPLICATION STATE & DOM CACHE
+   * ========================================================================= */
+  const state = {
+    mode: 'SET',
+    playbackRate: 1.0,
+    isPlaying: false,
+    playheadPos: 0,
+    lastFrameTime: performance.now(),
+    isScrubbingWave: false,
+    loadSeq: 0,
+    hasDetectedBpm: false,
+    baseBPM: 120.0,
+    currentBPM: 120.0,
+    drumToFx: false,
+    drumVolume: 0.90,
+    drumGrit: 0.50,
+    lastGritKey: 0.50,
+    lastDistortionKey: 'off',
+    lastReverbSize: 2.2,
+    isExporting: false,
+    recBusy: false
+  };
+
+  const fxEnabled = { filter: true, reverb: true, delay: true, distortion: true };
   const fxState = {
     filterType: 'lowpass',
     filterFreqNorm: 1.0,
@@ -1172,49 +1207,17 @@
     volume: 0.85
   };
 
-  let lastDistortionKey = 'off';
-  let lastReverbSize = 2.2;
+  const cuePoints = Object.fromEntries(PADS.map(p => [p.code, null]));
 
-  const cuePoints = { KeyW: null, KeyA: null, KeyS: null, KeyD: null };
-  const cueColors = { KeyW: '#f4f6f8', KeyA: '#c8cdd3', KeyS: '#9ca2aa', KeyD: '#dad7d0' };
-  const cueLabels = { KeyW: 'W', KeyA: 'A', KeyS: 'S', KeyD: 'D' };
-  const cueKeys = Object.keys(cuePoints);
-
-  const drumKeyMap = {
-    Digit7: 'hihat', Numpad7: 'hihat',
-    Digit8: 'kick',  Numpad8: 'kick',
-    Digit9: 'snare', Numpad9: 'snare',
-    Digit0: 'perc',  Numpad0: 'perc'
-  };
-  const drumDisplayNames = {
-    hihat: '7: AMEN HAT',
-    kick:  '8: SUB KICK',
-    snare: '9: AMEN SNARE',
-    perc:  '0: FM PERC'
-  };
-
-  // Web Audio 노드
-  let inputGain, filterNode, distortionNode, dryGain;
-  let delayNode, delayFeedback, delayWetGain;
-  let reverbNode, reverbWetGain;
-  let drumPreGain, drumGritNode, drumComp, drumBus;
-  let masterGain, analyser;
-  let subKickCurve = null;
-  let snareSnapCurve = null;
-  let freqData = null;
-  let timeData = null;
-
-  // 시각화 캐시
-  let wavePeaks = [];
-  const PEAK_BINS = 64;
-  const peakHold = new Float32Array(PEAK_BINS);
-  let meterPeakHold = 0;
-
-  // DOM 참조 캐시
   const dom = {
     fileInput: $('fileInput'),
     btnPlayPause: $('btnPlayPause'),
+    playBtnText: $('playBtnText'),
     btnStop: $('btnStop'),
+    btnRecord: $('btnRecord'),
+    recBtnText: $('recBtnText'),
+    btnExportWav: $('btnExportWav'),
+    btnExportMp3: $('btnExportMp3'),
     btnAutoSlice: $('btnAutoSlice'),
     btnModeSet: $('btnModeSet'),
     btnModePlay: $('btnModePlay'),
@@ -1230,6 +1233,7 @@
     durationDisplay: $('durationDisplay'),
     filterTypeSelect: $('filterType'),
     nudgeStepSelect: $('nudgeStepSelect'),
+    samplerPadGrid: $('samplerPadGrid'),
     valBpm: $('val-bpm'),
     bpmBaseLabel: $('bpmBaseLabel'),
     bpmSlider: $('bpmSlider'),
@@ -1252,102 +1256,100 @@
     waveCanvas: $('waveformCanvas')
   };
 
+  // 8패드 DOM 생성 (단일 설정 배열 기반)
   const padEls = {};
   const cueEls = {};
-  cueKeys.forEach(k => {
-    padEls[k] = document.querySelector(`.pad[data-key="${k}"]`);
-    cueEls[k] = $(`cue-${k}`);
-  });
+  {
+    const frag = document.createDocumentFragment();
+    for (const p of PADS) {
+      const pad = document.createElement('div');
+      pad.className = 'pad';
+      pad.dataset.key = p.code;
+      pad.style.setProperty('--pad-color', p.color);
+
+      const cap = document.createElement('div');
+      cap.className = 'key-cap';
+      cap.textContent = p.label;
+
+      const cue = document.createElement('div');
+      cue.className = 'cue-time';
+      cue.textContent = '--:--.--';
+
+      pad.append(cap, cue);
+      frag.appendChild(pad);
+      padEls[p.code] = pad;
+      cueEls[p.code] = cue;
+    }
+    dom.samplerPadGrid.appendChild(frag);
+  }
 
   const drumPadEls = {};
   document.querySelectorAll('.drum-pad').forEach(el => {
     drumPadEls[el.dataset.drum] = el;
   });
 
-  const visCtx = dom.visCanvas.getContext('2d');
-  const meterCtx = dom.meterCanvas.getContext('2d');
-  const waveCtx = dom.waveCanvas.getContext('2d');
-  const waveCacheCanvas = document.createElement('canvas');
-  const waveCacheCtx = waveCacheCanvas.getContext('2d');
-  let waveCacheDirty = true;
+  /* =========================================================================
+   * 3. PURE UTILITIES
+   * ========================================================================= */
+  const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
 
-  const canvasSizes = {
-    vis: { w: 0, h: 0 },
-    meter: { w: 0, h: 0 },
-    wave: { w: 0, h: 0 }
-  };
-
-  // ====== HiDPI 리사이즈 & 오프스크린 파형 캐시 ======
-  function resizeCanvases() {
-    const dpr = window.devicePixelRatio || 1;
-    const entries = [
-      ['vis', dom.visCanvas],
-      ['meter', dom.meterCanvas],
-      ['wave', dom.waveCanvas]
-    ];
-    for (const [key, canvas] of entries) {
-      const rect = canvas.getBoundingClientRect();
-      if (rect.width > 0 && rect.height > 0) {
-        canvasSizes[key].w = rect.width;
-        canvasSizes[key].h = rect.height;
-        canvas.width = Math.round(rect.width * dpr);
-        canvas.height = Math.round(rect.height * dpr);
-        canvas.getContext('2d').setTransform(dpr, 0, 0, dpr, 0, 0);
-      }
-    }
-    waveCacheDirty = true;
-  }
-  window.addEventListener('resize', resizeCanvases);
-  resizeCanvases();
-
-  function drawGrid(ctx, w, h, cols, rows) {
-    ctx.strokeStyle = 'rgba(220, 226, 234, 0.06)';
-    ctx.lineWidth = 1;
-    ctx.beginPath();
-    for (let i = 1; i < cols; i++) {
-      const x = Math.round((w / cols) * i) + 0.5;
-      ctx.moveTo(x, 0);
-      ctx.lineTo(x, h);
-    }
-    for (let j = 1; j < rows; j++) {
-      const y = Math.round((h / rows) * j) + 0.5;
-      ctx.moveTo(0, y);
-      ctx.lineTo(w, y);
-    }
-    ctx.stroke();
+  function formatTime(sec) {
+    const safe = Math.max(0, sec);
+    const m = Math.floor(safe / 60);
+    const s = Math.floor(safe % 60);
+    const cs = Math.floor((safe % 1) * 100);
+    return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}.${String(cs).padStart(2, '0')}`;
   }
 
-  function rebuildWaveCache() {
-    const { w, h } = canvasSizes.wave;
-    if (w <= 0 || h <= 0) return;
-    const dpr = window.devicePixelRatio || 1;
-    waveCacheCanvas.width = Math.round(w * dpr);
-    waveCacheCanvas.height = Math.round(h * dpr);
-    waveCacheCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
-    waveCacheCtx.fillStyle = '#0c0d0e';
-    waveCacheCtx.fillRect(0, 0, w, h);
-    drawGrid(waveCacheCtx, w, h, 8, 4);
-
-    waveCacheCtx.strokeStyle = 'rgba(220, 226, 234, 0.14)';
-    waveCacheCtx.beginPath();
-    waveCacheCtx.moveTo(0, Math.round(h / 2) + 0.5);
-    waveCacheCtx.lineTo(w, Math.round(h / 2) + 0.5);
-    waveCacheCtx.stroke();
-
-    if (audioBuffer && wavePeaks.length > 0) {
-      const stepX = w / wavePeaks.length;
-      const barW = Math.max(1, stepX - 0.3);
-      waveCacheCtx.fillStyle = '#737982';
-      for (let i = 0; i < wavePeaks.length; i++) {
-        const amp = wavePeaks[i] * (h * 0.86);
-        waveCacheCtx.fillRect(i * stepX, (h - amp) / 2, barW, amp);
-      }
-    }
-    waveCacheDirty = false;
+  function formatShortTime(sec) {
+    const safe = Math.max(0, Math.floor(sec));
+    const m = Math.floor(safe / 60);
+    const s = safe % 60;
+    return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
   }
 
-  // ====== 인라인 숫자 직접 입력 ======
+  function formatBpm(v) {
+    return Math.abs(v * 10 - Math.round(v * 10)) > 0.009 ? v.toFixed(2) : v.toFixed(1);
+  }
+
+  function formatRate(v) {
+    return Math.abs(v * 100 - Math.round(v * 100)) > 0.0009 ? `${v.toFixed(3)}x` : `${v.toFixed(2)}x`;
+  }
+
+  function normToFreq(n) {
+    return Math.exp(LOG_MIN_FREQ + n * (LOG_MAX_FREQ - LOG_MIN_FREQ));
+  }
+
+  function freqToNorm(freq) {
+    return (Math.log(clamp(freq, 60, 20000)) - LOG_MIN_FREQ) / (LOG_MAX_FREQ - LOG_MIN_FREQ);
+  }
+
+  function flashElement(el, className, durationMs) {
+    if (!el) return;
+    el.classList.remove(className);
+    void el.offsetWidth;
+    el.classList.add(className);
+    clearTimeout(el._flashTimer);
+    el._flashTimer = setTimeout(() => el.classList.remove(className), durationMs);
+  }
+
+  function makeTimestampFilename(ext) {
+    const d = new Date();
+    const pad = (n) => String(n).padStart(2, '0');
+    return `prime-sampler-${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}-${pad(d.getHours())}${pad(d.getMinutes())}${pad(d.getSeconds())}.${ext}`;
+  }
+
+  function triggerDownload(blob, filename) {
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 10000);
+  }
+
   function attachInlineNumberEdit(el, getCurrentNumber, onCommit, canEdit = () => true) {
     el.addEventListener('dblclick', (e) => {
       e.stopPropagation();
@@ -1389,123 +1391,61 @@
           finish(false);
         }
       });
-
       input.addEventListener('blur', () => finish(true));
     });
   }
 
-  // ====== BPM 포맷 & 동기화 ======
-  function formatBpm(v) {
-    return Math.abs(v * 10 - Math.round(v * 10)) > 0.009 ? v.toFixed(2) : v.toFixed(1);
-  }
-
-  function formatRate(v) {
-    return Math.abs(v * 100 - Math.round(v * 100)) > 0.0009 ? `${v.toFixed(3)}x` : `${v.toFixed(2)}x`;
-  }
-
-  function formatTime(sec) {
-    const safe = Math.max(0, sec);
-    const m = Math.floor(safe / 60);
-    const s = Math.floor(safe % 60);
-    const cs = Math.floor((safe % 1) * 100);
-    return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}.${String(cs).padStart(2, '0')}`;
-  }
-
-  function syncBpmUI() {
-    if (!hasDetectedBpm) {
-      dom.valBpm.textContent = '---.-';
-      dom.valBpm.classList.add('empty');
-      dom.bpmBaseLabel.textContent = '---.-';
-      dom.bpmSlider.disabled = true;
-      dom.btnBpmHalf.disabled = true;
-      dom.btnBpmDouble.disabled = true;
-      dom.bpmMinLabel.textContent = '0.5×';
-      dom.bpmMaxLabel.textContent = '2.0×';
-      return;
+  /* =========================================================================
+   * 4. DSP CURVES & PRECISION BPM DETECTOR
+   * ========================================================================= */
+  function makeTanhCurve(drive) {
+    const samples = 4096;
+    const curve = new Float32Array(samples);
+    const norm = Math.tanh(drive);
+    for (let i = 0; i < samples; i++) {
+      const x = (i * 2) / (samples - 1) - 1;
+      curve[i] = Math.tanh(x * drive) / norm;
     }
-
-    const minBpm = baseBPM * 0.5;
-    const maxBpm = baseBPM * 2.0;
-    currentBPM = baseBPM * playbackRate;
-
-    dom.valBpm.classList.remove('empty');
-    dom.valBpm.textContent = formatBpm(currentBPM);
-    dom.bpmBaseLabel.textContent = formatBpm(baseBPM);
-
-    dom.bpmSlider.disabled = false;
-    dom.btnBpmHalf.disabled = false;
-    dom.btnBpmDouble.disabled = false;
-
-    dom.bpmSlider.min = minBpm.toFixed(2);
-    dom.bpmSlider.max = maxBpm.toFixed(2);
-    dom.bpmSlider.value = Math.max(minBpm, Math.min(maxBpm, currentBPM));
-
-    dom.bpmMinLabel.textContent = formatBpm(minBpm);
-    dom.bpmMaxLabel.textContent = formatBpm(maxBpm);
+    return curve;
   }
 
-  function applyPlaybackRate(rate, { updateKnob = true, updateBpm = true } = {}) {
-    const clean = Number(Math.max(0.5, Math.min(2.0, rate)).toFixed(6));
-    fxState.rate = clean;
-    playbackRate = clean;
+  function makeBreakcoreGritCurve(amount) {
+    if (amount <= 0.001) return null;
+    const samples = 4096;
+    const curve = new Float32Array(samples);
+    const drive = 1 + amount * 5.8;
+    const norm = Math.tanh(drive);
+    const bits = Math.max(5, Math.round(16 - amount * 9.5));
+    const levels = Math.pow(2, bits - 1);
 
-    dom.valRate.textContent = formatRate(clean);
-    if (updateKnob && knobs['knob-rate']) {
-      knobs['knob-rate'].setValue(clean, false, true);
-    }
-    if (audioCtx) {
-      const now = audioCtx.currentTime;
-      for (let i = 0; i < activeSources.length; i++) {
-        try { activeSources[i].playbackRate.setTargetAtTime(clean, now, 0.02); } catch (e) {}
+    for (let i = 0; i < samples; i++) {
+      const x = (i * 2) / (samples - 1) - 1;
+      let y = Math.tanh(x * drive) / norm;
+      if (amount > 0.12) {
+        const quant = Math.round(y * levels) / levels;
+        const blend = Math.min(0.42, (amount - 0.12) * 0.50);
+        y = y * (1 - blend) + quant * blend;
       }
+      curve[i] = y;
     }
-    if (updateBpm) syncBpmUI();
+    return curve;
   }
 
-  dom.bpmSlider.addEventListener('input', () => {
-    if (!hasDetectedBpm || baseBPM <= 0) return;
-    const targetBpm = parseFloat(dom.bpmSlider.value);
-    if (!Number.isFinite(targetBpm)) return;
-    applyPlaybackRate(targetBpm / baseBPM, { updateKnob: true, updateBpm: false });
-    currentBPM = baseBPM * playbackRate;
-    dom.valBpm.textContent = formatBpm(currentBPM);
-  });
-  dom.bpmSlider.addEventListener('change', () => dom.bpmSlider.blur());
+  function makeDistortionCurve(amount) {
+    if (amount <= 0) return null;
+    const k = amount * 3.8;
+    const samples = 4096;
+    const curve = new Float32Array(samples);
+    const deg = Math.PI / 180;
+    for (let i = 0; i < samples; i++) {
+      const x = (i * 2) / (samples - 1) - 1;
+      curve[i] = ((3 + k) * x * 20 * deg) / (Math.PI + k * Math.abs(x));
+    }
+    return curve;
+  }
 
-  attachInlineNumberEdit(
-    dom.valBpm,
-    () => Number(currentBPM.toFixed(2)),
-    (enteredBpm) => {
-      if (!hasDetectedBpm || baseBPM <= 0) return;
-      const desiredRate = enteredBpm / baseBPM;
-      const clampedRate = Math.max(0.5, Math.min(2.0, desiredRate));
-      applyPlaybackRate(clampedRate, { updateKnob: true, updateBpm: true });
-      dom.statusText.textContent = Math.abs(desiredRate - clampedRate) > 0.001
-        ? `${formatBpm(baseBPM * 0.5)}–${formatBpm(baseBPM * 2.0)} BPM`
-        : `${formatBpm(currentBPM)} BPM (${formatRate(playbackRate)})`;
-    },
-    () => hasDetectedBpm
-  );
-
-  dom.btnBpmHalf.addEventListener('click', () => {
-    if (!hasDetectedBpm || baseBPM * 0.5 < 35) return;
-    baseBPM = Number((baseBPM * 0.5).toFixed(2));
-    syncBpmUI();
-    dom.statusText.textContent = `÷2 ${formatBpm(baseBPM)} BPM`;
-    dom.btnBpmHalf.blur();
-  });
-
-  dom.btnBpmDouble.addEventListener('click', () => {
-    if (!hasDetectedBpm || baseBPM * 2.0 > 380) return;
-    baseBPM = Number((baseBPM * 2.0).toFixed(2));
-    syncBpmUI();
-    dom.statusText.textContent = `×2 ${formatBpm(baseBPM)} BPM`;
-    dom.btnBpmDouble.blur();
-  });
-
-  // ====== 정밀 BPM 분석 (3밴드 온셋 + 다중 마디 자기상관 + 초정밀 그리드) ======
   function createBiquad(type, fc, Q, sr) {
-    const safeFc = Math.max(20, Math.min(fc, sr * 0.45));
+    const safeFc = clamp(fc, 20, sr * 0.45);
     const w0 = (2 * Math.PI * safeFc) / sr;
     const cosw = Math.cos(w0);
     const sinw = Math.sin(w0);
@@ -1539,7 +1479,6 @@
 
     const ch0 = buffer.getChannelData(0);
     const ch1 = buffer.numberOfChannels > 1 ? buffer.getChannelData(1) : null;
-
     const targetLen = Math.min(totalLen, Math.floor(sr * 45));
     let startIdx = 0;
 
@@ -1556,9 +1495,7 @@
         secEnergy[s] = sum;
       }
       const winSecs = Math.min(numSecs, Math.floor(targetLen / sr));
-      let bestSum = -1;
-      let bestSec = 0;
-      let curSum = 0;
+      let bestSum = -1, bestSec = 0, curSum = 0;
       for (let s = 0; s < numSecs; s++) {
         curSum += secEnergy[s];
         if (s >= winSecs) curSum -= secEnergy[s - winSecs];
@@ -1592,9 +1529,7 @@
         const x = ch1 ? (ch0[idx] + ch1[idx]) * 0.5 : ch0[idx];
         const ax = x < 0 ? -x : x;
         if (ax > maxAbs) maxAbs = ax;
-        const yL = lp(x);
-        const yM = bp(x);
-        const yH = hp(x);
+        const yL = lp(x), yM = bp(x), yH = hp(x);
         sL += yL * yL;
         sM += yM * yM;
         sH += yH * yH;
@@ -1615,10 +1550,7 @@
       for (let i = 1; i < numFrames; i++) {
         const cur = Math.log1p(10 * arr[i] * invMean);
         const d = cur - prev;
-        if (d > 0) {
-          flux[i] = d;
-          sum += d;
-        }
+        if (d > 0) { flux[i] = d; sum += d; }
         prev = cur;
       }
       const fMean = sum / numFrames;
@@ -1648,10 +1580,7 @@
       const a = Math.max(0, i - rad);
       const b = Math.min(numFrames, i + rad + 1);
       const v = rawOnset[i] - ((prefix[b] - prefix[a]) / (b - a)) * 1.05;
-      if (v > 0) {
-        onset[i] = v;
-        onsetSum += v;
-      }
+      if (v > 0) { onset[i] = v; onsetSum += v; }
     }
     const signal = onsetSum > 1e-6 ? onset : rawOnset;
 
@@ -1737,7 +1666,6 @@
 
     let winningBpm = seedList[0];
     let winningTotal = -Infinity;
-
     for (const center of seedList) {
       let bestLocalBpm = center;
       let bestLocalRaw = -Infinity;
@@ -1745,183 +1673,44 @@
       const hi = Math.min(235, center + 2.4);
       for (let b = lo; b <= hi; b += 0.1) {
         const raw = evalHarmonicBpm(b, true);
-        if (raw > bestLocalRaw) {
-          bestLocalRaw = raw;
-          bestLocalBpm = b;
-        }
+        if (raw > bestLocalRaw) { bestLocalRaw = raw; bestLocalBpm = b; }
       }
       const ranked = bestLocalRaw * tempoPrior(bestLocalBpm);
-      if (ranked > winningTotal) {
-        winningTotal = ranked;
-        winningBpm = bestLocalBpm;
-      }
+      if (ranked > winningTotal) { winningTotal = ranked; winningBpm = bestLocalBpm; }
     }
 
     let finalBpm = winningBpm;
     let finalScore = -Infinity;
     for (let b = winningBpm - 0.25; b <= winningBpm + 0.25; b += 0.01) {
       const s = evalHarmonicBpm(b, true);
-      if (s > finalScore) {
-        finalScore = s;
-        finalBpm = b;
-      }
+      if (s > finalScore) { finalScore = s; finalBpm = b; }
     }
-
     return Math.round(finalBpm * 100) / 100;
   }
 
-  // ====== 아날로그 로터리 노브 ======
-  const knobs = {};
-  function createKnob(id, { min, max, value, defaultValue, step = 0.01, onChange, onRelease }) {
-    const el = $(id);
-    const accent = el.dataset.color || '#e8ecef';
-    const gradId = `knobGrad-${id}`;
-    const R = 20;
-    const C = 2 * Math.PI * R;
-    const SWEEP = C * 0.75;
+  /* =========================================================================
+   * 5. WEB AUDIO ENGINE & DRUM SYNTH
+   * ========================================================================= */
+  let audioCtx = null;
+  let audioBuffer = null;
+  let noiseBuffer = null;
+  let snareRoomBuffer = null;
+  let activeSources = [];
 
-    el.innerHTML = `
-      <svg viewBox="0 0 52 52">
-        <defs>
-          <linearGradient id="${gradId}" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#3e4147" />
-            <stop offset="100%" stop-color="#1f2125" />
-          </linearGradient>
-        </defs>
-        <circle cx="26" cy="26" r="${R}" fill="none" stroke="#131416" stroke-width="3.5"
-          stroke-dasharray="${SWEEP} ${C}" transform="rotate(135 26 26)" />
-        <circle class="k-arc" cx="26" cy="26" r="${R}" fill="none" stroke="${accent}" stroke-width="3.5"
-          stroke-dasharray="0 ${C}" transform="rotate(135 26 26)" />
-        <circle cx="26" cy="26" r="15.5" fill="#121315" />
-        <circle cx="26" cy="26" r="14" fill="url(#${gradId})" stroke="#4c5057" stroke-width="0.8" />
-        <g class="k-ptr" transform="rotate(-135 26 26)">
-          <line x1="26" y1="26" x2="26" y2="14" stroke="#f4f6f8" stroke-width="2" stroke-linecap="square" />
-        </g>
-      </svg>
-    `;
+  let inputGain, filterNode, distortionNode, dryGain;
+  let delayNode, delayFeedback, delayWetGain;
+  let reverbNode, reverbWetGain;
+  let drumPreGain, drumGritNode, drumComp, drumBus;
+  let masterGain, analyser;
+  let subKickCurve = null;
+  let snareSnapCurve = null;
+  let freqData = null;
+  let timeData = null;
 
-    const arcEl = el.querySelector('.k-arc');
-    const ptrEl = el.querySelector('.k-ptr');
-    let current = value;
+  let activeHiHatStopper = null;
+  let activeKickStopper = null;
+  let activeSnareStopper = null;
 
-    const render = (v) => {
-      const norm = (v - min) / (max - min);
-      arcEl.setAttribute('stroke-dasharray', `${norm * SWEEP} ${C}`);
-      ptrEl.setAttribute('transform', `rotate(${-135 + norm * 270} 26 26)`);
-    };
-
-    const setValue = (v, trigger = true, skipStep = false) => {
-      let clamped = Math.max(min, Math.min(max, v));
-      if (step && !skipStep) clamped = Math.round(clamped / step) * step;
-      current = Math.max(min, Math.min(max, Number(clamped.toFixed(6))));
-      render(current);
-      if (trigger && onChange) onChange(current);
-    };
-
-    let dragging = false;
-    let startY = 0;
-    let startVal = 0;
-
-    el.addEventListener('pointerdown', (e) => {
-      if (e.button === 2) return;
-      if (e.altKey || e.button === 1) {
-        e.preventDefault();
-        setValue(defaultValue, true);
-        if (onRelease) onRelease(current);
-        return;
-      }
-      dragging = true;
-      startY = e.clientY;
-      startVal = current;
-      el.setPointerCapture(e.pointerId);
-    });
-
-    el.addEventListener('pointermove', (e) => {
-      if (!dragging) return;
-      const sensitivity = e.shiftKey ? 450 : 140;
-      setValue(startVal + ((startY - e.clientY) / sensitivity) * (max - min), true);
-    });
-
-    const endDrag = (e) => {
-      if (!dragging) return;
-      dragging = false;
-      try { el.releasePointerCapture(e.pointerId); } catch (err) {}
-      if (onRelease) onRelease(current);
-    };
-    el.addEventListener('pointerup', endDrag);
-    el.addEventListener('pointercancel', endDrag);
-
-    el.addEventListener('wheel', (e) => {
-      e.preventDefault();
-      const dir = e.deltaY < 0 ? 1 : -1;
-      setValue(current + dir * (max - min) * (e.shiftKey ? 0.01 : 0.04), true);
-      if (onRelease) onRelease(current);
-    }, { passive: false });
-
-    el.addEventListener('dblclick', () => {
-      setValue(defaultValue, true);
-      if (onRelease) onRelease(current);
-    });
-
-    render(current);
-    knobs[id] = {
-      setValue,
-      getValue: () => current,
-      reset: () => {
-        setValue(defaultValue, true);
-        if (onRelease) onRelease(current);
-      }
-    };
-  }
-
-  // ====== 웨이브셰이퍼 커브 ======
-  function makeTanhCurve(drive) {
-    const samples = 4096;
-    const curve = new Float32Array(samples);
-    const norm = Math.tanh(drive);
-    for (let i = 0; i < samples; i++) {
-      const x = (i * 2) / (samples - 1) - 1;
-      curve[i] = Math.tanh(x * drive) / norm;
-    }
-    return curve;
-  }
-
-  function makeBreakcoreGritCurve(amount) {
-    if (amount <= 0.001) return null;
-    const samples = 4096;
-    const curve = new Float32Array(samples);
-    const drive = 1 + amount * 5.8;
-    const norm = Math.tanh(drive);
-    const bits = Math.max(5, Math.round(16 - amount * 9.5));
-    const levels = Math.pow(2, bits - 1);
-
-    for (let i = 0; i < samples; i++) {
-      const x = (i * 2) / (samples - 1) - 1;
-      let y = Math.tanh(x * drive) / norm;
-      if (amount > 0.12) {
-        const quant = Math.round(y * levels) / levels;
-        const blend = Math.min(0.42, (amount - 0.12) * 0.50);
-        y = y * (1 - blend) + quant * blend;
-      }
-      curve[i] = y;
-    }
-    return curve;
-  }
-
-  function makeDistortionCurve(amount) {
-    if (amount <= 0) return null;
-    const k = amount * 3.8;
-    const samples = 4096;
-    const curve = new Float32Array(samples);
-    const deg = Math.PI / 180;
-    for (let i = 0; i < samples; i++) {
-      const x = (i * 2) / (samples - 1) - 1;
-      curve[i] = ((3 + k) * x * 20 * deg) / (Math.PI + k * Math.abs(x));
-    }
-    return curve;
-  }
-
-  // ====== Web Audio 엔진 & 개별 FX 적용 ======
   function initAudio() {
     if (audioCtx) return;
     audioCtx = new (window.AudioContext || window.webkitAudioContext)();
@@ -1940,7 +1729,7 @@
 
     reverbNode = audioCtx.createConvolver();
     reverbNode.buffer = createReverbIR(fxState.reverbSize);
-    lastReverbSize = fxState.reverbSize;
+    state.lastReverbSize = fxState.reverbSize;
     reverbWetGain = audioCtx.createGain();
 
     drumPreGain = audioCtx.createGain();
@@ -1948,8 +1737,8 @@
 
     drumGritNode = audioCtx.createWaveShaper();
     drumGritNode.oversample = 'none';
-    drumGritNode.curve = makeBreakcoreGritCurve(drumGrit);
-    lastGritKey = drumGrit;
+    drumGritNode.curve = makeBreakcoreGritCurve(state.drumGrit);
+    state.lastGritKey = state.drumGrit;
 
     drumComp = audioCtx.createDynamicsCompressor();
     drumComp.threshold.value = -7;
@@ -1959,7 +1748,7 @@
     drumComp.release.value = 0.085;
 
     drumBus = audioCtx.createGain();
-    drumBus.gain.value = drumVolume;
+    drumBus.gain.value = state.drumVolume;
 
     drumPreGain.connect(drumGritNode);
     drumGritNode.connect(drumComp);
@@ -2003,7 +1792,7 @@
   function connectDrumBus() {
     if (!drumBus) return;
     try { drumBus.disconnect(); } catch (e) {}
-    drumBus.connect(drumToFx ? inputGain : masterGain);
+    drumBus.connect(state.drumToFx ? inputGain : masterGain);
   }
 
   function createNoiseBuffer() {
@@ -2050,18 +1839,9 @@
   }
 
   function updateReverbIR(size) {
-    if (!reverbNode || !audioCtx || Math.abs(size - lastReverbSize) < 1e-4) return;
-    lastReverbSize = size;
+    if (!reverbNode || !audioCtx || Math.abs(size - state.lastReverbSize) < 1e-4) return;
+    state.lastReverbSize = size;
     reverbNode.buffer = createReverbIR(size);
-  }
-
-  function normToFreq(n) {
-    return Math.exp(Math.log(60) + n * (Math.log(20000) - Math.log(60)));
-  }
-
-  function freqToNorm(freq) {
-    const clamped = Math.max(60, Math.min(20000, freq));
-    return (Math.log(clamped) - Math.log(60)) / (Math.log(20000) - Math.log(60));
   }
 
   function applyFilter() {
@@ -2093,8 +1873,8 @@
   function applyDistortion() {
     if (!audioCtx) return;
     const key = fxEnabled.distortion && fxState.distortion > 0 ? fxState.distortion : 'off';
-    if (key === lastDistortionKey) return;
-    lastDistortionKey = key;
+    if (key === state.lastDistortionKey) return;
+    state.lastDistortionKey = key;
     distortionNode.curve = key === 'off' ? null : makeDistortionCurve(key);
   }
 
@@ -2111,7 +1891,6 @@
     applyMaster();
   }
 
-  // ====== 안전한 보이스 초크 & 자동 메모리 해제 ======
   function chokeGainAt(gainParam, now, fadeSec) {
     if (typeof gainParam.cancelAndHoldAtTime === 'function') {
       gainParam.cancelAndHoldAtTime(now);
@@ -2138,7 +1917,6 @@
     };
   }
 
-  // ====== 드럼 신스 엔진 (사운드 100% 동일) ======
   function triggerDrum(type) {
     initAudio();
     if (audioCtx.state === 'suspended') audioCtx.resume();
@@ -2470,57 +2248,687 @@
     }
 
     flashElement(drumPadEls[type], 'hit', 95);
-    dom.statusText.textContent = drumDisplayNames[type];
+    dom.statusText.textContent = DRUM_NAMES[type];
   }
 
-  function flashElement(el, className, durationMs) {
-    if (!el) return;
-    el.classList.remove(className);
-    void el.offsetWidth;
-    el.classList.add(className);
-    clearTimeout(el._flashTimer);
-    el._flashTimer = setTimeout(() => el.classList.remove(className), durationMs);
+  /* =========================================================================
+   * 6. MASTER STEREO RECORDER & WAV / MP3 EXPORTERS
+   * ========================================================================= */
+  const recorder = (() => {
+    let initialized = false;
+    let usingWorklet = false;
+    let node = null;
+    let silentSink = null;
+    let recording = false;
+    let startTimestamp = 0;
+    let sampleRate = 48000;
+    let chunksL = [];
+    let chunksR = [];
+    let totalFrames = 0;
+    let flushResolver = null;
+
+    const WORKLET_CODE = `
+      class StereoCaptureProcessor extends AudioWorkletProcessor {
+        constructor() {
+          super();
+          this.active = false;
+          this.size = 2048;
+          this.bufL = new Float32Array(this.size);
+          this.bufR = new Float32Array(this.size);
+          this.offset = 0;
+          this.port.onmessage = (e) => {
+            if (!e.data || typeof e.data.active !== 'boolean') return;
+            if (e.data.active) {
+              this.offset = 0;
+              this.active = true;
+            } else {
+              this.active = false;
+              if (this.offset > 0) {
+                const l = this.bufL.slice(0, this.offset);
+                const r = this.bufR.slice(0, this.offset);
+                this.port.postMessage({ type: 'chunk', l, r }, [l.buffer, r.buffer]);
+                this.offset = 0;
+              }
+              this.port.postMessage({ type: 'done' });
+            }
+          };
+        }
+        process(inputs) {
+          if (!this.active) return true;
+          const input = inputs[0];
+          if (!input || input.length === 0 || !input[0]) return true;
+          const ch0 = input[0];
+          const ch1 = input[1] || ch0;
+          let i = 0;
+          while (i < ch0.length) {
+            const copyLen = Math.min(ch0.length - i, this.size - this.offset);
+            this.bufL.set(ch0.subarray(i, i + copyLen), this.offset);
+            this.bufR.set(ch1.subarray(i, i + copyLen), this.offset);
+            this.offset += copyLen;
+            i += copyLen;
+            if (this.offset >= this.size) {
+              const l = this.bufL;
+              const r = this.bufR;
+              this.port.postMessage({ type: 'chunk', l, r }, [l.buffer, r.buffer]);
+              this.bufL = new Float32Array(this.size);
+              this.bufR = new Float32Array(this.size);
+              this.offset = 0;
+            }
+          }
+          return true;
+        }
+      }
+      registerProcessor('stereo-capture-processor', StereoCaptureProcessor);
+    `;
+
+    function pushChunk(l, r) {
+      chunksL.push(l);
+      chunksR.push(r);
+      totalFrames += l.length;
+    }
+
+    async function ensureReady() {
+      if (initialized) return;
+      initAudio();
+      sampleRate = audioCtx.sampleRate;
+      silentSink = audioCtx.createGain();
+      silentSink.gain.value = 0;
+      silentSink.connect(audioCtx.destination);
+
+      if (audioCtx.audioWorklet && typeof AudioWorkletNode !== 'undefined') {
+        let blobUrl = null;
+        try {
+          blobUrl = URL.createObjectURL(new Blob([WORKLET_CODE], { type: 'application/javascript' }));
+          await audioCtx.audioWorklet.addModule(blobUrl);
+          URL.revokeObjectURL(blobUrl);
+          blobUrl = null;
+
+          node = new AudioWorkletNode(audioCtx, 'stereo-capture-processor', {
+            numberOfInputs: 1,
+            numberOfOutputs: 1,
+            outputChannelCount: [2],
+            channelCount: 2,
+            channelCountMode: 'explicit'
+          });
+          node.port.onmessage = (e) => {
+            if (!e.data) return;
+            if (e.data.type === 'chunk') {
+              pushChunk(e.data.l, e.data.r);
+            } else if (e.data.type === 'done' && flushResolver) {
+              const r = flushResolver;
+              flushResolver = null;
+              r();
+            }
+          };
+          masterGain.connect(node);
+          node.connect(silentSink);
+          usingWorklet = true;
+          initialized = true;
+          return;
+        } catch (err) {
+          if (blobUrl) URL.revokeObjectURL(blobUrl);
+        }
+      }
+
+      // Fallback: ScriptProcessorNode (file:// 등 AudioWorklet 제한 환경 지원)
+      node = audioCtx.createScriptProcessor(4096, 2, 2);
+      node.onaudioprocess = (ev) => {
+        if (!recording) return;
+        const ib = ev.inputBuffer;
+        const l = new Float32Array(ib.getChannelData(0));
+        const r = new Float32Array(ib.numberOfChannels > 1 ? ib.getChannelData(1) : l);
+        pushChunk(l, r);
+      };
+      masterGain.connect(node);
+      node.connect(silentSink);
+      usingWorklet = false;
+      initialized = true;
+    }
+
+    async function start() {
+      await ensureReady();
+      if (audioCtx.state === 'suspended') await audioCtx.resume();
+      chunksL = [];
+      chunksR = [];
+      totalFrames = 0;
+      sampleRate = audioCtx.sampleRate;
+      recording = true;
+      startTimestamp = performance.now();
+      if (usingWorklet) node.port.postMessage({ active: true });
+    }
+
+    async function stop() {
+      if (!recording) return;
+      recording = false;
+      if (usingWorklet && node) {
+        await new Promise((resolve) => {
+          flushResolver = resolve;
+          node.port.postMessage({ active: false });
+          setTimeout(() => {
+            if (flushResolver) {
+              const r = flushResolver;
+              flushResolver = null;
+              r();
+            }
+          }, 120);
+        });
+      }
+    }
+
+    return {
+      start,
+      stop,
+      isRecording: () => recording,
+      hasData: () => totalFrames > 0,
+      getElapsedSec: () => recording ? (performance.now() - startTimestamp) / 1000 : totalFrames / sampleRate,
+      getSnapshot: () => ({ chunksL, chunksR, totalFrames, sampleRate })
+    };
+  })();
+
+  function floatToInt16(s) {
+    const c = s < -1 ? -1 : (s > 1 ? 1 : s);
+    return c < 0 ? Math.round(c * 32768) : Math.round(c * 32767);
   }
 
-  Object.entries(drumPadEls).forEach(([drum, pad]) => {
-    pad.addEventListener('pointerdown', (e) => {
-      if (e.button !== 0 && e.pointerType === 'mouse') return;
-      e.preventDefault();
-      triggerDrum(drum);
+  function encodeWavBlob(chunksL, chunksR, totalFrames, sampleRate) {
+    const dataSize = totalFrames * 4;
+    const buffer = new ArrayBuffer(44 + dataSize);
+    const view = new DataView(buffer);
+
+    const writeStr = (off, str) => {
+      for (let i = 0; i < str.length; i++) view.setUint8(off + i, str.charCodeAt(i));
+    };
+
+    writeStr(0, 'RIFF');
+    view.setUint32(4, 36 + dataSize, true);
+    writeStr(8, 'WAVE');
+    writeStr(12, 'fmt ');
+    view.setUint32(16, 16, true);
+    view.setUint16(20, 1, true);
+    view.setUint16(22, 2, true);
+    view.setUint32(24, sampleRate, true);
+    view.setUint32(28, sampleRate * 4, true);
+    view.setUint16(32, 4, true);
+    view.setUint16(34, 16, true);
+    writeStr(36, 'data');
+    view.setUint32(40, dataSize, true);
+
+    let pos = 44;
+    for (let c = 0; c < chunksL.length; c++) {
+      const l = chunksL[c];
+      const r = chunksR[c];
+      for (let i = 0; i < l.length; i++) {
+        view.setInt16(pos, floatToInt16(l[i]), true);
+        view.setInt16(pos + 2, floatToInt16(r[i]), true);
+        pos += 4;
+      }
+    }
+    return new Blob([buffer], { type: 'audio/wav' });
+  }
+
+  function flattenStereoFloat(chunksL, chunksR, totalFrames) {
+    const outL = new Float32Array(totalFrames);
+    const outR = new Float32Array(totalFrames);
+    let offset = 0;
+    for (let c = 0; c < chunksL.length; c++) {
+      outL.set(chunksL[c], offset);
+      outR.set(chunksR[c], offset);
+      offset += chunksL[c].length;
+    }
+    return { outL, outR };
+  }
+
+  function resampleLinear(src, srcRate, dstRate) {
+    const dstLen = Math.max(1, Math.round((src.length * dstRate) / srcRate));
+    const dst = new Float32Array(dstLen);
+    const ratio = (src.length - 1) / Math.max(1, dstLen - 1);
+    for (let i = 0; i < dstLen; i++) {
+      const pos = i * ratio;
+      const i0 = Math.floor(pos);
+      const i1 = Math.min(src.length - 1, i0 + 1);
+      const frac = pos - i0;
+      dst[i] = src[i0] * (1 - frac) + src[i1] * frac;
+    }
+    return dst;
+  }
+
+  function ensureLameJs() {
+    if (window.lamejs && window.lamejs.Mp3Encoder) return Promise.resolve(window.lamejs);
+    return new Promise((resolve, reject) => {
+      const script = document.createElement('script');
+      script.src = 'https://unpkg.com/lamejs@1.2.1/lame.min.js';
+      script.onload = () => {
+        if (window.lamejs && window.lamejs.Mp3Encoder) resolve(window.lamejs);
+        else reject(new Error('lamejs unavailable'));
+      };
+      script.onerror = () => reject(new Error('lamejs load failed'));
+      document.head.appendChild(script);
     });
-  });
+  }
 
-  dom.btnDrumFx.addEventListener('click', () => {
-    drumToFx = !drumToFx;
-    dom.btnDrumFx.classList.toggle('active-lit', drumToFx);
-    connectDrumBus();
-    dom.statusText.textContent = drumToFx ? 'DRUM: FX' : 'DRUM: MASTER';
-    dom.btnDrumFx.blur();
-  });
+  async function encodeMp3BlobAsync(chunksL, chunksR, totalFrames, sampleRate, onProgress) {
+    const lame = await ensureLameJs();
+    let { outL, outR } = flattenStereoFloat(chunksL, chunksR, totalFrames);
+    let targetRate = sampleRate;
 
-  dom.drumVolSlider.addEventListener('input', () => {
-    drumVolume = parseFloat(dom.drumVolSlider.value);
-    if (drumBus && audioCtx) {
-      drumBus.gain.setTargetAtTime(drumVolume, audioCtx.currentTime, 0.015);
+    if (!MPEG_RATES.has(sampleRate)) {
+      targetRate = 48000;
+      outL = resampleLinear(outL, sampleRate, targetRate);
+      outR = resampleLinear(outR, sampleRate, targetRate);
     }
-  });
-  dom.drumVolSlider.addEventListener('change', () => dom.drumVolSlider.blur());
 
-  const applyDrumGrit = (val) => {
-    drumGrit = Math.max(0, Math.min(1, val));
-    dom.drumGritSlider.value = drumGrit;
-    dom.drumGritVal.textContent = `${Math.round(drumGrit * 100)}%`;
-    if (drumGritNode && Math.abs(drumGrit - lastGritKey) > 1e-4) {
-      lastGritKey = drumGrit;
-      drumGritNode.curve = makeBreakcoreGritCurve(drumGrit);
+    const len = outL.length;
+    const pcmL = new Int16Array(len);
+    const pcmR = new Int16Array(len);
+    for (let i = 0; i < len; i++) {
+      pcmL[i] = floatToInt16(outL[i]);
+      pcmR[i] = floatToInt16(outR[i]);
     }
+
+    const encoder = new lame.Mp3Encoder(2, targetRate, 192);
+    const mp3Parts = [];
+    const block = 1152;
+    const blocksPerTick = 48;
+
+    await new Promise((resolve) => {
+      let idx = 0;
+      const step = () => {
+        const limit = Math.min(len, idx + block * blocksPerTick);
+        while (idx < limit) {
+          const end = Math.min(len, idx + block);
+          const buf = encoder.encodeBuffer(pcmL.subarray(idx, end), pcmR.subarray(idx, end));
+          if (buf.length > 0) mp3Parts.push(new Uint8Array(buf));
+          idx = end;
+        }
+        if (onProgress) onProgress(Math.min(99, Math.round((idx / len) * 100)));
+        if (idx < len) setTimeout(step, 0);
+        else resolve();
+      };
+      setTimeout(step, 0);
+    });
+
+    const tail = encoder.flush();
+    if (tail.length > 0) mp3Parts.push(new Uint8Array(tail));
+    return new Blob(mp3Parts, { type: 'audio/mpeg' });
+  }
+
+  /* =========================================================================
+   * 7. VISUALIZER & WAVEFORM RENDERER
+   * ========================================================================= */
+  const visCtx = dom.visCanvas.getContext('2d');
+  const meterCtx = dom.meterCanvas.getContext('2d');
+  const waveCtx = dom.waveCanvas.getContext('2d');
+  const waveCacheCanvas = document.createElement('canvas');
+  const waveCacheCtx = waveCacheCanvas.getContext('2d');
+
+  let wavePeaks = [];
+  let waveCacheDirty = true;
+  const peakHold = new Float32Array(PEAK_BINS);
+  let meterPeakHold = 0;
+
+  const canvasSizes = {
+    vis: { w: 0, h: 0 },
+    meter: { w: 0, h: 0 },
+    wave: { w: 0, h: 0 }
   };
 
-  dom.drumGritSlider.addEventListener('input', () => applyDrumGrit(parseFloat(dom.drumGritSlider.value)));
-  dom.drumGritSlider.addEventListener('change', () => dom.drumGritSlider.blur());
-  attachInlineNumberEdit(dom.drumGritVal, () => Math.round(drumGrit * 100), (pct) => applyDrumGrit(pct / 100));
+  function resizeCanvases() {
+    const dpr = window.devicePixelRatio || 1;
+    const entries = [
+      ['vis', dom.visCanvas],
+      ['meter', dom.meterCanvas],
+      ['wave', dom.waveCanvas]
+    ];
+    for (const [key, canvas] of entries) {
+      const rect = canvas.getBoundingClientRect();
+      if (rect.width > 0 && rect.height > 0) {
+        canvasSizes[key].w = rect.width;
+        canvasSizes[key].h = rect.height;
+        canvas.width = Math.round(rect.width * dpr);
+        canvas.height = Math.round(rect.height * dpr);
+        canvas.getContext('2d').setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+    }
+    waveCacheDirty = true;
+  }
+  window.addEventListener('resize', resizeCanvases);
+  resizeCanvases();
 
-  // ====== 노브 초기화 & 직접 입력 ======
+  function drawGrid(ctx, w, h, cols, rows) {
+    ctx.strokeStyle = 'rgba(220, 226, 234, 0.06)';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    for (let i = 1; i < cols; i++) {
+      const x = Math.round((w / cols) * i) + 0.5;
+      ctx.moveTo(x, 0);
+      ctx.lineTo(x, h);
+    }
+    for (let j = 1; j < rows; j++) {
+      const y = Math.round((h / rows) * j) + 0.5;
+      ctx.moveTo(0, y);
+      ctx.lineTo(w, y);
+    }
+    ctx.stroke();
+  }
+
+  function computeWavePeaks(buffer, bins) {
+    const data = buffer.getChannelData(0);
+    const step = Math.max(1, Math.floor(data.length / bins));
+    const stride = Math.max(1, Math.floor(step / 60));
+    wavePeaks = new Array(bins);
+    for (let i = 0; i < bins; i++) {
+      let max = 0;
+      const start = i * step;
+      for (let j = 0; j < step; j += stride) {
+        const v = data[start + j] || 0;
+        const av = v < 0 ? -v : v;
+        if (av > max) max = av;
+      }
+      wavePeaks[i] = max;
+    }
+    waveCacheDirty = true;
+  }
+
+  function rebuildWaveCache() {
+    const { w, h } = canvasSizes.wave;
+    if (w <= 0 || h <= 0) return;
+    const dpr = window.devicePixelRatio || 1;
+    waveCacheCanvas.width = Math.round(w * dpr);
+    waveCacheCanvas.height = Math.round(h * dpr);
+    waveCacheCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    waveCacheCtx.fillStyle = '#0c0d0e';
+    waveCacheCtx.fillRect(0, 0, w, h);
+    drawGrid(waveCacheCtx, w, h, 8, 4);
+
+    waveCacheCtx.strokeStyle = 'rgba(220, 226, 234, 0.14)';
+    waveCacheCtx.beginPath();
+    waveCacheCtx.moveTo(0, Math.round(h / 2) + 0.5);
+    waveCacheCtx.lineTo(w, Math.round(h / 2) + 0.5);
+    waveCacheCtx.stroke();
+
+    if (audioBuffer && wavePeaks.length > 0) {
+      const stepX = w / wavePeaks.length;
+      const barW = Math.max(1, stepX - 0.3);
+      waveCacheCtx.fillStyle = '#737982';
+      for (let i = 0; i < wavePeaks.length; i++) {
+        const amp = wavePeaks[i] * (h * 0.86);
+        waveCacheCtx.fillRect(i * stepX, (h - amp) / 2, barW, amp);
+      }
+    }
+    waveCacheDirty = false;
+  }
+
+  function drawWaveform() {
+    const { w, h } = canvasSizes.wave;
+    if (w <= 0 || h <= 0) return;
+    if (waveCacheDirty) rebuildWaveCache();
+    waveCtx.drawImage(waveCacheCanvas, 0, 0, w, h);
+    if (!audioBuffer) return;
+
+    const invDur = 1 / audioBuffer.duration;
+
+    for (let i = 0; i < PADS.length; i++) {
+      const p = PADS[i];
+      const t = cuePoints[p.code];
+      if (t === null) continue;
+      const x = Math.round(t * invDur * w) + 0.5;
+      waveCtx.strokeStyle = p.color;
+      waveCtx.lineWidth = 1.5;
+      waveCtx.beginPath();
+      waveCtx.moveTo(x, 0);
+      waveCtx.lineTo(x, h);
+      waveCtx.stroke();
+
+      waveCtx.fillStyle = p.color;
+      waveCtx.fillRect(x - 1, 0, 15, 15);
+      waveCtx.fillStyle = '#0c0d0e';
+      waveCtx.font = '700 10px "Jost", "Futura", sans-serif';
+      waveCtx.textAlign = 'center';
+      waveCtx.fillText(p.label, x + 6.5, 11);
+    }
+
+    const px = Math.round(state.playheadPos * invDur * w) + 0.5;
+    waveCtx.strokeStyle = '#ffffff';
+    waveCtx.lineWidth = 1.5;
+    waveCtx.beginPath();
+    waveCtx.moveTo(px, 0);
+    waveCtx.lineTo(px, h);
+    waveCtx.stroke();
+
+    waveCtx.fillStyle = '#ffffff';
+    waveCtx.beginPath();
+    waveCtx.moveTo(px, h - 7);
+    waveCtx.lineTo(px - 5, h);
+    waveCtx.lineTo(px + 5, h);
+    waveCtx.closePath();
+    waveCtx.fill();
+  }
+
+  function drawVisualizerAndMeter() {
+    const { w, h } = canvasSizes.vis;
+    const { w: mw, h: mh } = canvasSizes.meter;
+    if (w <= 0 || h <= 0 || mw <= 0 || mh <= 0) return;
+
+    visCtx.fillStyle = '#0c0d0e';
+    visCtx.fillRect(0, 0, w, h);
+    drawGrid(visCtx, w, h, 8, 4);
+
+    meterCtx.fillStyle = '#0c0d0e';
+    meterCtx.fillRect(0, 0, mw, mh);
+
+    if (!analyser || !freqData || !timeData) return;
+
+    analyser.getByteFrequencyData(freqData);
+    const barW = w / PEAK_BINS;
+    const drawW = Math.max(1, barW - 2);
+    const usableH = h - 8;
+
+    for (let i = 0; i < PEAK_BINS; i++) {
+      const val = freqData[i] / 255;
+      peakHold[i] = val > peakHold[i] ? val : Math.max(0, peakHold[i] - 0.012);
+
+      const barH = val * usableH;
+      const x = i * barW + 1;
+      visCtx.fillStyle = val > 0.78 ? '#dfe3e8' : '#5e646c';
+      visCtx.fillRect(x, h - barH, drawW, barH);
+
+      if (peakHold[i] > 0.02) {
+        visCtx.fillStyle = peakHold[i] > 0.8 ? '#ffffff' : '#aeb4bc';
+        visCtx.fillRect(x, h - peakHold[i] * usableH - 2, drawW, 2);
+      }
+    }
+
+    analyser.getByteTimeDomainData(timeData);
+    let maxAmp = 0;
+    const sliceW = w / timeData.length;
+    visCtx.lineWidth = 1.5;
+    visCtx.strokeStyle = '#eef1f5';
+    visCtx.beginPath();
+    for (let i = 0; i < timeData.length; i++) {
+      const norm = (timeData[i] - 128) / 128;
+      const an = norm < 0 ? -norm : norm;
+      if (an > maxAmp) maxAmp = an;
+      const y = h * 0.5 + norm * (h * 0.44);
+      if (i === 0) visCtx.moveTo(0, y);
+      else visCtx.lineTo(i * sliceW, y);
+    }
+    visCtx.stroke();
+
+    meterPeakHold = maxAmp > meterPeakHold ? maxAmp : Math.max(0, meterPeakHold - 0.015);
+    const segs = 22;
+    const segH = (mh - 6) / segs;
+    const rectH = Math.max(1, segH - 2);
+    const activeSegs = Math.round(Math.min(1, maxAmp * 1.15) * segs);
+    const peakSeg = Math.round(Math.min(1, meterPeakHold * 1.15) * segs);
+
+    for (let s = 0; s < segs; s++) {
+      const y = mh - 3 - (s + 1) * segH + 1;
+      let col = '#1a1c1f';
+      if (s < activeSegs || s === peakSeg - 1) {
+        col = s >= segs - 3 ? '#ffffff' : (s >= segs - 7 ? '#c2c7ce' : '#7a8089');
+      }
+      meterCtx.fillStyle = col;
+      meterCtx.fillRect(3, y, mw - 6, rectH);
+    }
+  }
+
+  /* =========================================================================
+   * 8. ROTARY KNOBS & BPM / FX CONTROLLERS
+   * ========================================================================= */
+  const knobs = {};
+  function createKnob(id, { min, max, value, defaultValue, step = 0.01, onChange, onRelease }) {
+    const el = $(id);
+    const accent = el.dataset.color || '#e8ecef';
+    const gradId = `knobGrad-${id}`;
+    const R = 20;
+    const C = 2 * Math.PI * R;
+    const SWEEP = C * 0.75;
+
+    el.innerHTML = `
+      <svg viewBox="0 0 52 52">
+        <defs>
+          <linearGradient id="${gradId}" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#3e4147" />
+            <stop offset="100%" stop-color="#1f2125" />
+          </linearGradient>
+        </defs>
+        <circle cx="26" cy="26" r="${R}" fill="none" stroke="#131416" stroke-width="3.5"
+          stroke-dasharray="${SWEEP} ${C}" transform="rotate(135 26 26)" />
+        <circle class="k-arc" cx="26" cy="26" r="${R}" fill="none" stroke="${accent}" stroke-width="3.5"
+          stroke-dasharray="0 ${C}" transform="rotate(135 26 26)" />
+        <circle cx="26" cy="26" r="15.5" fill="#121315" />
+        <circle cx="26" cy="26" r="14" fill="url(#${gradId})" stroke="#4c5057" stroke-width="0.8" />
+        <g class="k-ptr" transform="rotate(-135 26 26)">
+          <line x1="26" y1="26" x2="26" y2="14" stroke="#f4f6f8" stroke-width="2" stroke-linecap="square" />
+        </g>
+      </svg>
+    `;
+
+    const arcEl = el.querySelector('.k-arc');
+    const ptrEl = el.querySelector('.k-ptr');
+    let current = value;
+
+    const render = (v) => {
+      const norm = (v - min) / (max - min);
+      arcEl.setAttribute('stroke-dasharray', `${norm * SWEEP} ${C}`);
+      ptrEl.setAttribute('transform', `rotate(${-135 + norm * 270} 26 26)`);
+    };
+
+    const setValue = (v, trigger = true, skipStep = false) => {
+      let clamped = clamp(v, min, max);
+      if (step && !skipStep) clamped = Math.round(clamped / step) * step;
+      current = clamp(Number(clamped.toFixed(6)), min, max);
+      render(current);
+      if (trigger && onChange) onChange(current);
+    };
+
+    let dragging = false, startY = 0, startVal = 0;
+
+    el.addEventListener('pointerdown', (e) => {
+      if (e.button === 2) return;
+      if (e.altKey || e.button === 1) {
+        e.preventDefault();
+        setValue(defaultValue, true);
+        if (onRelease) onRelease(current);
+        return;
+      }
+      dragging = true;
+      startY = e.clientY;
+      startVal = current;
+      el.setPointerCapture(e.pointerId);
+    });
+
+    el.addEventListener('pointermove', (e) => {
+      if (!dragging) return;
+      const sensitivity = e.shiftKey ? 450 : 140;
+      setValue(startVal + ((startY - e.clientY) / sensitivity) * (max - min), true);
+    });
+
+    const endDrag = (e) => {
+      if (!dragging) return;
+      dragging = false;
+      try { el.releasePointerCapture(e.pointerId); } catch (err) {}
+      if (onRelease) onRelease(current);
+    };
+    el.addEventListener('pointerup', endDrag);
+    el.addEventListener('pointercancel', endDrag);
+
+    el.addEventListener('wheel', (e) => {
+      e.preventDefault();
+      const dir = e.deltaY < 0 ? 1 : -1;
+      setValue(current + dir * (max - min) * (e.shiftKey ? 0.01 : 0.04), true);
+      if (onRelease) onRelease(current);
+    }, { passive: false });
+
+    el.addEventListener('dblclick', () => {
+      setValue(defaultValue, true);
+      if (onRelease) onRelease(current);
+    });
+
+    render(current);
+    knobs[id] = {
+      setValue,
+      getValue: () => current,
+      reset: () => {
+        setValue(defaultValue, true);
+        if (onRelease) onRelease(current);
+      }
+    };
+  }
+
+  function syncBpmUI() {
+    if (!state.hasDetectedBpm) {
+      dom.valBpm.textContent = '---.-';
+      dom.valBpm.classList.add('empty');
+      dom.bpmBaseLabel.textContent = '---.-';
+      dom.bpmSlider.disabled = true;
+      dom.btnBpmHalf.disabled = true;
+      dom.btnBpmDouble.disabled = true;
+      dom.bpmMinLabel.textContent = '0.5×';
+      dom.bpmMaxLabel.textContent = '2.0×';
+      return;
+    }
+
+    const minBpm = state.baseBPM * 0.5;
+    const maxBpm = state.baseBPM * 2.0;
+    state.currentBPM = state.baseBPM * state.playbackRate;
+
+    dom.valBpm.classList.remove('empty');
+    dom.valBpm.textContent = formatBpm(state.currentBPM);
+    dom.bpmBaseLabel.textContent = formatBpm(state.baseBPM);
+
+    dom.bpmSlider.disabled = false;
+    dom.btnBpmHalf.disabled = false;
+    dom.btnBpmDouble.disabled = false;
+
+    dom.bpmSlider.min = minBpm.toFixed(2);
+    dom.bpmSlider.max = maxBpm.toFixed(2);
+    dom.bpmSlider.value = clamp(state.currentBPM, minBpm, maxBpm);
+
+    dom.bpmMinLabel.textContent = formatBpm(minBpm);
+    dom.bpmMaxLabel.textContent = formatBpm(maxBpm);
+  }
+
+  function applyPlaybackRate(rate, { updateKnob = true, updateBpm = true } = {}) {
+    const clean = Number(clamp(rate, 0.5, 2.0).toFixed(6));
+    fxState.rate = clean;
+    state.playbackRate = clean;
+    dom.valRate.textContent = formatRate(clean);
+
+    if (updateKnob && knobs['knob-rate']) {
+      knobs['knob-rate'].setValue(clean, false, true);
+    }
+    if (audioCtx) {
+      const now = audioCtx.currentTime;
+      for (let i = 0; i < activeSources.length; i++) {
+        try { activeSources[i].playbackRate.setTargetAtTime(clean, now, 0.02); } catch (e) {}
+      }
+    }
+    if (updateBpm) syncBpmUI();
+  }
+
+  // 노브 및 인라인 숫자 입력 초기화
   createKnob('knob-filterFreq', {
     min: 0, max: 1, value: 1, defaultValue: 1, step: 0.002,
     onChange: (v) => {
@@ -2638,6 +3046,369 @@
     knobs['knob-volume'].setValue(pct / 100, true, true);
   });
 
+  /* =========================================================================
+   * 9. SAMPLER TRANSPORT, RECORDING & EVENT BINDINGS
+   * ========================================================================= */
+  function updatePlayBtnUI(playing) {
+    dom.btnPlayPause.classList.toggle('active-lit', playing);
+    dom.playBtnText.textContent = playing ? 'PAUSE' : 'PLAY';
+  }
+
+  function updateRecordExportUI() {
+    const rec = recorder.isRecording();
+    const canExport = !rec && recorder.hasData() && !state.isExporting;
+    dom.btnRecord.classList.toggle('active-rec', rec);
+    dom.btnRecord.disabled = state.recBusy || state.isExporting;
+    if (!rec) dom.recBtnText.textContent = 'REC';
+    dom.btnExportWav.disabled = !canExport;
+    dom.btnExportMp3.disabled = !canExport;
+  }
+
+  function stopSourcesOnly() {
+    for (let i = 0; i < activeSources.length; i++) {
+      activeSources[i].onended = null;
+      try { activeSources[i].stop(); } catch (e) {}
+    }
+    activeSources = [];
+  }
+
+  function playFrom(offsetSec, choke = true) {
+    if (!audioBuffer) return;
+    initAudio();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    if (choke) stopSourcesOnly();
+
+    const startOffset = clamp(offsetSec, 0, Math.max(0, audioBuffer.duration - 0.01));
+    const source = audioCtx.createBufferSource();
+    source.buffer = audioBuffer;
+    source.playbackRate.value = state.playbackRate;
+    source.connect(inputGain);
+    source.start(0, startOffset);
+
+    activeSources.push(source);
+    state.isPlaying = true;
+    state.playheadPos = startOffset;
+    state.lastFrameTime = performance.now();
+    updatePlayBtnUI(true);
+
+    source.onended = () => {
+      activeSources = activeSources.filter(s => s !== source);
+      if (activeSources.length === 0) {
+        state.isPlaying = false;
+        updatePlayBtnUI(false);
+      }
+    };
+  }
+
+  function seekTo(targetSec, label = '') {
+    if (!audioBuffer) return;
+    state.playheadPos = clamp(targetSec, 0, Math.max(0, audioBuffer.duration - 0.005));
+    state.lastFrameTime = performance.now();
+    dom.currentTimeDisplay.textContent = formatTime(state.playheadPos);
+    if (label) dom.statusText.textContent = `${label} ${formatTime(state.playheadPos)}`;
+    if (state.isPlaying) playFrom(state.playheadPos, true);
+  }
+
+  function nudgePlayhead(deltaSec) {
+    if (!audioBuffer) return;
+    const sign = deltaSec >= 0 ? '+' : '';
+    seekTo(state.playheadPos + deltaSec, `${sign}${deltaSec.toFixed(2)}s`);
+  }
+
+  function stopAll() {
+    stopSourcesOnly();
+    state.isPlaying = false;
+    state.playheadPos = 0;
+    updatePlayBtnUI(false);
+    dom.currentTimeDisplay.textContent = formatTime(0);
+  }
+
+  function togglePlayPause() {
+    if (!audioBuffer) return;
+    if (state.isPlaying) {
+      stopSourcesOnly();
+      state.isPlaying = false;
+      updatePlayBtnUI(false);
+    } else {
+      if (state.playheadPos >= audioBuffer.duration - 0.05) state.playheadPos = 0;
+      playFrom(state.playheadPos, true);
+    }
+  }
+
+  function setMode(newMode) {
+    state.mode = newMode;
+    dom.btnModeSet.classList.toggle('active-soft', state.mode === 'SET');
+    dom.btnModePlay.classList.toggle('active-lit', state.mode === 'PLAY');
+  }
+
+  function setCuePoint(code, timeSec) {
+    cuePoints[code] = timeSec;
+    if (timeSec === null) {
+      padEls[code].classList.remove('has-cue');
+      cueEls[code].textContent = '--:--.--';
+    } else {
+      padEls[code].classList.add('has-cue');
+      cueEls[code].textContent = formatTime(timeSec);
+      flashElement(padEls[code], 'playing', 140);
+    }
+  }
+
+  function handlePadAction(code, forceSet = false) {
+    if (!audioBuffer) return;
+    const p = PAD_MAP[code];
+    if (!p) return;
+
+    if (state.mode === 'SET' || forceSet) {
+      setCuePoint(code, state.playheadPos);
+      dom.statusText.textContent = `SET [${p.label}] ${formatTime(state.playheadPos)}`;
+    } else if (cuePoints[code] === null) {
+      dom.statusText.textContent = `[${p.label}] EMPTY`;
+    } else {
+      playFrom(cuePoints[code], dom.chkChoke.checked);
+      flashElement(padEls[code], 'playing', 140);
+      dom.statusText.textContent = `TRIG [${p.label}] ${formatTime(cuePoints[code])}`;
+    }
+  }
+
+  // 오디오 파일 로드
+  dom.fileInput.addEventListener('change', async (e) => {
+    const file = e.target.files[0];
+    dom.fileInput.value = '';
+    if (!file) return;
+
+    const myLoadId = ++state.loadSeq;
+    initAudio();
+    if (audioCtx.state === 'suspended') await audioCtx.resume();
+    stopAll();
+
+    dom.statusText.textContent = 'DECODING...';
+    try {
+      const buf = await file.arrayBuffer();
+      const decoded = await audioCtx.decodeAudioData(buf);
+      if (myLoadId !== state.loadSeq) return;
+
+      audioBuffer = decoded;
+      state.playheadPos = 0;
+      computeWavePeaks(audioBuffer, 1000);
+      dom.durationDisplay.textContent = `/ ${formatTime(audioBuffer.duration)}`;
+      dom.currentTimeDisplay.textContent = formatTime(0);
+
+      for (const p of PADS) setCuePoint(p.code, null);
+
+      dom.btnPlayPause.disabled = false;
+      dom.btnStop.disabled = false;
+      dom.btnAutoSlice.disabled = false;
+
+      state.hasDetectedBpm = false;
+      dom.valBpm.textContent = '...';
+      dom.bpmBaseLabel.textContent = '...';
+      dom.statusText.textContent = 'ANALYZING...';
+
+      setTimeout(() => {
+        if (myLoadId !== state.loadSeq) return;
+        const detected = detectBPM(audioBuffer);
+        if (detected !== null && Number.isFinite(detected)) {
+          state.baseBPM = detected;
+          state.hasDetectedBpm = true;
+          syncBpmUI();
+          dom.statusText.textContent = `${file.name.toUpperCase()} | ${formatBpm(detected)} BPM`;
+        } else {
+          state.hasDetectedBpm = false;
+          syncBpmUI();
+          dom.statusText.textContent = file.name.toUpperCase();
+        }
+      }, 15);
+    } catch (err) {
+      if (myLoadId !== state.loadSeq) return;
+      dom.statusText.textContent = 'DECODE ERROR';
+    }
+  });
+
+  // 트랜스포트 & 녹음 / 내보내기 버튼
+  dom.btnPlayPause.addEventListener('click', () => { togglePlayPause(); dom.btnPlayPause.blur(); });
+  dom.btnStop.addEventListener('click', () => { stopAll(); dom.btnStop.blur(); });
+
+  dom.btnRecord.addEventListener('click', async () => {
+    dom.btnRecord.blur();
+    if (state.recBusy || state.isExporting) return;
+    state.recBusy = true;
+    updateRecordExportUI();
+
+    try {
+      if (recorder.isRecording()) {
+        await recorder.stop();
+        const dur = recorder.getElapsedSec();
+        dom.statusText.textContent = recorder.hasData() ? `REC SAVED ${formatTime(dur)}` : 'REC EMPTY';
+      } else {
+        await recorder.start();
+        dom.recBtnText.textContent = '00:00';
+        dom.statusText.textContent = 'RECORDING...';
+      }
+    } catch (err) {
+      dom.statusText.textContent = 'REC ERROR';
+    } finally {
+      state.recBusy = false;
+      updateRecordExportUI();
+    }
+  });
+
+  dom.btnExportWav.addEventListener('click', () => {
+    dom.btnExportWav.blur();
+    if (state.isExporting || recorder.isRecording() || !recorder.hasData()) return;
+    state.isExporting = true;
+    updateRecordExportUI();
+    dom.statusText.textContent = 'WAV ENCODING...';
+
+    setTimeout(() => {
+      try {
+        const snap = recorder.getSnapshot();
+        const blob = encodeWavBlob(snap.chunksL, snap.chunksR, snap.totalFrames, snap.sampleRate);
+        triggerDownload(blob, makeTimestampFilename('wav'));
+        dom.statusText.textContent = 'WAV EXPORTED';
+      } catch (err) {
+        dom.statusText.textContent = 'WAV ERROR';
+      } finally {
+        state.isExporting = false;
+        updateRecordExportUI();
+      }
+    }, 10);
+  });
+
+  dom.btnExportMp3.addEventListener('click', async () => {
+    dom.btnExportMp3.blur();
+    if (state.isExporting || recorder.isRecording() || !recorder.hasData()) return;
+    state.isExporting = true;
+    updateRecordExportUI();
+    dom.statusText.textContent = 'MP3 0%';
+
+    try {
+      const snap = recorder.getSnapshot();
+      const blob = await encodeMp3BlobAsync(
+        snap.chunksL,
+        snap.chunksR,
+        snap.totalFrames,
+        snap.sampleRate,
+        (pct) => { dom.statusText.textContent = `MP3 ${pct}%`; }
+      );
+      triggerDownload(blob, makeTimestampFilename('mp3'));
+      dom.statusText.textContent = 'MP3 EXPORTED';
+    } catch (err) {
+      dom.statusText.textContent = 'MP3 LIB OFFLINE';
+    } finally {
+      state.isExporting = false;
+      updateRecordExportUI();
+    }
+  });
+
+  dom.btnAutoSlice.addEventListener('click', () => {
+    if (!audioBuffer) return;
+    const d = audioBuffer.duration;
+    for (let i = 0; i < PADS.length; i++) {
+      setCuePoint(PADS[i].code, (d * i) / PADS.length);
+    }
+    setMode('PLAY');
+    dom.statusText.textContent = '8-SLICE';
+    dom.btnAutoSlice.blur();
+  });
+
+  dom.btnModeSet.addEventListener('click', () => { setMode('SET'); dom.btnModeSet.blur(); });
+  dom.btnModePlay.addEventListener('click', () => { setMode('PLAY'); dom.btnModePlay.blur(); });
+
+  dom.chkChoke.addEventListener('change', () => {
+    dom.chokePill.textContent = dom.chkChoke.checked ? 'ON' : 'OFF';
+    dom.chkChoke.blur();
+  });
+
+  // 8패드 & 드럼 패드 포인터 이벤트
+  for (const p of PADS) {
+    padEls[p.code].addEventListener('pointerdown', (e) => {
+      if (e.button !== 0 && e.pointerType === 'mouse') return;
+      e.preventDefault();
+      handlePadAction(p.code, false);
+    });
+  }
+
+  Object.entries(drumPadEls).forEach(([drum, pad]) => {
+    pad.addEventListener('pointerdown', (e) => {
+      if (e.button !== 0 && e.pointerType === 'mouse') return;
+      e.preventDefault();
+      triggerDrum(drum);
+    });
+  });
+
+  // 드럼 컨트롤
+  dom.btnDrumFx.addEventListener('click', () => {
+    state.drumToFx = !state.drumToFx;
+    dom.btnDrumFx.classList.toggle('active-lit', state.drumToFx);
+    connectDrumBus();
+    dom.statusText.textContent = state.drumToFx ? 'DRUM: FX' : 'DRUM: MASTER';
+    dom.btnDrumFx.blur();
+  });
+
+  dom.drumVolSlider.addEventListener('input', () => {
+    state.drumVolume = parseFloat(dom.drumVolSlider.value);
+    if (drumBus && audioCtx) {
+      drumBus.gain.setTargetAtTime(state.drumVolume, audioCtx.currentTime, 0.015);
+    }
+  });
+  dom.drumVolSlider.addEventListener('change', () => dom.drumVolSlider.blur());
+
+  const applyDrumGrit = (val) => {
+    state.drumGrit = clamp(val, 0, 1);
+    dom.drumGritSlider.value = state.drumGrit;
+    dom.drumGritVal.textContent = `${Math.round(state.drumGrit * 100)}%`;
+    if (drumGritNode && Math.abs(state.drumGrit - state.lastGritKey) > 1e-4) {
+      state.lastGritKey = state.drumGrit;
+      drumGritNode.curve = makeBreakcoreGritCurve(state.drumGrit);
+    }
+  };
+  dom.drumGritSlider.addEventListener('input', () => applyDrumGrit(parseFloat(dom.drumGritSlider.value)));
+  dom.drumGritSlider.addEventListener('change', () => dom.drumGritSlider.blur());
+  attachInlineNumberEdit(dom.drumGritVal, () => Math.round(state.drumGrit * 100), (pct) => applyDrumGrit(pct / 100));
+
+  // BPM 슬라이더 & 옥타브 버튼
+  dom.bpmSlider.addEventListener('input', () => {
+    if (!state.hasDetectedBpm || state.baseBPM <= 0) return;
+    const targetBpm = parseFloat(dom.bpmSlider.value);
+    if (!Number.isFinite(targetBpm)) return;
+    applyPlaybackRate(targetBpm / state.baseBPM, { updateKnob: true, updateBpm: false });
+    state.currentBPM = state.baseBPM * state.playbackRate;
+    dom.valBpm.textContent = formatBpm(state.currentBPM);
+  });
+  dom.bpmSlider.addEventListener('change', () => dom.bpmSlider.blur());
+
+  attachInlineNumberEdit(
+    dom.valBpm,
+    () => Number(state.currentBPM.toFixed(2)),
+    (enteredBpm) => {
+      if (!state.hasDetectedBpm || state.baseBPM <= 0) return;
+      const desiredRate = enteredBpm / state.baseBPM;
+      const clampedRate = clamp(desiredRate, 0.5, 2.0);
+      applyPlaybackRate(clampedRate, { updateKnob: true, updateBpm: true });
+      dom.statusText.textContent = Math.abs(desiredRate - clampedRate) > 0.001
+        ? `${formatBpm(state.baseBPM * 0.5)}–${formatBpm(state.baseBPM * 2.0)} BPM`
+        : `${formatBpm(state.currentBPM)} BPM (${formatRate(state.playbackRate)})`;
+    },
+    () => state.hasDetectedBpm
+  );
+
+  dom.btnBpmHalf.addEventListener('click', () => {
+    if (!state.hasDetectedBpm || state.baseBPM * 0.5 < 35) return;
+    state.baseBPM = Number((state.baseBPM * 0.5).toFixed(2));
+    syncBpmUI();
+    dom.statusText.textContent = `÷2 ${formatBpm(state.baseBPM)} BPM`;
+    dom.btnBpmHalf.blur();
+  });
+
+  dom.btnBpmDouble.addEventListener('click', () => {
+    if (!state.hasDetectedBpm || state.baseBPM * 2.0 > 380) return;
+    state.baseBPM = Number((state.baseBPM * 2.0).toFixed(2));
+    syncBpmUI();
+    dom.statusText.textContent = `×2 ${formatBpm(state.baseBPM)} BPM`;
+    dom.btnBpmDouble.blur();
+  });
+
+  // FX 셀렉트 / 바이패스 / 리셋
   dom.filterTypeSelect.addEventListener('change', () => {
     fxState.filterType = dom.filterTypeSelect.value;
     applyFilter();
@@ -2672,200 +3443,40 @@
     dom.btnResetFx.blur();
   });
 
-  // ====== 오디오 로드 & BPM 분석 ======
-  dom.fileInput.addEventListener('change', async (e) => {
-    const file = e.target.files[0];
-    dom.fileInput.value = '';
-    if (!file) return;
+  // 파형 스크러빙 & 휠 이동
+  function seekFromPointer(e) {
+    if (!audioBuffer) return;
+    const rect = dom.waveCanvas.getBoundingClientRect();
+    if (rect.width <= 0) return;
+    const ratio = clamp((e.clientX - rect.left) / rect.width, 0, 1);
+    seekTo(ratio * audioBuffer.duration, 'SEEK');
+  }
 
-    const myLoadId = ++loadSeq;
-    initAudio();
-    if (audioCtx.state === 'suspended') await audioCtx.resume();
-    stopAll();
-
-    dom.statusText.textContent = 'DECODING...';
-    try {
-      const buf = await file.arrayBuffer();
-      const decoded = await audioCtx.decodeAudioData(buf);
-      if (myLoadId !== loadSeq) return;
-
-      audioBuffer = decoded;
-      playheadPos = 0;
-      computeWavePeaks(audioBuffer, 1000);
-      dom.durationDisplay.textContent = `/ ${formatTime(audioBuffer.duration)}`;
-      dom.currentTimeDisplay.textContent = formatTime(0);
-
-      cueKeys.forEach(k => setCuePoint(k, null));
-
-      dom.btnPlayPause.disabled = false;
-      dom.btnStop.disabled = false;
-      dom.btnAutoSlice.disabled = false;
-
-      hasDetectedBpm = false;
-      dom.valBpm.textContent = '...';
-      dom.bpmBaseLabel.textContent = '...';
-      dom.statusText.textContent = 'ANALYZING...';
-
-      setTimeout(() => {
-        if (myLoadId !== loadSeq) return;
-        const detected = detectBPM(audioBuffer);
-        if (detected !== null && Number.isFinite(detected)) {
-          baseBPM = detected;
-          hasDetectedBpm = true;
-          syncBpmUI();
-          dom.statusText.textContent = `${file.name.toUpperCase()} | ${formatBpm(detected)} BPM`;
-        } else {
-          hasDetectedBpm = false;
-          syncBpmUI();
-          dom.statusText.textContent = file.name.toUpperCase();
-        }
-      }, 15);
-    } catch (err) {
-      if (myLoadId !== loadSeq) return;
-      dom.statusText.textContent = 'DECODE ERROR';
-    }
+  dom.waveCanvas.addEventListener('pointerdown', (e) => {
+    if (!audioBuffer || (e.button !== 0 && e.pointerType === 'mouse')) return;
+    state.isScrubbingWave = true;
+    dom.waveCanvas.setPointerCapture(e.pointerId);
+    seekFromPointer(e);
   });
-
-  // ====== 재생 / 정지 / 이동 ======
-  function playFrom(offsetSec, choke = true) {
-    if (!audioBuffer) return;
-    initAudio();
-    if (audioCtx.state === 'suspended') audioCtx.resume();
-    if (choke) stopSourcesOnly();
-
-    const startOffset = Math.max(0, Math.min(offsetSec, audioBuffer.duration - 0.01));
-    const source = audioCtx.createBufferSource();
-    source.buffer = audioBuffer;
-    source.playbackRate.value = playbackRate;
-    source.connect(inputGain);
-    source.start(0, startOffset);
-
-    activeSources.push(source);
-    isPlaying = true;
-    playheadPos = startOffset;
-    lastFrameTime = performance.now();
-    updatePlayBtnUI(true);
-
-    source.onended = () => {
-      activeSources = activeSources.filter(s => s !== source);
-      if (activeSources.length === 0) {
-        isPlaying = false;
-        updatePlayBtnUI(false);
-      }
-    };
-  }
-
-  function seekTo(targetSec, label = '') {
-    if (!audioBuffer) return;
-    playheadPos = Math.max(0, Math.min(audioBuffer.duration - 0.005, targetSec));
-    lastFrameTime = performance.now();
-    dom.currentTimeDisplay.textContent = formatTime(playheadPos);
-    if (label) dom.statusText.textContent = `${label} ${formatTime(playheadPos)}`;
-    if (isPlaying) playFrom(playheadPos, true);
-  }
-
-  function nudgePlayhead(deltaSec) {
-    if (!audioBuffer) return;
-    const sign = deltaSec >= 0 ? '+' : '';
-    seekTo(playheadPos + deltaSec, `${sign}${deltaSec.toFixed(2)}s`);
-  }
-
-  function updatePlayBtnUI(playing) {
-    dom.btnPlayPause.classList.toggle('active-lit', playing);
-    dom.btnPlayPause.innerHTML = playing ? '<span class="led"></span>PAUSE' : '<span class="led"></span>PLAY';
-  }
-
-  function stopSourcesOnly() {
-    for (let i = 0; i < activeSources.length; i++) {
-      activeSources[i].onended = null;
-      try { activeSources[i].stop(); } catch (e) {}
-    }
-    activeSources = [];
-  }
-
-  function stopAll() {
-    stopSourcesOnly();
-    isPlaying = false;
-    playheadPos = 0;
-    updatePlayBtnUI(false);
-    dom.currentTimeDisplay.textContent = formatTime(0);
-  }
-
-  function togglePlayPause() {
-    if (!audioBuffer) return;
-    if (isPlaying) {
-      stopSourcesOnly();
-      isPlaying = false;
-      updatePlayBtnUI(false);
-    } else {
-      if (playheadPos >= audioBuffer.duration - 0.05) playheadPos = 0;
-      playFrom(playheadPos, true);
-    }
-  }
-
-  dom.btnPlayPause.addEventListener('click', () => { togglePlayPause(); dom.btnPlayPause.blur(); });
-  dom.btnStop.addEventListener('click', () => { stopAll(); dom.btnStop.blur(); });
-
-  dom.btnAutoSlice.addEventListener('click', () => {
-    if (!audioBuffer) return;
-    const d = audioBuffer.duration;
-    setCuePoint('KeyW', 0);
-    setCuePoint('KeyA', d * 0.25);
-    setCuePoint('KeyS', d * 0.50);
-    setCuePoint('KeyD', d * 0.75);
-    setMode('PLAY');
-    dom.statusText.textContent = '4-SLICE';
-    dom.btnAutoSlice.blur();
+  dom.waveCanvas.addEventListener('pointermove', (e) => {
+    if (state.isScrubbingWave) seekFromPointer(e);
   });
+  const endWaveScrub = (e) => {
+    if (!state.isScrubbingWave) return;
+    state.isScrubbingWave = false;
+    try { dom.waveCanvas.releasePointerCapture(e.pointerId); } catch (err) {}
+  };
+  dom.waveCanvas.addEventListener('pointerup', endWaveScrub);
+  dom.waveCanvas.addEventListener('pointercancel', endWaveScrub);
 
-  dom.chkChoke.addEventListener('change', () => {
-    dom.chokePill.textContent = dom.chkChoke.checked ? 'ON' : 'OFF';
-    dom.chkChoke.blur();
-  });
-
-  function setMode(newMode) {
-    mode = newMode;
-    dom.btnModeSet.classList.toggle('active-soft', mode === 'SET');
-    dom.btnModePlay.classList.toggle('active-lit', mode === 'PLAY');
-  }
-  dom.btnModeSet.addEventListener('click', () => { setMode('SET'); dom.btnModeSet.blur(); });
-  dom.btnModePlay.addEventListener('click', () => { setMode('PLAY'); dom.btnModePlay.blur(); });
-
-  function setCuePoint(key, timeSec) {
-    cuePoints[key] = timeSec;
-    if (timeSec === null) {
-      padEls[key].classList.remove('has-cue');
-      cueEls[key].textContent = '--:--.--';
-    } else {
-      padEls[key].classList.add('has-cue');
-      cueEls[key].textContent = formatTime(timeSec);
-      flashElement(padEls[key], 'playing', 140);
-    }
-  }
-
-  function handlePadAction(key, forceSet = false) {
+  dom.waveCanvas.addEventListener('wheel', (e) => {
     if (!audioBuffer) return;
-    if (mode === 'SET' || forceSet) {
-      setCuePoint(key, playheadPos);
-      dom.statusText.textContent = `SET [${cueLabels[key]}] ${formatTime(playheadPos)}`;
-    } else if (cuePoints[key] === null) {
-      dom.statusText.textContent = `[${cueLabels[key]}] EMPTY`;
-    } else {
-      playFrom(cuePoints[key], dom.chkChoke.checked);
-      flashElement(padEls[key], 'playing', 140);
-      dom.statusText.textContent = `TRIG [${cueLabels[key]}] ${formatTime(cuePoints[key])}`;
-    }
-  }
+    e.preventDefault();
+    const step = e.shiftKey ? 0.01 : (parseFloat(dom.nudgeStepSelect.value) || 0.05);
+    nudgePlayhead((e.deltaY < 0 ? 1 : -1) * step);
+  }, { passive: false });
 
-  cueKeys.forEach(k => {
-    padEls[k].addEventListener('pointerdown', (e) => {
-      if (e.button !== 0 && e.pointerType === 'mouse') return;
-      e.preventDefault();
-      handlePadAction(k, false);
-    });
-  });
-
-  // ====== 키보드 입력 (포커스 충돌 방지) ======
+  // 키보드 컨트롤 (브라우저 조합 단축키 및 포커스 충돌 방지)
   window.addEventListener('keydown', (e) => {
     const active = document.activeElement;
     if (active) {
@@ -2876,11 +3487,8 @@
       }
     }
 
-    if (e.code === 'ArrowLeft' || e.code === 'ArrowRight' || e.code === 'Space' || e.code === 'Tab') {
-      e.preventDefault();
-    }
-
     if (e.code === 'ArrowLeft' || e.code === 'ArrowRight') {
+      e.preventDefault();
       if (!audioBuffer) return;
       let step = parseFloat(dom.nudgeStepSelect.value) || 0.05;
       if (e.shiftKey) step = 0.01;
@@ -2889,9 +3497,12 @@
       return;
     }
 
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+
+    if (e.code === 'Space' || e.code === 'Tab') e.preventDefault();
     if (e.repeat) return;
 
-    const drum = drumKeyMap[e.code];
+    const drum = DRUM_KEY_MAP[e.code];
     if (drum) {
       triggerDrum(drum);
       return;
@@ -2902,187 +3513,33 @@
     } else if (e.code === 'Escape') {
       stopAll();
     } else if (e.code === 'Tab') {
-      setMode(mode === 'SET' ? 'PLAY' : 'SET');
-    } else if (Object.prototype.hasOwnProperty.call(cuePoints, e.code)) {
+      setMode(state.mode === 'SET' ? 'PLAY' : 'SET');
+    } else if (PAD_MAP[e.code]) {
       handlePadAction(e.code, e.shiftKey);
     }
   });
 
-  // ====== 파형 스크러빙 ======
-  function seekFromPointer(e) {
-    if (!audioBuffer) return;
-    const rect = dom.waveCanvas.getBoundingClientRect();
-    if (rect.width <= 0) return;
-    const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
-    seekTo(ratio * audioBuffer.duration, 'SEEK');
-  }
-
-  dom.waveCanvas.addEventListener('pointerdown', (e) => {
-    if (!audioBuffer || (e.button !== 0 && e.pointerType === 'mouse')) return;
-    isScrubbingWave = true;
-    dom.waveCanvas.setPointerCapture(e.pointerId);
-    seekFromPointer(e);
-  });
-  dom.waveCanvas.addEventListener('pointermove', (e) => {
-    if (isScrubbingWave) seekFromPointer(e);
-  });
-  const endWaveScrub = (e) => {
-    if (!isScrubbingWave) return;
-    isScrubbingWave = false;
-    try { dom.waveCanvas.releasePointerCapture(e.pointerId); } catch (err) {}
-  };
-  dom.waveCanvas.addEventListener('pointerup', endWaveScrub);
-  dom.waveCanvas.addEventListener('pointercancel', endWaveScrub);
-
-  dom.waveCanvas.addEventListener('wheel', (e) => {
-    if (!audioBuffer) return;
-    e.preventDefault();
-    let step = parseFloat(dom.nudgeStepSelect.value) || 0.05;
-    if (e.shiftKey) step = 0.01;
-    nudgePlayhead((e.deltaY < 0 ? 1 : -1) * step);
-  }, { passive: false });
-
-  // ====== 렌더링 ======
-  function computeWavePeaks(buffer, bins) {
-    const data = buffer.getChannelData(0);
-    const step = Math.max(1, Math.floor(data.length / bins));
-    const stride = Math.max(1, Math.floor(step / 60));
-    wavePeaks = new Array(bins);
-    for (let i = 0; i < bins; i++) {
-      let max = 0;
-      const start = i * step;
-      for (let j = 0; j < step; j += stride) {
-        const v = data[start + j] || 0;
-        const av = v < 0 ? -v : v;
-        if (av > max) max = av;
-      }
-      wavePeaks[i] = max;
-    }
-    waveCacheDirty = true;
-  }
-
-  function drawWaveform() {
-    const { w, h } = canvasSizes.wave;
-    if (w <= 0 || h <= 0) return;
-    if (waveCacheDirty) rebuildWaveCache();
-    waveCtx.drawImage(waveCacheCanvas, 0, 0, w, h);
-    if (!audioBuffer) return;
-
-    const invDur = 1 / audioBuffer.duration;
-
-    for (let i = 0; i < cueKeys.length; i++) {
-      const key = cueKeys[i];
-      const t = cuePoints[key];
-      if (t === null) continue;
-      const x = Math.round(t * invDur * w) + 0.5;
-      waveCtx.strokeStyle = cueColors[key];
-      waveCtx.lineWidth = 1.5;
-      waveCtx.beginPath();
-      waveCtx.moveTo(x, 0);
-      waveCtx.lineTo(x, h);
-      waveCtx.stroke();
-
-      waveCtx.fillStyle = cueColors[key];
-      waveCtx.fillRect(x - 1, 0, 18, 16);
-      waveCtx.fillStyle = '#0c0d0e';
-      waveCtx.font = '700 11px "Jost", "Futura", sans-serif';
-      waveCtx.textAlign = 'center';
-      waveCtx.fillText(cueLabels[key], x + 8, 12);
-    }
-
-    const px = Math.round(playheadPos * invDur * w) + 0.5;
-    waveCtx.strokeStyle = '#ffffff';
-    waveCtx.lineWidth = 1.5;
-    waveCtx.beginPath();
-    waveCtx.moveTo(px, 0);
-    waveCtx.lineTo(px, h);
-    waveCtx.stroke();
-
-    waveCtx.fillStyle = '#ffffff';
-    waveCtx.beginPath();
-    waveCtx.moveTo(px, h - 7);
-    waveCtx.lineTo(px - 5, h);
-    waveCtx.lineTo(px + 5, h);
-    waveCtx.closePath();
-    waveCtx.fill();
-  }
-
-  function drawVisualizerAndMeter() {
-    const { w, h } = canvasSizes.vis;
-    const { w: mw, h: mh } = canvasSizes.meter;
-    if (w <= 0 || h <= 0 || mw <= 0 || mh <= 0) return;
-
-    visCtx.fillStyle = '#0c0d0e';
-    visCtx.fillRect(0, 0, w, h);
-    drawGrid(visCtx, w, h, 8, 4);
-
-    meterCtx.fillStyle = '#0c0d0e';
-    meterCtx.fillRect(0, 0, mw, mh);
-
-    if (!analyser || !freqData || !timeData) return;
-
-    analyser.getByteFrequencyData(freqData);
-    const barW = w / PEAK_BINS;
-    const drawW = Math.max(1, barW - 2);
-    const usableH = h - 8;
-
-    for (let i = 0; i < PEAK_BINS; i++) {
-      const val = freqData[i] / 255;
-      peakHold[i] = val > peakHold[i] ? val : Math.max(0, peakHold[i] - 0.012);
-
-      const barH = val * usableH;
-      const x = i * barW + 1;
-      visCtx.fillStyle = val > 0.78 ? '#dfe3e8' : '#5e646c';
-      visCtx.fillRect(x, h - barH, drawW, barH);
-
-      if (peakHold[i] > 0.02) {
-        visCtx.fillStyle = peakHold[i] > 0.8 ? '#ffffff' : '#aeb4bc';
-        visCtx.fillRect(x, h - peakHold[i] * usableH - 2, drawW, 2);
-      }
-    }
-
-    analyser.getByteTimeDomainData(timeData);
-    let maxAmp = 0;
-    const sliceW = w / timeData.length;
-    visCtx.lineWidth = 1.5;
-    visCtx.strokeStyle = '#eef1f5';
-    visCtx.beginPath();
-    for (let i = 0; i < timeData.length; i++) {
-      const norm = (timeData[i] - 128) / 128;
-      const an = norm < 0 ? -norm : norm;
-      if (an > maxAmp) maxAmp = an;
-      const y = h * 0.5 + norm * (h * 0.44);
-      if (i === 0) visCtx.moveTo(0, y);
-      else visCtx.lineTo(i * sliceW, y);
-    }
-    visCtx.stroke();
-
-    meterPeakHold = maxAmp > meterPeakHold ? maxAmp : Math.max(0, meterPeakHold - 0.015);
-    const segs = 22;
-    const segH = (mh - 6) / segs;
-    const rectH = Math.max(1, segH - 2);
-    const activeSegs = Math.round(Math.min(1, maxAmp * 1.15) * segs);
-    const peakSeg = Math.round(Math.min(1, meterPeakHold * 1.15) * segs);
-
-    for (let s = 0; s < segs; s++) {
-      const y = mh - 3 - (s + 1) * segH + 1;
-      let col = '#1a1c1f';
-      if (s < activeSegs || s === peakSeg - 1) {
-        col = s >= segs - 3 ? '#ffffff' : (s >= segs - 7 ? '#c2c7ce' : '#7a8089');
-      }
-      meterCtx.fillStyle = col;
-      meterCtx.fillRect(3, y, mw - 6, rectH);
-    }
-  }
-
-  // ====== 메인 루프 ======
+  /* =========================================================================
+   * 10. MAIN RENDER LOOP
+   * ========================================================================= */
+  let lastRecSecShown = -1;
   function loop(now) {
-    if (isPlaying && audioBuffer) {
-      const dt = Math.min(0.1, Math.max(0, (now - lastFrameTime) / 1000));
-      playheadPos = Math.min(audioBuffer.duration, playheadPos + dt * playbackRate);
-      dom.currentTimeDisplay.textContent = formatTime(playheadPos);
+    if (state.isPlaying && audioBuffer) {
+      const dt = clamp((now - state.lastFrameTime) / 1000, 0, 0.1);
+      state.playheadPos = Math.min(audioBuffer.duration, state.playheadPos + dt * state.playbackRate);
+      dom.currentTimeDisplay.textContent = formatTime(state.playheadPos);
     }
-    lastFrameTime = now;
+    state.lastFrameTime = now;
+
+    if (recorder.isRecording()) {
+      const sec = Math.floor(recorder.getElapsedSec());
+      if (sec !== lastRecSecShown) {
+        lastRecSecShown = sec;
+        dom.recBtnText.textContent = formatShortTime(sec);
+      }
+    } else {
+      lastRecSecShown = -1;
+    }
 
     drawWaveform();
     drawVisualizerAndMeter();
