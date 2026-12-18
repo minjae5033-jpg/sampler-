@@ -3,25 +3,28 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>WASD SAMPLER MK-II // BREAKCORE DRUMS & ANALOG FX</title>
+  <title>PRIME SAMPLER // BREAKCORE DRUMS &amp; ANALOG FX</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-void: #191d20;
-      --chassis: #282e33;
-      --panel: #31383e;
-      --panel-alt: #2c3238;
-      --bevel-light: #434c54;
-      --bevel-dark: #1b1f23;
-      --screen-bg: #13171a;
-      --text-main: #d8dfe5;
-      --text-dim: #8a959f;
-      --fl-green: #58db74;
-      --fl-orange: #ff8c2b;
-      --fl-cyan: #54c5f8;
-      --fl-amber: #f5c242;
-      --fl-red: #f25555;
-      --mono: "JetBrains Mono", "Consolas", "Courier New", monospace;
-      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --bg-void: #0f1011;
+      --chassis: #1e2022;
+      --panel: #26282b;
+      --panel-alt: #212326;
+      --bevel-light: #3c3f44;
+      --bevel-dark: #111214;
+      --screen-bg: #0c0d0e;
+      --text-main: #e6e8eb;
+      --text-dim: #8b9097;
+      --mono-bright: #f4f6f8;
+      --mono-silver: #c8cdd3;
+      --mono-steel: #9ca2aa;
+      --mono-stone: #dad7d0;
+      --mono-dim: #636870;
+      --sans: "Futura", "Jost", "Century Gothic", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      --num: "Jost", "Futura", "Consolas", monospace;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -42,10 +45,10 @@
       margin: 0 auto;
       background: var(--chassis);
       border: 1px solid var(--bevel-dark);
-      box-shadow: inset 0 1px 0 var(--bevel-light), 0 12px 32px rgba(0, 0, 0, 0.55);
+      box-shadow: inset 0 1px 0 var(--bevel-light), 0 14px 36px rgba(0, 0, 0, 0.65);
     }
 
-    /* 상단 FL 스타일 트랜스포트 툴바 */
+    /* 상단 FL 스타일 모노크롬 트랜스포트 툴바 */
     .toolbar {
       display: flex;
       flex-wrap: wrap;
@@ -53,37 +56,40 @@
       justify-content: space-between;
       gap: 10px;
       padding: 8px 12px;
-      background: #23282d;
+      background: #191b1d;
       border-bottom: 1px solid var(--bevel-dark);
-      box-shadow: inset 0 1px 0 #384047;
+      box-shadow: inset 0 1px 0 #313438;
     }
 
     .brand {
       display: flex;
       align-items: center;
       gap: 10px;
-      padding-right: 12px;
+      padding-right: 14px;
       border-right: 1px solid var(--bevel-dark);
     }
     .brand-led {
-      width: 8px;
-      height: 8px;
-      background: var(--fl-orange);
-      box-shadow: 0 0 6px var(--fl-orange);
+      width: 7px;
+      height: 7px;
+      background: var(--mono-bright);
+      box-shadow: 0 0 7px rgba(244, 246, 248, 0.85);
     }
     .brand-title {
-      font-size: 12px;
+      font-size: 13px;
       font-weight: 700;
-      letter-spacing: 1.4px;
-      color: #e4eaef;
+      letter-spacing: 2.6px;
+      color: #f4f6f8;
+      text-transform: uppercase;
     }
     .brand-sub {
-      font-family: var(--mono);
+      font-family: var(--num);
       font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 1.2px;
       color: var(--text-dim);
-      border: 1px solid #3c444c;
-      padding: 1px 5px;
-      background: #1d2125;
+      border: 1px solid #35383d;
+      padding: 1px 6px;
+      background: #141517;
     }
 
     .transport-group {
@@ -96,14 +102,15 @@
     /* 각진 하드웨어 버튼 */
     .hw-btn {
       appearance: none;
-      background: linear-gradient(180deg, #3c444c 0%, #2f363c 100%);
+      font-family: var(--sans);
+      background: linear-gradient(180deg, #34373b 0%, #27292d 100%);
       color: var(--text-main);
       border: 1px solid var(--bevel-dark);
-      box-shadow: inset 0 1px 0 #505a63;
-      padding: 6px 11px;
+      box-shadow: inset 0 1px 0 #484c52;
+      padding: 6px 12px;
       font-size: 11px;
       font-weight: 600;
-      letter-spacing: 0.6px;
+      letter-spacing: 1.2px;
       text-transform: uppercase;
       cursor: pointer;
       display: inline-flex;
@@ -113,37 +120,39 @@
       transition: background 0.08s;
     }
     .hw-btn:hover:not(:disabled) {
-      background: linear-gradient(180deg, #464f58 0%, #373f46 100%);
+      background: linear-gradient(180deg, #3e4247 0%, #303338 100%);
     }
     .hw-btn:active:not(:disabled) {
-      background: #252b30;
-      box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.6);
+      background: #1e2023;
+      box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.7);
     }
     .hw-btn:disabled {
-      opacity: 0.4;
+      opacity: 0.35;
       cursor: not-allowed;
     }
     .hw-btn .led {
       width: 6px;
       height: 6px;
-      background: #48525b;
-      border: 1px solid #1a1e22;
+      background: #3e4248;
+      border: 1px solid #121315;
     }
-    .hw-btn.active-green {
-      background: linear-gradient(180deg, #39463e 0%, #2b352f 100%);
-      color: #e9ffed;
+    .hw-btn.active-lit {
+      background: linear-gradient(180deg, #3e4247 0%, #2d3034 100%);
+      color: #ffffff;
+      box-shadow: inset 0 1px 0 #5b6068;
     }
-    .hw-btn.active-green .led {
-      background: var(--fl-green);
-      box-shadow: 0 0 6px var(--fl-green);
+    .hw-btn.active-lit .led {
+      background: var(--mono-bright);
+      box-shadow: 0 0 7px rgba(255, 255, 255, 0.9);
     }
-    .hw-btn.active-orange {
-      background: linear-gradient(180deg, #493b2e 0%, #382d23 100%);
-      color: #fff0e2;
+    .hw-btn.active-soft {
+      background: linear-gradient(180deg, #383b40 0%, #2a2c30 100%);
+      color: #f0f2f5;
+      box-shadow: inset 0 1px 0 #52565e;
     }
-    .hw-btn.active-orange .led {
-      background: var(--fl-orange);
-      box-shadow: 0 0 6px var(--fl-orange);
+    .hw-btn.active-soft .led {
+      background: var(--mono-silver);
+      box-shadow: 0 0 6px rgba(200, 205, 211, 0.8);
     }
 
     input[type="file"] { display: none; }
@@ -154,29 +163,33 @@
       align-items: center;
       gap: 12px;
       background: var(--screen-bg);
-      border: 1px solid #111417;
-      box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.85), 0 1px 0 #3f474f;
-      padding: 4px 10px;
-      font-family: var(--mono);
+      border: 1px solid #090a0b;
+      box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.9), 0 1px 0 #35383d;
+      padding: 4px 11px;
+      font-family: var(--num);
+      font-variant-numeric: tabular-nums;
     }
     .lcd-time {
       font-size: 14px;
-      font-weight: 700;
-      color: var(--fl-green);
-      letter-spacing: 0.8px;
+      font-weight: 600;
+      color: var(--mono-bright);
+      letter-spacing: 1px;
     }
     .lcd-dur {
       font-size: 11px;
-      color: #6b7d8a;
+      color: #6f747c;
+      letter-spacing: 0.6px;
     }
     .lcd-status {
       font-size: 11px;
-      color: var(--fl-amber);
+      font-weight: 500;
+      letter-spacing: 0.8px;
+      color: var(--mono-silver);
       max-width: 260px;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      border-left: 1px solid #262e35;
+      border-left: 1px solid #23262a;
       padding-left: 10px;
     }
 
@@ -205,21 +218,21 @@
       justify-content: space-between;
       gap: 8px;
       padding: 5px 10px;
-      background: #252a2f;
-      border-top: 1px solid #3c444c;
+      background: #1b1d1f;
+      border-top: 1px solid #33363b;
       border-bottom: 1px solid var(--bevel-dark);
       font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 1px;
+      font-weight: 600;
+      letter-spacing: 1.5px;
       text-transform: uppercase;
       color: var(--text-dim);
     }
     .section-header .hint {
-      font-family: var(--mono);
+      font-family: var(--num);
       font-size: 10px;
-      font-weight: 400;
-      letter-spacing: 0;
-      color: #707b85;
+      font-weight: 500;
+      letter-spacing: 0.8px;
+      color: #6b7078;
     }
     .header-controls {
       display: flex;
@@ -230,12 +243,13 @@
     .ctrl-pair {
       display: inline-flex;
       align-items: center;
-      gap: 4px;
+      gap: 5px;
     }
     .ctrl-val {
-      font-family: var(--mono);
+      font-family: var(--num);
+      font-variant-numeric: tabular-nums;
       font-size: 10px;
-      color: #cfd7de;
+      color: #d2d6dc;
       min-width: 30px;
       text-align: right;
     }
@@ -249,8 +263,8 @@
     /* 리세스 스크린 (비주얼라이저 / 파형) */
     .screen-wrap {
       background: var(--screen-bg);
-      border: 1px solid #101316;
-      box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.85), 0 1px 0 var(--bevel-light);
+      border: 1px solid #090a0b;
+      box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.9), 0 1px 0 var(--bevel-light);
       position: relative;
     }
     .vis-grid {
@@ -275,15 +289,19 @@
       justify-content: space-between;
       gap: 8px;
       padding: 8px 10px;
-      background: #292f35;
+      background: #1f2124;
       border-bottom: 1px solid var(--bevel-dark);
-      box-shadow: inset 0 1px 0 #3a424a;
+      box-shadow: inset 0 1px 0 #313439;
     }
     .mode-help {
       font-size: 11px;
-      color: #a6b1bb;
+      color: #9ba1a9;
     }
-    .mode-help strong { color: var(--fl-orange); font-weight: 600; }
+    .mode-help strong {
+      color: var(--mono-bright);
+      font-weight: 600;
+      letter-spacing: 0.6px;
+    }
 
     /* 하단 FPC 스타일 WASD 샘플러 패드 */
     .pad-area {
@@ -298,9 +316,9 @@
     }
 
     .dpad-housing {
-      background: #22272b;
-      border: 1px solid #14171a;
-      box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.65), 0 1px 0 #3c444c;
+      background: #18191c;
+      border: 1px solid #0d0e10;
+      box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.7), 0 1px 0 #33363b;
       padding: 8px;
     }
     .dpad-grid {
@@ -310,9 +328,9 @@
       gap: 6px;
     }
     .pad {
-      background: linear-gradient(180deg, #3c434a 0%, #2f353b 100%);
-      border: 1px solid #16191c;
-      box-shadow: inset 0 1px 0 #515a63, 0 2px 3px rgba(0, 0, 0, 0.4);
+      background: linear-gradient(180deg, #323539 0%, #26282c 100%);
+      border: 1px solid #101113;
+      box-shadow: inset 0 1px 0 #474b51, 0 2px 3px rgba(0, 0, 0, 0.45);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -321,49 +339,53 @@
       cursor: pointer;
       position: relative;
       border-radius: 1px;
-      transition: transform 0.05s;
+      transition: transform 0.05s, background 0.05s;
     }
     .pad::before {
       content: "";
       width: 100%;
       height: 3px;
-      background: #1d2226;
-      border-bottom: 1px solid #49525a;
+      background: #17181b;
+      border-bottom: 1px solid #3f4349;
     }
     .pad.has-cue::before {
       background: var(--pad-color);
-      box-shadow: 0 0 6px var(--pad-color);
+      box-shadow: 0 0 6px rgba(244, 246, 248, 0.45);
       border-bottom-color: transparent;
     }
     .pad .key-cap {
-      font-family: var(--mono);
+      font-family: var(--sans);
       font-size: 17px;
       font-weight: 700;
-      color: #cfd7de;
+      letter-spacing: 1px;
+      color: #d6dade;
       line-height: 1;
     }
     .pad .cue-time {
-      font-family: var(--mono);
+      font-family: var(--num);
+      font-variant-numeric: tabular-nums;
       font-size: 10px;
-      color: #84909b;
-      background: #1a1e22;
-      border: 1px solid #262c32;
+      letter-spacing: 0.4px;
+      color: #777d85;
+      background: #131416;
+      border: 1px solid #222529;
       padding: 2px 4px;
       width: 100%;
       text-align: center;
     }
     .pad.has-cue .cue-time { color: var(--pad-color); }
     .pad.playing {
-      background: #464f57;
+      background: #42464c;
       transform: translateY(1px);
-      box-shadow: inset 0 0 0 1px var(--pad-color), 0 0 10px rgba(0, 0, 0, 0.5);
+      box-shadow: inset 0 0 0 1px var(--pad-color), 0 0 10px rgba(255, 255, 255, 0.14);
     }
     .pad.playing .key-cap { color: #ffffff; }
 
-    .pad-w { grid-column: 2; grid-row: 1; --pad-color: var(--fl-red); }
-    .pad-a { grid-column: 1; grid-row: 2; --pad-color: var(--fl-cyan); }
-    .pad-s { grid-column: 2; grid-row: 2; --pad-color: var(--fl-green); }
-    .pad-d { grid-column: 3; grid-row: 2; --pad-color: var(--fl-amber); }
+    /* 모노크롬 톤 계층 */
+    .pad-w { grid-column: 2; grid-row: 1; --pad-color: var(--mono-bright); }
+    .pad-a { grid-column: 1; grid-row: 2; --pad-color: var(--mono-silver); }
+    .pad-s { grid-column: 2; grid-row: 2; --pad-color: var(--mono-steel); }
+    .pad-d { grid-column: 3; grid-row: 2; --pad-color: var(--mono-stone); }
 
     .sampler-meta {
       flex: 1;
@@ -378,44 +400,48 @@
       align-items: center;
       justify-content: space-between;
       padding: 7px 10px;
-      background: #23282d;
-      border: 1px solid #16191c;
-      box-shadow: inset 0 1px 0 #373f47;
+      background: #191b1e;
+      border: 1px solid #101113;
+      box-shadow: inset 0 1px 0 #2f3237;
       font-size: 11px;
+      letter-spacing: 0.5px;
       cursor: pointer;
     }
     .choke-switch input { display: none; }
     .switch-pill {
-      font-family: var(--mono);
+      font-family: var(--num);
       font-size: 10px;
-      font-weight: 700;
+      font-weight: 600;
+      letter-spacing: 1px;
       padding: 2px 8px;
-      background: #171b1e;
-      border: 1px solid #3b444c;
-      color: #6f7a84;
+      background: #111214;
+      border: 1px solid #35383e;
+      color: #686d75;
     }
     .choke-switch input:checked + .switch-pill {
-      color: var(--fl-green);
-      border-color: var(--fl-green);
-      box-shadow: 0 0 6px rgba(88, 219, 116, 0.25);
+      color: var(--mono-bright);
+      border-color: var(--mono-bright);
+      box-shadow: 0 0 6px rgba(244, 246, 248, 0.22);
     }
 
     .key-legend {
-      background: #23282d;
-      border: 1px solid #16191c;
+      background: #191b1e;
+      border: 1px solid #101113;
       padding: 8px 10px;
       font-size: 11px;
-      color: #939fa9;
-      line-height: 1.72;
+      color: #8f959d;
+      line-height: 1.75;
     }
     .key-legend kbd {
       display: inline-block;
-      font-family: var(--mono);
+      font-family: var(--num);
       font-size: 10px;
-      color: #d8dfe5;
-      background: #343c43;
-      border: 1px solid #16191c;
-      box-shadow: inset 0 1px 0 #4f5962;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      color: #e4e7eb;
+      background: #2c2f34;
+      border: 1px solid #101113;
+      box-shadow: inset 0 1px 0 #454950;
       padding: 0 5px;
       margin-right: 3px;
     }
@@ -430,9 +456,9 @@
       justify-content: center;
     }
     .drum-housing {
-      background: #22272b;
-      border: 1px solid #14171a;
-      box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.65), 0 1px 0 #3c444c;
+      background: #18191c;
+      border: 1px solid #0d0e10;
+      box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.7), 0 1px 0 #33363b;
       padding: 8px;
     }
     .drum-grid {
@@ -444,9 +470,9 @@
       .drum-grid { grid-template-columns: repeat(2, 1fr); }
     }
     .drum-pad {
-      background: linear-gradient(180deg, #3c434a 0%, #2d3339 100%);
-      border: 1px solid #15181b;
-      box-shadow: inset 0 1px 0 #525b64, 0 2px 3px rgba(0, 0, 0, 0.45);
+      background: linear-gradient(180deg, #323539 0%, #25272b 100%);
+      border: 1px solid #101113;
+      box-shadow: inset 0 1px 0 #484c52, 0 2px 3px rgba(0, 0, 0, 0.45);
       padding: 7px 8px 9px;
       min-height: 82px;
       display: flex;
@@ -461,7 +487,7 @@
       width: 100%;
       height: 3px;
       background: var(--drum-color);
-      opacity: 0.5;
+      opacity: 0.35;
       transition: opacity 0.05s, box-shadow 0.05s;
     }
     .drum-pad-mid {
@@ -471,58 +497,60 @@
       margin: 6px 0 3px;
     }
     .drum-key {
-      font-family: var(--mono);
+      font-family: var(--num);
       font-size: 16px;
       font-weight: 700;
-      color: #e4ebf1;
-      background: #1b2024;
-      border: 1px solid #2b3239;
-      padding: 1px 7px;
+      color: #e6e9ec;
+      background: #141518;
+      border: 1px solid #26292e;
+      padding: 1px 8px;
     }
     .drum-tag {
-      font-family: var(--mono);
+      font-family: var(--num);
       font-size: 9px;
-      color: #828e99;
-      letter-spacing: 0.5px;
+      font-weight: 500;
+      color: #7c828a;
+      letter-spacing: 0.9px;
     }
     .drum-name {
       font-size: 11px;
       font-weight: 700;
-      letter-spacing: 0.7px;
-      color: #d0d9e1;
+      letter-spacing: 1.1px;
+      color: #d6dae0;
       text-transform: uppercase;
     }
     .drum-sub {
-      font-family: var(--mono);
+      font-family: var(--num);
       font-size: 9px;
-      color: #7c8894;
+      letter-spacing: 0.6px;
+      color: #747a82;
       margin-top: 2px;
     }
     .drum-pad.hit {
-      background: #48525b;
+      background: #42464c;
       transform: translateY(1px);
-      box-shadow: inset 0 0 0 1px var(--drum-color), 0 0 12px rgba(0, 0, 0, 0.55);
+      box-shadow: inset 0 0 0 1px var(--drum-color), 0 0 12px rgba(255, 255, 255, 0.16);
     }
     .drum-pad.hit::before {
       opacity: 1;
-      box-shadow: 0 0 8px var(--drum-color);
+      box-shadow: 0 0 8px rgba(244, 246, 248, 0.75);
     }
     .drum-pad.hit .drum-key {
-      color: #111417;
+      color: #0e0f11;
       background: var(--drum-color);
       border-color: var(--drum-color);
     }
     .drum-pad.hit .drum-name { color: #ffffff; }
 
-    .drum-hh   { --drum-color: var(--fl-cyan); }
-    .drum-kick { --drum-color: var(--fl-red); }
-    .drum-snr  { --drum-color: var(--fl-orange); }
-    .drum-perc { --drum-color: var(--fl-green); }
+    .drum-hh   { --drum-color: var(--mono-silver); }
+    .drum-kick { --drum-color: var(--mono-bright); }
+    .drum-snr  { --drum-color: var(--mono-stone); }
+    .drum-perc { --drum-color: var(--mono-steel); }
 
     .mini-range {
       width: 64px;
       height: 4px;
-      accent-color: var(--fl-orange);
+      accent-color: #d8dce2;
       cursor: pointer;
     }
 
@@ -531,23 +559,23 @@
       flex: 1;
       display: flex;
       flex-direction: column;
-      background: #22272c;
+      background: #191b1e;
     }
 
     .fx-unit {
       background: var(--panel);
       border-bottom: 1px solid var(--bevel-dark);
-      box-shadow: inset 0 1px 0 #414a52;
+      box-shadow: inset 0 1px 0 #373a40;
       padding: 9px 12px 11px;
     }
-    .fx-unit.bypassed { opacity: 0.55; }
+    .fx-unit.bypassed { opacity: 0.45; }
     .fx-unit-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
       margin-bottom: 10px;
       padding-bottom: 6px;
-      border-bottom: 1px solid #252a2f;
+      border-bottom: 1px solid #1c1e21;
     }
     .fx-title-wrap {
       display: flex;
@@ -556,36 +584,39 @@
       cursor: pointer;
     }
     .fx-power {
-      width: 9px;
-      height: 9px;
-      background: var(--fl-green);
-      border: 1px solid #13171a;
-      box-shadow: 0 0 6px var(--fl-green);
+      width: 8px;
+      height: 8px;
+      background: var(--mono-bright);
+      border: 1px solid #0e0f11;
+      box-shadow: 0 0 6px rgba(244, 246, 248, 0.75);
       cursor: pointer;
     }
     .fx-unit.bypassed .fx-power {
-      background: #3d454d;
+      background: #35383e;
       box-shadow: none;
     }
     .fx-name {
       font-size: 11px;
       font-weight: 700;
-      letter-spacing: 0.9px;
-      color: #dde4ea;
+      letter-spacing: 1.3px;
+      color: #e2e5e9;
     }
     .fx-slot-num {
-      font-family: var(--mono);
+      font-family: var(--num);
       font-size: 10px;
-      color: #77838e;
+      letter-spacing: 0.8px;
+      color: #747981;
     }
 
     select.hw-select {
-      background: #1e2328;
-      color: #cfd7de;
-      border: 1px solid #121518;
-      box-shadow: 0 1px 0 #434c54;
-      font-family: var(--mono);
+      background: #16181a;
+      color: #d6dae0;
+      border: 1px solid #0c0d0f;
+      box-shadow: 0 1px 0 #3a3d42;
+      font-family: var(--num);
       font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.7px;
       padding: 2px 6px;
       outline: none;
       cursor: pointer;
@@ -620,30 +651,34 @@
       margin-top: 4px;
       font-size: 10px;
       font-weight: 600;
-      letter-spacing: 0.5px;
-      color: #9ba6b0;
+      letter-spacing: 1px;
+      color: #9398a0;
       text-transform: uppercase;
     }
     .knob-val {
       margin-top: 2px;
-      font-family: var(--mono);
+      font-family: var(--num);
+      font-variant-numeric: tabular-nums;
       font-size: 10px;
-      color: #dce4eb;
-      background: #181c20;
-      border: 1px solid #23292f;
+      font-weight: 500;
+      letter-spacing: 0.4px;
+      color: #e2e5e9;
+      background: #131416;
+      border: 1px solid #1e2024;
       padding: 1px 5px;
-      min-width: 62px;
+      min-width: 64px;
       text-align: center;
     }
 
     .rack-footer {
       margin-top: auto;
       padding: 7px 12px;
-      background: #202529;
-      border-top: 1px solid #394149;
-      font-family: var(--mono);
+      background: #17191b;
+      border-top: 1px solid #2e3136;
+      font-family: var(--num);
       font-size: 10px;
-      color: #74808a;
+      letter-spacing: 0.8px;
+      color: #6c7179;
       display: flex;
       justify-content: space-between;
     }
@@ -656,8 +691,8 @@
     <div class="toolbar">
       <div class="brand">
         <div class="brand-led"></div>
-        <div class="brand-title">WASD SAMPLER</div>
-        <div class="brand-sub">MK-II // BREAKCORE EDITION</div>
+        <div class="brand-title">PRIME SAMPLER</div>
+        <div class="brand-sub">MK-II // BREAKCORE</div>
       </div>
 
       <div class="transport-group">
@@ -717,7 +752,7 @@
         <!-- 모드 전환 스트립 -->
         <div class="mode-strip">
           <div class="transport-group">
-            <button id="btnModeSet" class="hw-btn active-orange"><span class="led"></span>SET CUE MODE</button>
+            <button id="btnModeSet" class="hw-btn active-soft"><span class="led"></span>SET CUE MODE</button>
             <button id="btnModePlay" class="hw-btn"><span class="led"></span>PLAY TRIGGER MODE</button>
           </div>
           <div class="mode-help" id="modeDesc">
@@ -773,7 +808,7 @@
           <div class="header-controls">
             <div class="ctrl-pair">
               <span class="hint">GRIT</span>
-              <input type="range" id="drumGritSlider" class="mini-range" min="0" max="1" step="0.02" value="0.50" title="아카이/테이프 비트 크런치 & 새추레이션" />
+              <input type="range" id="drumGritSlider" class="mini-range" min="0" max="1" step="0.02" value="0.50" title="아카이/테이프 비트 크런치 &amp; 새추레이션" />
               <span id="drumGritVal" class="ctrl-val">50%</span>
             </div>
             <div class="ctrl-pair">
@@ -805,7 +840,7 @@
                 </div>
                 <div>
                   <div class="drum-name">BREAK KICK</div>
-                  <div class="drum-sub">PUNCH // CLIPPED</div>
+                  <div class="drum-sub">HEAVY SUB // SLAM</div>
                 </div>
               </div>
               <div class="drum-pad drum-snr" data-drum="snare">
@@ -833,7 +868,7 @@
         </div>
       </div>
 
-      <!-- 우측: FL 스타일 FX 랙 -->
+      <!-- 우측: FL 스타일 모노크롬 FX 랙 -->
       <div class="col-right">
         <div class="section-header">
           <span>FX INSERT RACK</span>
@@ -857,12 +892,12 @@
             </div>
             <div class="knob-row">
               <div class="knob-wrap">
-                <div class="knob" id="knob-filterFreq" data-color="#54c5f8"></div>
+                <div class="knob" id="knob-filterFreq" data-color="#e8ecef"></div>
                 <div class="knob-label">CUTOFF</div>
                 <div class="knob-val" id="val-filterFreq">20000 Hz</div>
               </div>
               <div class="knob-wrap">
-                <div class="knob" id="knob-filterQ" data-color="#54c5f8"></div>
+                <div class="knob" id="knob-filterQ" data-color="#c4c9d0"></div>
                 <div class="knob-label">RES (Q)</div>
                 <div class="knob-val" id="val-filterQ">1.0</div>
               </div>
@@ -881,12 +916,12 @@
             </div>
             <div class="knob-row">
               <div class="knob-wrap">
-                <div class="knob" id="knob-reverbMix" data-color="#58db74"></div>
+                <div class="knob" id="knob-reverbMix" data-color="#e8ecef"></div>
                 <div class="knob-label">WET MIX</div>
                 <div class="knob-val" id="val-reverbMix">0%</div>
               </div>
               <div class="knob-wrap">
-                <div class="knob" id="knob-reverbSize" data-color="#58db74"></div>
+                <div class="knob" id="knob-reverbSize" data-color="#c4c9d0"></div>
                 <div class="knob-label">DECAY</div>
                 <div class="knob-val" id="val-reverbSize">2.2 s</div>
               </div>
@@ -905,17 +940,17 @@
             </div>
             <div class="knob-row">
               <div class="knob-wrap">
-                <div class="knob" id="knob-delayMix" data-color="#f5c242"></div>
+                <div class="knob" id="knob-delayMix" data-color="#e8ecef"></div>
                 <div class="knob-label">MIX</div>
                 <div class="knob-val" id="val-delayMix">0%</div>
               </div>
               <div class="knob-wrap">
-                <div class="knob" id="knob-delayTime" data-color="#f5c242"></div>
+                <div class="knob" id="knob-delayTime" data-color="#c4c9d0"></div>
                 <div class="knob-label">TIME</div>
                 <div class="knob-val" id="val-delayTime">0.30 s</div>
               </div>
               <div class="knob-wrap">
-                <div class="knob" id="knob-delayFb" data-color="#f5c242"></div>
+                <div class="knob" id="knob-delayFb" data-color="#a6acb5"></div>
                 <div class="knob-label">F.BACK</div>
                 <div class="knob-val" id="val-delayFb">40%</div>
               </div>
@@ -934,7 +969,7 @@
             </div>
             <div class="knob-row">
               <div class="knob-wrap">
-                <div class="knob" id="knob-distortion" data-color="#ff8c2b"></div>
+                <div class="knob" id="knob-distortion" data-color="#e8ecef"></div>
                 <div class="knob-label">DRIVE</div>
                 <div class="knob-val" id="val-distortion">0%</div>
               </div>
@@ -945,7 +980,7 @@
           <div class="fx-unit" id="unit-master">
             <div class="fx-unit-head">
               <div class="fx-title-wrap" style="cursor:default;">
-                <div class="fx-power" style="background:var(--fl-orange); box-shadow:0 0 6px var(--fl-orange);"></div>
+                <div class="fx-power"></div>
                 <span class="fx-slot-num">05</span>
                 <span class="fx-name">PITCH &amp; MASTER OUT</span>
               </div>
@@ -953,12 +988,12 @@
             </div>
             <div class="knob-row">
               <div class="knob-wrap">
-                <div class="knob" id="knob-rate" data-color="#ff8c2b"></div>
+                <div class="knob" id="knob-rate" data-color="#c4c9d0"></div>
                 <div class="knob-label">PITCH / SPD</div>
                 <div class="knob-val" id="val-rate">1.00x</div>
               </div>
               <div class="knob-wrap">
-                <div class="knob" id="knob-volume" data-color="#58db74"></div>
+                <div class="knob" id="knob-volume" data-color="#f4f6f8"></div>
                 <div class="knob-label">MASTER</div>
                 <div class="knob-val" id="val-volume">85%</div>
               </div>
@@ -1018,7 +1053,7 @@
     volume: 0.85
   };
 
-  // WASD 샘플 큐 포인트
+  // WASD 샘플 큐 포인트 (모노크롬 톤 계층)
   const cuePoints = {
     KeyW: null,
     KeyA: null,
@@ -1026,10 +1061,10 @@
     KeyD: null
   };
   const cueColors = {
-    KeyW: '#f25555',
-    KeyA: '#54c5f8',
-    KeyS: '#58db74',
-    KeyD: '#f5c242'
+    KeyW: '#f4f6f8',
+    KeyA: '#c8cdd3',
+    KeyS: '#9ca2aa',
+    KeyD: '#dad7d0'
   };
   const cueLabels = {
     KeyW: 'W',
@@ -1047,7 +1082,7 @@
   };
   const drumDisplayNames = {
     hihat: '7: AMEN HAT',
-    kick:  '8: BREAK KICK',
+    kick:  '8: HEAVY BREAK KICK',
     snare: '9: AMEN SNARE',
     perc:  '0: FM PERC'
   };
@@ -1115,7 +1150,7 @@
   const knobs = {};
   function createKnob(id, { min, max, value, defaultValue, step = 0.01, onChange, onRelease }) {
     const el = document.getElementById(id);
-    const accent = el.dataset.color || '#58db74';
+    const accent = el.dataset.color || '#e8ecef';
     const gradId = `knobGrad-${id}`;
     const R = 20;
     const C = 2 * Math.PI * R;
@@ -1125,18 +1160,18 @@
       <svg viewBox="0 0 52 52">
         <defs>
           <linearGradient id="${gradId}" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#475059" />
-            <stop offset="100%" stop-color="#272d32" />
+            <stop offset="0%" stop-color="#3e4147" />
+            <stop offset="100%" stop-color="#1f2125" />
           </linearGradient>
         </defs>
-        <circle cx="26" cy="26" r="${R}" fill="none" stroke="#181c20" stroke-width="3.5"
+        <circle cx="26" cy="26" r="${R}" fill="none" stroke="#131416" stroke-width="3.5"
           stroke-dasharray="${SWEEP} ${C}" transform="rotate(135 26 26)" />
         <circle class="k-arc" cx="26" cy="26" r="${R}" fill="none" stroke="${accent}" stroke-width="3.5"
           stroke-dasharray="0 ${C}" transform="rotate(135 26 26)" />
-        <circle cx="26" cy="26" r="15.5" fill="#171b1f" />
-        <circle cx="26" cy="26" r="14" fill="url(#${gradId})" stroke="#4d5761" stroke-width="0.8" />
+        <circle cx="26" cy="26" r="15.5" fill="#121315" />
+        <circle cx="26" cy="26" r="14" fill="url(#${gradId})" stroke="#4c5057" stroke-width="0.8" />
         <g class="k-ptr" transform="rotate(-135 26 26)">
-          <line x1="26" y1="26" x2="26" y2="14" stroke="#e9eff5" stroke-width="2" stroke-linecap="square" />
+          <line x1="26" y1="26" x2="26" y2="14" stroke="#f4f6f8" stroke-width="2" stroke-linecap="square" />
         </g>
       </svg>
     `;
@@ -1231,7 +1266,7 @@
     const curve = new Float32Array(samples);
     const drive = 1 + amount * 5.8;
     const norm = Math.tanh(drive);
-    const bits = Math.max(5, Math.round(16 - amount * 9.5)); // 16-bit -> 6-bit 질감
+    const bits = Math.max(5, Math.round(16 - amount * 9.5));
     const levels = Math.pow(2, bits - 1);
 
     for (let i = 0; i < samples; i++) {
@@ -1282,20 +1317,20 @@
     reverbNode.buffer = createReverbIR(fxState.reverbSize);
     reverbWetGain = audioCtx.createGain();
 
-    // 브레이크코어 드럼 전용 버스 (그릿 새추레이터 + 글루 컴프레서)
+    // 브레이크코어 드럼 전용 버스 (그릿 새추레이터 + 펀치 컴프레서)
     drumPreGain = audioCtx.createGain();
     drumPreGain.gain.value = 1.0;
 
     drumGritNode = audioCtx.createWaveShaper();
-    drumGritNode.oversample = 'none'; // 의도적인 디지털 브레이크 질감 유지
+    drumGritNode.oversample = 'none';
     drumGritNode.curve = makeBreakcoreGritCurve(drumGrit);
 
     drumComp = audioCtx.createDynamicsCompressor();
-    drumComp.threshold.value = -12;
-    drumComp.knee.value = 8;
-    drumComp.ratio.value = 5.5;
-    drumComp.attack.value = 0.002;
-    drumComp.release.value = 0.075;
+    drumComp.threshold.value = -7;
+    drumComp.knee.value = 6;
+    drumComp.ratio.value = 4.0;
+    drumComp.attack.value = 0.004;
+    drumComp.release.value = 0.085;
 
     drumBus = audioCtx.createGain();
     drumBus.gain.value = drumVolume;
@@ -1336,7 +1371,7 @@
     // 드럼 합성용 버퍼 & 셰이퍼 사전 생성
     noiseBuffer = createNoiseBuffer();
     snareRoomBuffer = createSnareRoomIR();
-    kickClipCurve = makeTanhCurve(3.4);
+    kickClipCurve = makeTanhCurve(4.4);
     snareSnapCurve = makeTanhCurve(2.9);
 
     applyAllFxParams();
@@ -1362,7 +1397,6 @@
     return buffer;
   }
 
-  // 아멘 브레이크 스네어 특유의 좁고 거친 빈티지 룸 반사음(Early Reflection) 생성
   function createSnareRoomIR() {
     const rate = audioCtx.sampleRate;
     const length = Math.max(1, Math.floor(rate * 0.165));
@@ -1372,7 +1406,6 @@
     for (let ch = 0; ch < 2; ch++) {
       const data = buffer.getChannelData(ch);
       for (let i = 0; i < length; i++) {
-        const t = i / rate;
         const env = Math.pow(1 - i / length, 2.35);
         let sample = (Math.random() * 2 - 1) * env * 0.72;
         if (i < 16) sample *= i / 16;
@@ -1434,7 +1467,6 @@
     masterGain.gain.setTargetAtTime(fxState.volume, now, 0.02);
   }
 
-  // 팝 노이즈 없는 초크 헬퍼
   function chokeGainAt(gainParam, now, fadeSec = 0.005) {
     gainParam.cancelScheduledValues(now);
     const cur = Math.max(0.0001, gainParam.value);
@@ -1442,14 +1474,14 @@
     gainParam.exponentialRampToValueAtTime(0.0001, now + fadeSec);
   }
 
-  // ====== 브레이크코어 드럼 신스 엔진 (7: Amen Hat, 8: Break Kick, 9: Amen Snare, 0: FM Perc) ======
+  // ====== 브레이크코어 드럼 신스 엔진 ======
   function triggerDrum(type) {
     initAudio();
     if (audioCtx.state === 'suspended') audioCtx.resume();
 
     const now = audioCtx.currentTime;
 
-    // 7: AMEN HAT — 피치업된 정글/아멘 브레이크 스타일의 날카로운 클로스드 하이햇
+    // 7: AMEN HAT
     if (type === 'hihat') {
       if (activeHiHatStopper) {
         try { activeHiHatStopper(now); } catch (e) {}
@@ -1459,7 +1491,6 @@
       voiceOut.gain.setValueAtTime(0.76, now);
       voiceOut.connect(drumPreGain);
 
-      // 1) 고역 시즐 노이즈 (크리스피한 브레이크 심벌)
       const noise = audioCtx.createBufferSource();
       noise.buffer = noiseBuffer;
 
@@ -1482,7 +1513,6 @@
       bp.connect(noiseGain);
       noiseGain.connect(voiceOut);
 
-      // 2) 6-오실레이터 비조화 스퀘어 클러스터 (피치업된 빈티지 메탈 햇)
       const metalRatios = [272, 405, 492, 694, 718, 1060];
       const metalHp = audioCtx.createBiquadFilter();
       metalHp.type = 'highpass';
@@ -1510,85 +1540,117 @@
       activeHiHatStopper = (t) => chokeGainAt(voiceOut.gain, t, 0.003);
     }
 
-    // 8: BREAK KICK — 하드 펀치 & 클리핑이 들어간 타이트한 브레이크코어 킥
+    // 8: BREAK KICK — 초묵직 서브 웨이트 + 고출력 하드 슬램 브레이크코어 킥
     else if (type === 'kick') {
       if (activeKickStopper) {
         try { activeKickStopper(now); } catch (e) {}
       }
 
       const voiceOut = audioCtx.createGain();
-      voiceOut.gain.setValueAtTime(1.0, now);
+      voiceOut.gain.setValueAtTime(1.55, now);
 
+      // 저음역 묵직함 부스트 (+8.5dB 로우셸프)
+      const subShelf = audioCtx.createBiquadFilter();
+      subShelf.type = 'lowshelf';
+      subShelf.frequency.setValueAtTime(92, now);
+      subShelf.gain.setValueAtTime(8.5, now);
+
+      // 두꺼운 하드 새추레이션 클리퍼
       const clipper = audioCtx.createWaveShaper();
       clipper.curve = kickClipCurve;
-      clipper.oversample = 'none';
+      clipper.oversample = '2x';
 
+      // 고역 거친 치찰만 정리하고 저·중저음 에너지 극대화
       const tamerLp = audioCtx.createBiquadFilter();
       tamerLp.type = 'lowpass';
-      tamerLp.frequency.setValueAtTime(4800, now);
-      tamerLp.Q.setValueAtTime(0.7, now);
+      tamerLp.frequency.setValueAtTime(4400, now);
+      tamerLp.Q.setValueAtTime(0.85, now);
 
-      voiceOut.connect(clipper);
+      // 최종 출력 메이크업 게인
+      const kickOutput = audioCtx.createGain();
+      kickOutput.gain.setValueAtTime(1.55, now);
+
+      voiceOut.connect(subShelf);
+      subShelf.connect(clipper);
       clipper.connect(tamerLp);
-      tamerLp.connect(drumPreGain);
+      tamerLp.connect(kickOutput);
+      kickOutput.connect(drumPreGain);
 
-      // 1) 초고속 피치 드롭 서브/바디 (타격 후 단단하게 떨어지는 아멘+개버 킥)
+      // 1) 메인 펀치 바디 (초고속 피치 드롭으로 가슴을 치는 타격감)
       const body = audioCtx.createOscillator();
       body.type = 'sine';
-      body.frequency.setValueAtTime(295, now);
-      body.frequency.exponentialRampToValueAtTime(92, now + 0.018);
-      body.frequency.exponentialRampToValueAtTime(52, now + 0.085);
-      body.frequency.exponentialRampToValueAtTime(36, now + 0.24);
+      body.frequency.setValueAtTime(280, now);
+      body.frequency.exponentialRampToValueAtTime(84, now + 0.020);
+      body.frequency.exponentialRampToValueAtTime(46, now + 0.095);
+      body.frequency.exponentialRampToValueAtTime(34, now + 0.29);
 
       const bodyGain = audioCtx.createGain();
       bodyGain.gain.setValueAtTime(0.001, now);
-      bodyGain.gain.linearRampToValueAtTime(1.05, now + 0.0015);
-      bodyGain.gain.exponentialRampToValueAtTime(0.45, now + 0.075);
-      bodyGain.gain.exponentialRampToValueAtTime(0.001, now + 0.265);
+      bodyGain.gain.linearRampToValueAtTime(1.25, now + 0.0018);
+      bodyGain.gain.exponentialRampToValueAtTime(0.68, now + 0.085);
+      bodyGain.gain.exponentialRampToValueAtTime(0.001, now + 0.32);
 
       body.connect(bodyGain);
       bodyGain.connect(voiceOut);
       body.start(now);
-      body.stop(now + 0.28);
+      body.stop(now + 0.34);
 
-      // 2) 미드 펀치 어택 (브레이크비트 킥의 단단한 몸통 클릭)
+      // 2) 초저음 서브 웨이트 레이어 (묵직하게 깔리는 33~55Hz 무게감)
+      const sub = audioCtx.createOscillator();
+      sub.type = 'sine';
+      sub.frequency.setValueAtTime(132, now);
+      sub.frequency.exponentialRampToValueAtTime(50, now + 0.028);
+      sub.frequency.exponentialRampToValueAtTime(33, now + 0.34);
+
+      const subGain = audioCtx.createGain();
+      subGain.gain.setValueAtTime(0.001, now);
+      subGain.gain.linearRampToValueAtTime(1.15, now + 0.004);
+      subGain.gain.exponentialRampToValueAtTime(0.62, now + 0.13);
+      subGain.gain.exponentialRampToValueAtTime(0.001, now + 0.37);
+
+      sub.connect(subGain);
+      subGain.connect(voiceOut);
+      sub.start(now);
+      sub.stop(now + 0.39);
+
+      // 3) 미드 펀치 어택 (큰 음량에서도 윤곽을 살리는 타격 몸통)
       const punch = audioCtx.createOscillator();
       punch.type = 'triangle';
-      punch.frequency.setValueAtTime(510, now);
-      punch.frequency.exponentialRampToValueAtTime(108, now + 0.016);
+      punch.frequency.setValueAtTime(480, now);
+      punch.frequency.exponentialRampToValueAtTime(92, now + 0.018);
 
       const punchGain = audioCtx.createGain();
-      punchGain.gain.setValueAtTime(0.55, now);
-      punchGain.gain.exponentialRampToValueAtTime(0.001, now + 0.022);
+      punchGain.gain.setValueAtTime(0.68, now);
+      punchGain.gain.exponentialRampToValueAtTime(0.001, now + 0.026);
 
       punch.connect(punchGain);
       punchGain.connect(voiceOut);
       punch.start(now);
-      punch.stop(now + 0.028);
+      punch.stop(now + 0.032);
 
-      // 3) 어쿠스틱 비터 슬램 노이즈 레이어
+      // 4) 비터 슬램 노이즈 레이어
       const beater = audioCtx.createBufferSource();
       beater.buffer = noiseBuffer;
 
       const beaterBp = audioCtx.createBiquadFilter();
       beaterBp.type = 'bandpass';
-      beaterBp.frequency.setValueAtTime(2150, now);
-      beaterBp.Q.setValueAtTime(1.2, now);
+      beaterBp.frequency.setValueAtTime(1850, now);
+      beaterBp.Q.setValueAtTime(1.1, now);
 
       const beaterGain = audioCtx.createGain();
-      beaterGain.gain.setValueAtTime(0.42, now);
-      beaterGain.gain.exponentialRampToValueAtTime(0.001, now + 0.016);
+      beaterGain.gain.setValueAtTime(0.48, now);
+      beaterGain.gain.exponentialRampToValueAtTime(0.001, now + 0.018);
 
       beater.connect(beaterBp);
       beaterBp.connect(beaterGain);
       beaterGain.connect(voiceOut);
       beater.start(now);
-      beater.stop(now + 0.022);
+      beater.stop(now + 0.024);
 
-      activeKickStopper = (t) => chokeGainAt(voiceOut.gain, t, 0.008);
+      activeKickStopper = (t) => chokeGainAt(kickOutput.gain, t, 0.008);
     }
 
-    // 9: AMEN SNARE — 피치업 아멘 브레이크 스네어 (핑 톤 + 스냅 와이어 + 좁은 룸 반사)
+    // 9: AMEN SNARE
     else if (type === 'snare') {
       if (activeSnareStopper) {
         try { activeSnareStopper(now); } catch (e) {}
@@ -1611,7 +1673,6 @@
       bitePeak.connect(snapClip);
       snapClip.connect(drumPreGain);
 
-      // 1) 피치업 바디 (아멘 스네어 특유의 단단하고 높은 타격 톤)
       const body = audioCtx.createOscillator();
       body.type = 'triangle';
       body.frequency.setValueAtTime(395, now);
@@ -1628,7 +1689,6 @@
       body.start(now);
       body.stop(now + 0.11);
 
-      // 2) 시그니처 쉘 링 배음 ("핑/크랙" 공명)
       const ring1 = audioCtx.createOscillator();
       ring1.type = 'sine';
       ring1.frequency.setValueAtTime(545, now);
@@ -1656,7 +1716,6 @@
       ring2.start(now);
       ring2.stop(now + 0.05);
 
-      // 3) 날카롭고 바삭한 스네어 와이어 노이즈
       const wire = audioCtx.createBufferSource();
       wire.buffer = noiseBuffer;
 
@@ -1681,7 +1740,6 @@
       wire.start(now);
       wire.stop(now + 0.145);
 
-      // 4) 좁은 빈티지 드럼 룸 반사음 (바이닐 찹 브레이크 질감)
       const room = audioCtx.createBufferSource();
       room.buffer = snareRoomBuffer;
 
@@ -1703,13 +1761,12 @@
       activeSnareStopper = (t) => chokeGainAt(voiceOut.gain, t, 0.006);
     }
 
-    // 0: FM PERC — 브레이크코어/IDM 특유의 날카로운 FM 메탈릭 퍼커션 + 림샷 글리치
+    // 0: FM PERC
     else if (type === 'perc') {
       const voiceOut = audioCtx.createGain();
       voiceOut.gain.setValueAtTime(0.84, now);
       voiceOut.connect(drumPreGain);
 
-      // 1) 비조화 FM 퍼커션 바디 (카우벨/우드/글리치 톤 혼합)
       const carrier = audioCtx.createOscillator();
       carrier.type = 'sine';
       carrier.frequency.setValueAtTime(790, now);
@@ -1739,7 +1796,6 @@
       carrier.stop(now + 0.11);
       mod.stop(now + 0.05);
 
-      // 2) 메탈릭 림샷 클랭 배음
       const clangHp = audioCtx.createBiquadFilter();
       clangHp.type = 'bandpass';
       clangHp.frequency.setValueAtTime(2150, now);
@@ -1760,7 +1816,6 @@
       clangHp.connect(clangGain);
       clangGain.connect(voiceOut);
 
-      // 3) 짧은 스틱 트랜지언트 크랙
       const stick = audioCtx.createBufferSource();
       stick.buffer = noiseBuffer;
 
@@ -1804,7 +1859,7 @@
 
   btnDrumFx.addEventListener('click', () => {
     drumToFx = !drumToFx;
-    btnDrumFx.classList.toggle('active-green', drumToFx);
+    btnDrumFx.classList.toggle('active-lit', drumToFx);
     connectDrumBus();
     statusText.textContent = drumToFx ? 'DRUM ROUTE: FX RACK' : 'DRUM ROUTE: CLEAN MASTER';
     btnDrumFx.blur();
@@ -2025,7 +2080,7 @@
   }
 
   function updatePlayBtnUI(playing) {
-    btnPlayPause.classList.toggle('active-green', playing);
+    btnPlayPause.classList.toggle('active-lit', playing);
     btnPlayPause.innerHTML = playing
       ? '<span class="led"></span>PAUSE'
       : '<span class="led"></span>PLAY';
@@ -2082,13 +2137,13 @@
   function setMode(newMode) {
     mode = newMode;
     if (mode === 'SET') {
-      btnModeSet.classList.add('active-orange');
-      btnModePlay.classList.remove('active-green');
+      btnModeSet.classList.add('active-soft');
+      btnModePlay.classList.remove('active-lit');
       modeDesc.innerHTML = '재생 또는 타임바 이동 후 <strong>W A S D</strong>를 눌러 현재 위치를 샘플 시작점으로 지정하세요.';
     } else {
-      btnModeSet.classList.remove('active-orange');
-      btnModePlay.classList.add('active-green');
-      modeDesc.innerHTML = '<strong style="color:var(--fl-green)">W A S D</strong>를 누르면 지정된 구간부터 즉시 재생됩니다.';
+      btnModeSet.classList.remove('active-soft');
+      btnModePlay.classList.add('active-lit');
+      modeDesc.innerHTML = '<strong>W A S D</strong>를 누르면 지정된 구간부터 즉시 재생됩니다.';
     }
   }
   btnModeSet.addEventListener('click', () => { setMode('SET'); btnModeSet.blur(); });
@@ -2151,7 +2206,7 @@
     // 나머지 키는 중복 입력 방지
     if (e.repeat) return;
 
-    // 브레이크코어 드럼패드 (7: Amen Hat, 8: Break Kick, 9: Amen Snare, 0: FM Perc)
+    // 브레이크코어 드럼패드 (7: Amen Hat, 8: Heavy Break Kick, 9: Amen Snare, 0: FM Perc)
     if (drumKeyMap[e.code]) {
       triggerDrum(drumKeyMap[e.code]);
       return;
@@ -2211,7 +2266,7 @@
     nudgePlayhead(dir * step);
   }, { passive: false });
 
-  // ====== 파형 / 스펙트럼 / dB 미터 렌더링 ======
+  // ====== 모노크롬 파형 / 스펙트럼 / dB 미터 렌더링 ======
   function computeWavePeaks(buffer, bins) {
     const data = buffer.getChannelData(0);
     const step = Math.max(1, Math.floor(data.length / bins));
@@ -2229,7 +2284,7 @@
   }
 
   function drawGrid(ctx, w, h, cols, rows) {
-    ctx.strokeStyle = 'rgba(150, 175, 195, 0.08)';
+    ctx.strokeStyle = 'rgba(220, 226, 234, 0.06)';
     ctx.lineWidth = 1;
     ctx.beginPath();
     for (let i = 1; i < cols; i++) {
@@ -2248,27 +2303,27 @@
   function drawWaveform() {
     const w = waveCanvas.clientWidth;
     const h = waveCanvas.clientHeight;
-    waveCtx.fillStyle = '#13171a';
+    waveCtx.fillStyle = '#0c0d0e';
     waveCtx.fillRect(0, 0, w, h);
 
     drawGrid(waveCtx, w, h, 8, 4);
 
-    waveCtx.strokeStyle = 'rgba(200, 220, 235, 0.16)';
+    waveCtx.strokeStyle = 'rgba(220, 226, 234, 0.14)';
     waveCtx.beginPath();
     waveCtx.moveTo(0, Math.round(h / 2) + 0.5);
     waveCtx.lineTo(w, Math.round(h / 2) + 0.5);
     waveCtx.stroke();
 
     if (!audioBuffer || wavePeaks.length === 0) {
-      waveCtx.fillStyle = '#4e5b66';
-      waveCtx.font = '11px monospace';
+      waveCtx.fillStyle = '#575c64';
+      waveCtx.font = '500 11px "Jost", "Futura", sans-serif';
       waveCtx.textAlign = 'center';
-      waveCtx.fillText('LOAD AN MP3 TO DISPLAY WAVEFORM (OR CHOP BREAKCORE DRUMS [7 8 9 0])', w / 2, h / 2 + 4);
+      waveCtx.fillText('LOAD AN MP3 TO DISPLAY WAVEFORM  //  BREAKCORE DRUMS [7 8 9 0] ACTIVE', w / 2, h / 2 + 4);
       return;
     }
 
     const stepX = w / wavePeaks.length;
-    waveCtx.fillStyle = '#5c7c8f';
+    waveCtx.fillStyle = '#737982';
     for (let i = 0; i < wavePeaks.length; i++) {
       const amp = wavePeaks[i] * (h * 0.86);
       const x = i * stepX;
@@ -2288,21 +2343,21 @@
 
       waveCtx.fillStyle = cueColors[key];
       waveCtx.fillRect(x - 1, 0, 18, 16);
-      waveCtx.fillStyle = '#111417';
-      waveCtx.font = 'bold 11px monospace';
+      waveCtx.fillStyle = '#0c0d0e';
+      waveCtx.font = '700 11px "Jost", "Futura", sans-serif';
       waveCtx.textAlign = 'center';
       waveCtx.fillText(cueLabels[key], x + 8, 12);
     });
 
     const px = Math.round((playheadPos / audioBuffer.duration) * w) + 0.5;
-    waveCtx.strokeStyle = '#ff8c2b';
+    waveCtx.strokeStyle = '#ffffff';
     waveCtx.lineWidth = 1.5;
     waveCtx.beginPath();
     waveCtx.moveTo(px, 0);
     waveCtx.lineTo(px, h);
     waveCtx.stroke();
 
-    waveCtx.fillStyle = '#ff8c2b';
+    waveCtx.fillStyle = '#ffffff';
     waveCtx.beginPath();
     waveCtx.moveTo(px, h - 7);
     waveCtx.lineTo(px - 5, h);
@@ -2314,13 +2369,13 @@
   function drawVisualizerAndMeter() {
     const w = visCanvas.clientWidth;
     const h = visCanvas.clientHeight;
-    visCtx.fillStyle = '#13171a';
+    visCtx.fillStyle = '#0c0d0e';
     visCtx.fillRect(0, 0, w, h);
     drawGrid(visCtx, w, h, 8, 4);
 
     const mw = meterCanvas.clientWidth;
     const mh = meterCanvas.clientHeight;
-    meterCtx.fillStyle = '#13171a';
+    meterCtx.fillStyle = '#0c0d0e';
     meterCtx.fillRect(0, 0, mw, mh);
 
     if (!analyser) return;
@@ -2337,12 +2392,12 @@
       const barH = val * (h - 8);
       const x = i * barW;
 
-      visCtx.fillStyle = val > 0.78 ? '#ff8c2b' : '#4a7c8c';
+      visCtx.fillStyle = val > 0.78 ? '#dfe3e8' : '#5e646c';
       visCtx.fillRect(x + 1, h - barH, Math.max(1, barW - 2), barH);
 
       if (peakHold[i] > 0.02) {
         const py = h - peakHold[i] * (h - 8) - 2;
-        visCtx.fillStyle = peakHold[i] > 0.8 ? '#f25555' : '#9ed4e6';
+        visCtx.fillStyle = peakHold[i] > 0.8 ? '#ffffff' : '#aeb4bc';
         visCtx.fillRect(x + 1, py, Math.max(1, barW - 2), 2);
       }
     }
@@ -2352,7 +2407,7 @@
 
     let maxAmp = 0;
     visCtx.lineWidth = 1.5;
-    visCtx.strokeStyle = '#58db74';
+    visCtx.strokeStyle = '#eef1f5';
     visCtx.beginPath();
     const sliceW = w / timeData.length;
     for (let i = 0; i < timeData.length; i++) {
@@ -2375,11 +2430,11 @@
     for (let s = 0; s < segs; s++) {
       const y = mh - 3 - (s + 1) * segH;
       const isLit = s < activeSegs || s === peakSeg - 1;
-      let col = '#21282e';
+      let col = '#1a1c1f';
       if (isLit) {
-        if (s >= segs - 3) col = '#f25555';
-        else if (s >= segs - 7) col = '#ff8c2b';
-        else col = '#58db74';
+        if (s >= segs - 3) col = '#ffffff';
+        else if (s >= segs - 7) col = '#c2c7ce';
+        else col = '#7a8089';
       }
       meterCtx.fillStyle = col;
       meterCtx.fillRect(3, y + 1, mw - 6, Math.max(1, segH - 2));
