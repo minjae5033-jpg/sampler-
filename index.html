@@ -1,0 +1,982 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>웹 오디오 방향키 샘플러 & FX 패널</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #121214;
+      color: #f1f1f3;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      padding: 20px;
+      user-select: none;
+    }
+
+    h1 { font-size: 1.25rem; margin-bottom: 14px; display: flex; align-items: center; gap: 10px; }
+    .badge { font-size: 0.75rem; background: #ff5722; color: #fff; padding: 2px 8px; border-radius: 4px; }
+
+    /* 전체 2단 레이아웃: 좌측 샘플러 / 우측 FX 패널 */
+    .layout {
+      display: grid;
+      grid-template-columns: 1fr 340px;
+      gap: 16px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    @media (max-width: 900px) {
+      .layout { grid-template-columns: 1fr; }
+    }
+
+    .panel {
+      background: #1c1c21;
+      border: 1px solid #2e2e36;
+      border-radius: 10px;
+      padding: 16px;
+    }
+    .panel-title {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #9b9ba8;
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* 상단 파일 업로드 & 재생 컨트롤 */
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+    input[type="file"] {
+      background: #26262e;
+      color: #ddd;
+      padding: 6px;
+      border-radius: 6px;
+      border: 1px solid #3a3a45;
+      font-size: 0.85rem;
+      max-width: 260px;
+    }
+    button {
+      background: #2c2c36;
+      color: #fff;
+      border: 1px solid #3f3f4d;
+      padding: 8px 14px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: 0.1s;
+    }
+    button:hover { background: #3a3a47; }
+    button:active { transform: scale(0.97); }
+    button.primary { background: #ff5722; border-color: #ff5722; }
+    button.primary:hover { background: #e64a19; }
+    button.active-mode { background: #00c853; border-color: #00c853; color: #000; }
+    button.set-mode { background: #ffab00; border-color: #ffab00; color: #000; }
+
+    /* 비주얼라이저 & 파형 캔버스 */
+    .canvas-box {
+      position: relative;
+      background: #0d0d10;
+      border: 1px solid #2b2b33;
+      border-radius: 8px;
+      overflow: hidden;
+      margin-bottom: 12px;
+    }
+    canvas { display: block; width: 100%; }
+    #visualizerCanvas { height: 110px; }
+    #waveformCanvas { height: 130px; cursor: crosshair; }
+
+    .time-info {
+      display: flex;
+      justify-content: space-between;
+      font-family: monospace;
+      font-size: 0.85rem;
+      color: #aaa;
+      margin-bottom: 14px;
+    }
+
+    /* 모드 안내 및 컨트롤 */
+    .mode-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      background: #141418;
+      padding: 10px 12px;
+      border-radius: 8px;
+      margin-bottom: 16px;
+      border: 1px solid #2a2a32;
+    }
+    .mode-desc { font-size: 0.82rem; color: #ccc; }
+    .mode-desc strong { color: #ffab00; }
+
+    /* 방향키 샘플 패드 */
+    .dpad-section {
+      display: flex;
+      gap: 20px;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+    }
+    .dpad-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 88px);
+      grid-template-rows: repeat(2, 74px);
+      gap: 8px;
+    }
+    .pad {
+      background: #25252e;
+      border: 2px solid #3c3c4a;
+      border-radius: 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.06s, box-shadow 0.06s, background 0.06s;
+      position: relative;
+    }
+    .pad .arrow { font-size: 1.4rem; font-weight: bold; }
+    .pad .cue-time { font-family: monospace; font-size: 0.72rem; color: #aaa; margin-top: 3px; }
+    .pad.has-cue { border-color: var(--pad-color); }
+    .pad.playing {
+      background: var(--pad-color);
+      color: #000;
+      transform: scale(0.95);
+      box-shadow: 0 0 18px var(--pad-color);
+    }
+    .pad.playing .cue-time { color: #000; font-weight: bold; }
+
+    .pad-up    { grid-column: 2; grid-row: 1; --pad-color: #ff5252; }
+    .pad-left  { grid-column: 1; grid-row: 2; --pad-color: #40c4ff; }
+    .pad-down  { grid-column: 2; grid-row: 2; --pad-color: #69f0ae; }
+    .pad-right { grid-column: 3; grid-row: 2; --pad-color: #ffd740; }
+
+    .options-box {
+      flex: 1;
+      min-width: 200px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 0.85rem;
+    }
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #141418;
+      padding: 8px 10px;
+      border-radius: 6px;
+    }
+    .shortcuts {
+      font-size: 0.78rem;
+      color: #8f8f9d;
+      line-height: 1.6;
+    }
+
+    /* 우측 FX 패널 */
+    .fx-group {
+      background: #141418;
+      border: 1px solid #282832;
+      border-radius: 8px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+    .fx-group-header {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #ff8a65;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+    }
+    .slider-row {
+      margin-bottom: 8px;
+    }
+    .slider-row:last-child { margin-bottom: 0; }
+    .slider-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      color: #ccc;
+      margin-bottom: 4px;
+    }
+    .slider-label span.val { font-family: monospace; color: #fff; }
+    input[type="range"] {
+      width: 100%;
+      accent-color: #ff5722;
+      cursor: pointer;
+    }
+    select {
+      background: #25252e;
+      color: #fff;
+      border: 1px solid #3f3f4d;
+      border-radius: 4px;
+      padding: 2px 6px;
+      font-size: 0.75rem;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="layout">
+    <!-- 좌측: 샘플러 + 비주얼라이저 -->
+    <div class="panel">
+      <h1>
+        ARROW SAMPLER
+        <span class="badge">WEB AUDIO</span>
+      </h1>
+
+      <!-- 파일 업로드 및 트랜스포트 -->
+      <div class="top-bar">
+        <input type="file" id="fileInput" accept="audio/*" />
+        <button id="btnPlayPause" class="primary" disabled>▶ 재생 (Space)</button>
+        <button id="btnStop" disabled>■ 정지 (S)</button>
+        <button id="btnAutoSlice" disabled>자동 4등분</button>
+      </div>
+
+      <!-- 실시간 오디오 비주얼라이저 (소리에 따라 움직이는 영역) -->
+      <div class="panel-title">
+        <span>REALTIME VISUALIZER</span>
+        <span id="statusText" style="color:#ffab00;">MP3 파일을 업로드하세요</span>
+      </div>
+      <div class="canvas-box">
+        <canvas id="visualizerCanvas" width="800" height="110"></canvas>
+      </div>
+
+      <!-- 전체 파형 & 큐 포인트 표시 -->
+      <div class="panel-title">
+        <span>WAVEFORM & CUE POINTS (클릭해서 위치 이동 가능)</span>
+      </div>
+      <div class="canvas-box">
+        <canvas id="waveformCanvas" width="800" height="130"></canvas>
+      </div>
+      <div class="time-info">
+        <span id="currentTimeDisplay">00:00.00</span>
+        <span id="durationDisplay">00:00.00</span>
+      </div>
+
+      <!-- 지정 모드 / 연주 모드 전환 -->
+      <div class="mode-bar">
+        <div style="display:flex; gap:8px;">
+          <button id="btnModeSet" class="set-mode">● 구간 지정 모드 (SET)</button>
+          <button id="btnModePlay">▶ 샘플 연주 모드 (PLAY)</button>
+        </div>
+        <div class="mode-desc" id="modeDesc">
+          재생 중 <strong>방향키</strong>를 누르면 현재 위치가 샘플 시작점으로 저장됩니다.
+        </div>
+      </div>
+
+      <!-- 방향키 패드 & 옵션 -->
+      <div class="dpad-section">
+        <div class="dpad-grid">
+          <div class="pad pad-up" data-key="ArrowUp">
+            <div class="arrow">↑</div>
+            <div class="cue-time" id="cue-ArrowUp">미지정</div>
+          </div>
+          <div class="pad pad-left" data-key="ArrowLeft">
+            <div class="arrow">←</div>
+            <div class="cue-time" id="cue-ArrowLeft">미지정</div>
+          </div>
+          <div class="pad pad-down" data-key="ArrowDown">
+            <div class="arrow">↓</div>
+            <div class="cue-time" id="cue-ArrowDown">미지정</div>
+          </div>
+          <div class="pad pad-right" data-key="ArrowRight">
+            <div class="arrow">→</div>
+            <div class="cue-time" id="cue-ArrowRight">미지정</div>
+          </div>
+        </div>
+
+        <div class="options-box">
+          <label class="toggle-row">
+            <input type="checkbox" id="chkChoke" checked />
+            <span>초크(모노) 모드 — 새 방향키 누르면 이전 소리 끊기</span>
+          </label>
+          <div class="shortcuts">
+            • <b>Tab</b>: 지정 모드 ↔ 연주 모드 빠른 전환<br />
+            • <b>Shift + 방향키</b>: 연주 모드에서도 즉시 위치 덮어쓰기<br />
+            • <b>Space</b>: 전체 트랙 재생 / 일시정지<br />
+            • <b>S</b>: 모든 소리 즉시 정지
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 우측: FX 패널 -->
+    <div class="panel">
+      <div class="panel-title">
+        <span>FX PANEL</span>
+        <button id="btnResetFx" style="padding: 4px 8px; font-size: 0.72rem;">FX 초기화</button>
+      </div>
+
+      <!-- 1. 필터 (Filter) -->
+      <div class="fx-group">
+        <div class="fx-group-header">
+          <span>FILTER</span>
+          <select id="filterType">
+            <option value="lowpass">Low-Pass (먹먹하게)</option>
+            <option value="highpass">High-Pass (날카롭게)</option>
+            <option value="bandpass">Band-Pass (라디오)</option>
+          </select>
+        </div>
+        <div class="slider-row">
+          <div class="slider-label"><span>Cutoff (주파수)</span><span class="val" id="valFilterFreq">20000 Hz</span></div>
+          <input type="range" id="fxFilterFreq" min="0" max="100" value="100" />
+        </div>
+        <div class="slider-row">
+          <div class="slider-label"><span>Resonance (Q)</span><span class="val" id="valFilterQ">1.0</span></div>
+          <input type="range" id="fxFilterQ" min="0.5" max="18" step="0.1" value="1" />
+        </div>
+      </div>
+
+      <!-- 2. 리버브 (Reverb) -->
+      <div class="fx-group">
+        <div class="fx-group-header"><span>REVERB (공간감)</span></div>
+        <div class="slider-row">
+          <div class="slider-label"><span>Wet Mix (잔향 양)</span><span class="val" id="valReverbMix">0%</span></div>
+          <input type="range" id="fxReverbMix" min="0" max="1" step="0.01" value="0" />
+        </div>
+        <div class="slider-row">
+          <div class="slider-label"><span>Room Size (울림 길이)</span><span class="val" id="valReverbSize">2.2 s</span></div>
+          <input type="range" id="fxReverbSize" min="0.4" max="5.0" step="0.2" value="2.2" />
+        </div>
+      </div>
+
+      <!-- 3. 딜레이 (Delay / Echo) -->
+      <div class="fx-group">
+        <div class="fx-group-header"><span>DELAY (에코)</span></div>
+        <div class="slider-row">
+          <div class="slider-label"><span>Mix (에코 크기)</span><span class="val" id="valDelayMix">0%</span></div>
+          <input type="range" id="fxDelayMix" min="0" max="0.9" step="0.01" value="0" />
+        </div>
+        <div class="slider-row">
+          <div class="slider-label"><span>Time (간격)</span><span class="val" id="valDelayTime">0.30 s</span></div>
+          <input type="range" id="fxDelayTime" min="0.05" max="1.0" step="0.01" value="0.30" />
+        </div>
+        <div class="slider-row">
+          <div class="slider-label"><span>Feedback (반복)</span><span class="val" id="valDelayFb">40%</span></div>
+          <input type="range" id="fxDelayFb" min="0" max="0.85" step="0.01" value="0.40" />
+        </div>
+      </div>
+
+      <!-- 4. 디스토션 (Distortion) -->
+      <div class="fx-group">
+        <div class="fx-group-header"><span>DISTORTION (거친 질감)</span></div>
+        <div class="slider-row">
+          <div class="slider-label"><span>Drive</span><span class="val" id="valDistortion">0</span></div>
+          <input type="range" id="fxDistortion" min="0" max="100" step="1" value="0" />
+        </div>
+      </div>
+
+      <!-- 5. 피치/속도 & 마스터 볼륨 -->
+      <div class="fx-group">
+        <div class="fx-group-header"><span>PITCH & MASTER</span></div>
+        <div class="slider-row">
+          <div class="slider-label"><span>Speed / Pitch</span><span class="val" id="valRate">1.00x</span></div>
+          <input type="range" id="fxRate" min="0.5" max="2.0" step="0.01" value="1.0" />
+        </div>
+        <div class="slider-row">
+          <div class="slider-label"><span>Master Volume</span><span class="val" id="valVolume">85%</span></div>
+          <input type="range" id="fxVolume" min="0" max="1.2" step="0.01" value="0.85" />
+        </div>
+      </div>
+    </div>
+  </div>
+
+<script>
+  // ====== 상태 변수 ======
+  let audioCtx = null;
+  let audioBuffer = null;
+  let mode = 'SET'; // 'SET' (구간 지정) 또는 'PLAY' (샘플 연주)
+  let playbackRate = 1.0;
+
+  // 재생 추적 (메인 재생 및 마지막 트리거된 샘플 위치 추적)
+  let activeSources = [];
+  let isPlaying = false;
+  let playheadPos = 0;      // 초 단위
+  let lastFrameTime = 0;
+
+  // 방향키별 시작 지점 (초)
+  const cuePoints = {
+    ArrowUp: null,
+    ArrowDown: null,
+    ArrowLeft: null,
+    ArrowRight: null
+  };
+  const cueColors = {
+    ArrowUp: '#ff5252',
+    ArrowLeft: '#40c4ff',
+    ArrowDown: '#69f0ae',
+    ArrowRight: '#ffd740'
+  };
+  const cueLabels = {
+    ArrowUp: '↑',
+    ArrowLeft: '←',
+    ArrowDown: '↓',
+    ArrowRight: '→'
+  };
+
+  // Web Audio FX 노드
+  let inputGain, filterNode, distortionNode, dryGain;
+  let delayNode, delayFeedback, delayWetGain;
+  let reverbNode, reverbWetGain;
+  let masterGain, analyser;
+
+  // DOM 요소
+  const fileInput = document.getElementById('fileInput');
+  const btnPlayPause = document.getElementById('btnPlayPause');
+  const btnStop = document.getElementById('btnStop');
+  const btnAutoSlice = document.getElementById('btnAutoSlice');
+  const btnModeSet = document.getElementById('btnModeSet');
+  const btnModePlay = document.getElementById('btnModePlay');
+  const modeDesc = document.getElementById('modeDesc');
+  const statusText = document.getElementById('statusText');
+  const chkChoke = document.getElementById('chkChoke');
+  const currentTimeDisplay = document.getElementById('currentTimeDisplay');
+  const durationDisplay = document.getElementById('durationDisplay');
+
+  const visCanvas = document.getElementById('visualizerCanvas');
+  const visCtx = visCanvas.getContext('2d');
+  const waveCanvas = document.getElementById('waveformCanvas');
+  const waveCtx = waveCanvas.getContext('2d');
+
+  // 파형 미리 계산용 배열
+  let wavePeaks = [];
+
+  // ====== Web Audio 초기화 & FX 체인 구성 ======
+  function initAudio() {
+    if (audioCtx) return;
+    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+
+    inputGain = audioCtx.createGain();
+    filterNode = audioCtx.createBiquadFilter();
+    filterNode.type = 'lowpass';
+    filterNode.frequency.value = 20000;
+    filterNode.Q.value = 1;
+
+    distortionNode = audioCtx.createWaveShaper();
+    distortionNode.oversample = '4x';
+    distortionNode.curve = null;
+
+    // Dry 경로
+    dryGain = audioCtx.createGain();
+    dryGain.gain.value = 1.0;
+
+    // Delay 경로
+    delayNode = audioCtx.createDelay(2.0);
+    delayNode.delayTime.value = 0.3;
+    delayFeedback = audioCtx.createGain();
+    delayFeedback.gain.value = 0.4;
+    delayWetGain = audioCtx.createGain();
+    delayWetGain.gain.value = 0;
+
+    // Reverb 경로
+    reverbNode = audioCtx.createConvolver();
+    reverbNode.buffer = createReverbIR(2.2);
+    reverbWetGain = audioCtx.createGain();
+    reverbWetGain.gain.value = 0;
+
+    // 마스터 & 비주얼라이저용 Analyser
+    masterGain = audioCtx.createGain();
+    masterGain.gain.value = 0.85;
+
+    analyser = audioCtx.createAnalyser();
+    analyser.fftSize = 256;
+
+    // 연결: input -> filter -> distortion -> (dry + delay + reverb) -> master -> analyser -> speaker
+    inputGain.connect(filterNode);
+    filterNode.connect(distortionNode);
+
+    distortionNode.connect(dryGain);
+    dryGain.connect(masterGain);
+
+    distortionNode.connect(delayNode);
+    delayNode.connect(delayFeedback);
+    delayFeedback.connect(delayNode);
+    delayNode.connect(delayWetGain);
+    delayWetGain.connect(masterGain);
+
+    distortionNode.connect(reverbNode);
+    reverbNode.connect(reverbWetGain);
+    reverbWetGain.connect(masterGain);
+
+    masterGain.connect(analyser);
+    analyser.connect(audioCtx.destination);
+  }
+
+  // 리버브 임펄스 응답 생성 (외부 파일 없이 공간감 구현)
+  function createReverbIR(duration) {
+    const rate = audioCtx.sampleRate;
+    const length = Math.floor(rate * duration);
+    const impulse = audioCtx.createBuffer(2, length, rate);
+    for (let ch = 0; ch < 2; ch++) {
+      const data = impulse.getChannelData(ch);
+      for (let i = 0; i < length; i++) {
+        const decay = Math.pow(1 - i / length, 2.6);
+        data[i] = (Math.random() * 2 - 1) * decay;
+      }
+    }
+    return impulse;
+  }
+
+  // 디스토션 커브 생성
+  function makeDistortionCurve(amount) {
+    if (amount <= 0) return null;
+    const k = amount * 3.5;
+    const samples = 44100;
+    const curve = new Float32Array(samples);
+    const deg = Math.PI / 180;
+    for (let i = 0; i < samples; i++) {
+      const x = (i * 2) / samples - 1;
+      curve[i] = ((3 + k) * x * 20 * deg) / (Math.PI + k * Math.abs(x));
+    }
+    return curve;
+  }
+
+  // ====== MP3 파일 업로드 & 디코딩 ======
+  fileInput.addEventListener('change', async (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+
+    initAudio();
+    if (audioCtx.state === 'suspended') await audioCtx.resume();
+    stopAll();
+
+    statusText.textContent = '파일 로딩 및 분석 중...';
+    try {
+      const arrayBuffer = await file.arrayBuffer();
+      audioBuffer = await audioCtx.decodeAudioData(arrayBuffer);
+
+      playheadPos = 0;
+      computeWavePeaks(audioBuffer, waveCanvas.width);
+      durationDisplay.textContent = formatTime(audioBuffer.duration);
+      currentTimeDisplay.textContent = formatTime(0);
+
+      // 기존 큐 초기화
+      Object.keys(cuePoints).forEach(k => setCuePoint(k, null));
+
+      btnPlayPause.disabled = false;
+      btnStop.disabled = false;
+      btnAutoSlice.disabled = false;
+      statusText.textContent = `로드 완료: ${file.name}`;
+      drawWaveform();
+    } catch (err) {
+      statusText.textContent = '오디오 파일을 읽을 수 없습니다.';
+      alert('지원하지 않는 오디오 형식이거나 파일이 손상되었습니다.');
+    }
+  });
+
+  // ====== 재생 / 정지 / 샘플 트리거 ======
+  function playFrom(offsetSec, choke = true) {
+    if (!audioBuffer) return;
+    initAudio();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+
+    if (choke) stopSourcesOnly();
+
+    const startOffset = Math.max(0, Math.min(offsetSec, audioBuffer.duration - 0.01));
+    const source = audioCtx.createBufferSource();
+    source.buffer = audioBuffer;
+    source.playbackRate.value = playbackRate;
+    source.connect(inputGain);
+    source.start(0, startOffset);
+
+    activeSources.push(source);
+    isPlaying = true;
+    playheadPos = startOffset;
+    lastFrameTime = performance.now();
+    btnPlayPause.textContent = '❚❚ 일시정지 (Space)';
+
+    source.onended = () => {
+      activeSources = activeSources.filter(s => s !== source);
+      if (activeSources.length === 0) {
+        isPlaying = false;
+        btnPlayPause.textContent = '▶ 재생 (Space)';
+      }
+    };
+  }
+
+  function stopSourcesOnly() {
+    activeSources.forEach(src => {
+      src.onended = null;
+      try { src.stop(); } catch (e) {}
+    });
+    activeSources = [];
+  }
+
+  function stopAll() {
+    stopSourcesOnly();
+    isPlaying = false;
+    playheadPos = 0;
+    btnPlayPause.textContent = '▶ 재생 (Space)';
+    currentTimeDisplay.textContent = formatTime(0);
+  }
+
+  function togglePlayPause() {
+    if (!audioBuffer) return;
+    if (isPlaying) {
+      stopSourcesOnly();
+      isPlaying = false;
+      btnPlayPause.textContent = '▶ 재생 (Space)';
+    } else {
+      if (playheadPos >= audioBuffer.duration - 0.05) playheadPos = 0;
+      playFrom(playheadPos, true);
+    }
+  }
+
+  btnPlayPause.addEventListener('click', togglePlayPause);
+  btnStop.addEventListener('click', stopAll);
+
+  btnAutoSlice.addEventListener('click', () => {
+    if (!audioBuffer) return;
+    const d = audioBuffer.duration;
+    setCuePoint('ArrowUp', 0);
+    setCuePoint('ArrowLeft', d * 0.25);
+    setCuePoint('ArrowDown', d * 0.5);
+    setCuePoint('ArrowRight', d * 0.75);
+    setMode('PLAY');
+  });
+
+  // ====== 모드 전환 (SET vs PLAY) ======
+  function setMode(newMode) {
+    mode = newMode;
+    if (mode === 'SET') {
+      btnModeSet.classList.add('set-mode');
+      btnModePlay.classList.remove('active-mode');
+      modeDesc.innerHTML = '재생 중 <strong>방향키</strong>를 누르면 현재 위치가 샘플 시작점으로 저장됩니다.';
+    } else {
+      btnModeSet.classList.remove('set-mode');
+      btnModePlay.classList.add('active-mode');
+      modeDesc.innerHTML = '<strong style="color:#00e676">방향키</strong>를 누르면 저장된 구간부터 즉시 재생됩니다!';
+    }
+  }
+  btnModeSet.addEventListener('click', () => setMode('SET'));
+  btnModePlay.addEventListener('click', () => setMode('PLAY'));
+
+  // ====== 큐 포인트 지정 및 트리거 ======
+  function setCuePoint(key, timeSec) {
+    cuePoints[key] = timeSec;
+    const pad = document.querySelector(`.pad[data-key="${key}"]`);
+    const label = document.getElementById(`cue-${key}`);
+    if (timeSec === null) {
+      pad.classList.remove('has-cue');
+      label.textContent = '미지정';
+    } else {
+      pad.classList.add('has-cue');
+      label.textContent = formatTime(timeSec);
+      flashPad(key);
+    }
+  }
+
+  function handleArrowAction(key, forceSet = false) {
+    if (!audioBuffer) return;
+
+    if (mode === 'SET' || forceSet) {
+      // 현재 재생 위치(playheadPos)를 해당 방향키 샘플 시작점으로 지정
+      setCuePoint(key, playheadPos);
+      statusText.textContent = `${cueLabels[key]} 샘플 시작점 지정: ${formatTime(playheadPos)}`;
+    } else {
+      // PLAY 모드: 지정된 위치부터 재생
+      if (cuePoints[key] === null) {
+        statusText.textContent = `${cueLabels[key]} 키가 아직 지정되지 않았습니다. (구간 지정 모드에서 지정하세요)`;
+        return;
+      }
+      playFrom(cuePoints[key], chkChoke.checked);
+      flashPad(key);
+      statusText.textContent = `${cueLabels[key]} 재생 (${formatTime(cuePoints[key])}~)`;
+    }
+  }
+
+  function flashPad(key) {
+    const pad = document.querySelector(`.pad[data-key="${key}"]`);
+    if (!pad) return;
+    pad.classList.add('playing');
+    setTimeout(() => pad.classList.remove('playing'), 160);
+  }
+
+  // 키보드 이벤트
+  window.addEventListener('keydown', (e) => {
+    if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space'].includes(e.code)) {
+      e.preventDefault();
+    }
+    if (e.repeat) return; // 꾹 누를 때 중복 입력 방지
+
+    if (e.code === 'Space') {
+      togglePlayPause();
+    } else if (e.code === 'KeyS') {
+      stopAll();
+    } else if (e.code === 'Tab') {
+      e.preventDefault();
+      setMode(mode === 'SET' ? 'PLAY' : 'SET');
+    } else if (cuePoints.hasOwnProperty(e.code)) {
+      handleArrowAction(e.code, e.shiftKey);
+    }
+  });
+
+  // 화면 방향키 패드 클릭 지원
+  document.querySelectorAll('.pad').forEach(pad => {
+    pad.addEventListener('mousedown', () => {
+      handleArrowAction(pad.dataset.key, false);
+    });
+  });
+
+  // 파형 클릭해서 위치 이동(Seek)
+  waveCanvas.addEventListener('mousedown', (e) => {
+    if (!audioBuffer) return;
+    const rect = waveCanvas.getBoundingClientRect();
+    const ratio = (e.clientX - rect.left) / rect.width;
+    const targetTime = Math.max(0, Math.min(audioBuffer.duration, ratio * audioBuffer.duration));
+    playheadPos = targetTime;
+    currentTimeDisplay.textContent = formatTime(playheadPos);
+    if (isPlaying) {
+      playFrom(targetTime, true);
+    }
+  });
+
+  // ====== FX 패널 슬라이더 연결 ======
+  const fxFilterFreq = document.getElementById('fxFilterFreq');
+  const fxFilterQ = document.getElementById('fxFilterQ');
+  const filterType = document.getElementById('filterType');
+  const fxReverbMix = document.getElementById('fxReverbMix');
+  const fxReverbSize = document.getElementById('fxReverbSize');
+  const fxDelayMix = document.getElementById('fxDelayMix');
+  const fxDelayTime = document.getElementById('fxDelayTime');
+  const fxDelayFb = document.getElementById('fxDelayFb');
+  const fxDistortion = document.getElementById('fxDistortion');
+  const fxRate = document.getElementById('fxRate');
+  const fxVolume = document.getElementById('fxVolume');
+
+  function sliderToFreq(val) {
+    // 0~100 슬라이더를 60Hz~20000Hz 로그 스케일로 자연스럽게 매핑
+    const minLog = Math.log(60);
+    const maxLog = Math.log(20000);
+    return Math.exp(minLog + (val / 100) * (maxLog - minLog));
+  }
+
+  fxFilterFreq.addEventListener('input', () => {
+    const freq = sliderToFreq(parseFloat(fxFilterFreq.value));
+    document.getElementById('valFilterFreq').textContent = `${Math.round(freq)} Hz`;
+    if (filterNode) filterNode.frequency.setTargetAtTime(freq, audioCtx.currentTime, 0.015);
+  });
+
+  fxFilterQ.addEventListener('input', () => {
+    const q = parseFloat(fxFilterQ.value);
+    document.getElementById('valFilterQ').textContent = q.toFixed(1);
+    if (filterNode) filterNode.Q.setTargetAtTime(q, audioCtx.currentTime, 0.015);
+  });
+
+  filterType.addEventListener('change', () => {
+    if (filterNode) filterNode.type = filterType.value;
+  });
+
+  fxReverbMix.addEventListener('input', () => {
+    const v = parseFloat(fxReverbMix.value);
+    document.getElementById('valReverbMix').textContent = `${Math.round(v * 100)}%`;
+    if (reverbWetGain) reverbWetGain.gain.setTargetAtTime(v, audioCtx.currentTime, 0.02);
+  });
+
+  fxReverbSize.addEventListener('change', () => {
+    const size = parseFloat(fxReverbSize.value);
+    document.getElementById('valReverbSize').textContent = `${size.toFixed(1)} s`;
+    if (reverbNode && audioCtx) reverbNode.buffer = createReverbIR(size);
+  });
+  fxReverbSize.addEventListener('input', () => {
+    document.getElementById('valReverbSize').textContent = `${parseFloat(fxReverbSize.value).toFixed(1)} s`;
+  });
+
+  fxDelayMix.addEventListener('input', () => {
+    const v = parseFloat(fxDelayMix.value);
+    document.getElementById('valDelayMix').textContent = `${Math.round(v * 100)}%`;
+    if (delayWetGain) delayWetGain.gain.setTargetAtTime(v, audioCtx.currentTime, 0.02);
+  });
+
+  fxDelayTime.addEventListener('input', () => {
+    const t = parseFloat(fxDelayTime.value);
+    document.getElementById('valDelayTime').textContent = `${t.toFixed(2)} s`;
+    if (delayNode) delayNode.delayTime.setTargetAtTime(t, audioCtx.currentTime, 0.03);
+  });
+
+  fxDelayFb.addEventListener('input', () => {
+    const fb = parseFloat(fxDelayFb.value);
+    document.getElementById('valDelayFb').textContent = `${Math.round(fb * 100)}%`;
+    if (delayFeedback) delayFeedback.gain.setTargetAtTime(fb, audioCtx.currentTime, 0.02);
+  });
+
+  fxDistortion.addEventListener('input', () => {
+    const d = parseInt(fxDistortion.value, 10);
+    document.getElementById('valDistortion').textContent = d;
+    if (distortionNode) distortionNode.curve = makeDistortionCurve(d);
+  });
+
+  fxRate.addEventListener('input', () => {
+    playbackRate = parseFloat(fxRate.value);
+    document.getElementById('valRate').textContent = `${playbackRate.toFixed(2)}x`;
+    activeSources.forEach(s => {
+      try { s.playbackRate.setTargetAtTime(playbackRate, audioCtx.currentTime, 0.02); } catch (e) {}
+    });
+  });
+
+  fxVolume.addEventListener('input', () => {
+    const v = parseFloat(fxVolume.value);
+    document.getElementById('valVolume').textContent = `${Math.round(v * 100)}%`;
+    if (masterGain) masterGain.gain.setTargetAtTime(v, audioCtx.currentTime, 0.02);
+  });
+
+  document.getElementById('btnResetFx').addEventListener('click', () => {
+    filterType.value = 'lowpass';
+    fxFilterFreq.value = 100; fxFilterFreq.dispatchEvent(new Event('input'));
+    fxFilterQ.value = 1; fxFilterQ.dispatchEvent(new Event('input'));
+    fxReverbMix.value = 0; fxReverbMix.dispatchEvent(new Event('input'));
+    fxDelayMix.value = 0; fxDelayMix.dispatchEvent(new Event('input'));
+    fxDelayTime.value = 0.3; fxDelayTime.dispatchEvent(new Event('input'));
+    fxDelayFb.value = 0.4; fxDelayFb.dispatchEvent(new Event('input'));
+    fxDistortion.value = 0; fxDistortion.dispatchEvent(new Event('input'));
+    fxRate.value = 1.0; fxRate.dispatchEvent(new Event('input'));
+    fxVolume.value = 0.85; fxVolume.dispatchEvent(new Event('input'));
+    if (filterNode) filterNode.type = 'lowpass';
+  });
+
+  // ====== 파형 & 실시간 비주얼라이저 렌더링 ======
+  function computeWavePeaks(buffer, width) {
+    const data = buffer.getChannelData(0);
+    const step = Math.floor(data.length / width);
+    wavePeaks = [];
+    for (let i = 0; i < width; i++) {
+      let max = 0;
+      const start = i * step;
+      for (let j = 0; j < step; j += 10) {
+        const val = Math.abs(data[start + j] || 0);
+        if (val > max) max = val;
+      }
+      wavePeaks.push(max);
+    }
+  }
+
+  function drawWaveform() {
+    const w = waveCanvas.width;
+    const h = waveCanvas.height;
+    waveCtx.fillStyle = '#0d0d10';
+    waveCtx.fillRect(0, 0, w, h);
+
+    // 중앙 기준선
+    waveCtx.strokeStyle = '#22222a';
+    waveCtx.beginPath();
+    waveCtx.moveTo(0, h / 2);
+    waveCtx.lineTo(w, h / 2);
+    waveCtx.stroke();
+
+    if (!audioBuffer || wavePeaks.length === 0) return;
+
+    // 오디오 파형 그리기
+    waveCtx.fillStyle = '#4f5266';
+    for (let i = 0; i < wavePeaks.length; i++) {
+      const barH = wavePeaks[i] * (h * 0.85);
+      waveCtx.fillRect(i, (h - barH) / 2, 1, barH);
+    }
+
+    // 지정된 방향키 큐 포인트 마커 그리기
+    Object.keys(cuePoints).forEach(key => {
+      const t = cuePoints[key];
+      if (t === null) return;
+      const x = (t / audioBuffer.duration) * w;
+      waveCtx.strokeStyle = cueColors[key];
+      waveCtx.lineWidth = 2;
+      waveCtx.beginPath();
+      waveCtx.moveTo(x, 0);
+      waveCtx.lineTo(x, h);
+      waveCtx.stroke();
+
+      // 상단 방향키 라벨 박스
+      waveCtx.fillStyle = cueColors[key];
+      waveCtx.fillRect(x - 10, 0, 20, 18);
+      waveCtx.fillStyle = '#000';
+      waveCtx.font = 'bold 12px sans-serif';
+      waveCtx.textAlign = 'center';
+      waveCtx.fillText(cueLabels[key], x, 13);
+    });
+
+    // 현재 재생 헤드(Playhead)
+    const px = (playheadPos / audioBuffer.duration) * w;
+    waveCtx.strokeStyle = '#ffffff';
+    waveCtx.lineWidth = 2;
+    waveCtx.beginPath();
+    waveCtx.moveTo(px, 0);
+    waveCtx.lineTo(px, h);
+    waveCtx.stroke();
+  }
+
+  function drawVisualizer() {
+    const w = visCanvas.width;
+    const h = visCanvas.height;
+    visCtx.fillStyle = '#0d0d10';
+    visCtx.fillRect(0, 0, w, h);
+
+    if (!analyser) return;
+
+    // 1. 주파수 스펙트럼 막대
+    const freqData = new Uint8Array(analyser.frequencyBinCount);
+    analyser.getByteFrequencyData(freqData);
+
+    const barCount = 64;
+    const barWidth = w / barCount;
+    for (let i = 0; i < barCount; i++) {
+      const val = freqData[i] / 255;
+      const barH = val * (h - 10);
+      const hue = 15 + val * 35; // 오렌지 ~ 옐로우 계열 반응
+      visCtx.fillStyle = `hsla(${hue}, 95%, 55%, 0.75)`;
+      visCtx.fillRect(i * barWidth + 2, h - barH, barWidth - 4, barH);
+    }
+
+    // 2. 실시간 파형 라인 (오실로스코프)
+    const timeData = new Uint8Array(analyser.fftSize);
+    analyser.getByteTimeDomainData(timeData);
+
+    visCtx.lineWidth = 2;
+    visCtx.strokeStyle = '#69f0ae';
+    visCtx.beginPath();
+    const sliceW = w / timeData.length;
+    for (let i = 0; i < timeData.length; i++) {
+      const y = (timeData[i] / 128.0) * (h / 2);
+      if (i === 0) visCtx.moveTo(0, y);
+      else visCtx.lineTo(i * sliceW, y);
+    }
+    visCtx.stroke();
+  }
+
+  function formatTime(sec) {
+    const m = Math.floor(sec / 60);
+    const s = Math.floor(sec % 60);
+    const ms = Math.floor((sec % 1) * 100);
+    return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}.${String(ms).padStart(2, '0')}`;
+  }
+
+  // 메인 애니메이션 루프
+  function loop(now) {
+    if (isPlaying && audioBuffer) {
+      const dt = (now - lastFrameTime) / 1000;
+      playheadPos += dt * playbackRate;
+      if (playheadPos >= audioBuffer.duration) {
+        playheadPos = audioBuffer.duration;
+      }
+      currentTimeDisplay.textContent = formatTime(playheadPos);
+    }
+    lastFrameTime = now;
+
+    drawWaveform();
+    drawVisualizer();
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+</script>
+</body>
+</html>
