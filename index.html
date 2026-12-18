@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PRIME SAMPLER // BREAKCORE DRUMS &amp; ANALOG FX</title>
+  <title>PRIME SAMPLER</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -22,7 +22,6 @@
       --mono-silver: #c8cdd3;
       --mono-steel: #9ca2aa;
       --mono-stone: #dad7d0;
-      --mono-dim: #636870;
       --sans: "Futura", "Jost", "Century Gothic", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
       --num: "Jost", "Futura", "Consolas", monospace;
     }
@@ -39,7 +38,6 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    /* 전체 외곽 하드웨어 프레임 */
     .rack-frame {
       max-width: 1320px;
       margin: 0 auto;
@@ -48,7 +46,7 @@
       box-shadow: inset 0 1px 0 var(--bevel-light), 0 14px 36px rgba(0, 0, 0, 0.65);
     }
 
-    /* 상단 FL 스타일 모노크롬 트랜스포트 툴바 */
+    /* 상단 트랜스포트 바 */
     .toolbar {
       display: flex;
       flex-wrap: wrap;
@@ -81,16 +79,6 @@
       color: #f4f6f8;
       text-transform: uppercase;
     }
-    .brand-sub {
-      font-family: var(--num);
-      font-size: 10px;
-      font-weight: 500;
-      letter-spacing: 1.2px;
-      color: var(--text-dim);
-      border: 1px solid #35383d;
-      padding: 1px 6px;
-      background: #141517;
-    }
 
     .transport-group {
       display: flex;
@@ -99,7 +87,6 @@
       flex-wrap: wrap;
     }
 
-    /* 각진 하드웨어 버튼 */
     .hw-btn {
       appearance: none;
       font-family: var(--sans);
@@ -154,10 +141,13 @@
       background: var(--mono-silver);
       box-shadow: 0 0 6px rgba(200, 205, 211, 0.8);
     }
+    .hw-btn-compact {
+      padding: 2px 7px;
+      font-size: 9px;
+    }
 
     input[type="file"] { display: none; }
 
-    /* LCD 시간/상태 디스플레이 */
     .lcd-readout {
       display: flex;
       align-items: center;
@@ -185,7 +175,7 @@
       font-weight: 500;
       letter-spacing: 0.8px;
       color: var(--mono-silver);
-      max-width: 260px;
+      max-width: 240px;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -193,7 +183,7 @@
       padding-left: 10px;
     }
 
-    /* 메인 2단 작업영역 */
+    /* 메인 레이아웃 */
     .workspace {
       display: grid;
       grid-template-columns: 1fr 428px;
@@ -210,7 +200,7 @@
       flex-direction: column;
     }
 
-    /* 공통 모듈 헤더 */
+    /* 모듈 헤더 */
     .section-header {
       display: flex;
       flex-wrap: wrap;
@@ -267,7 +257,6 @@
       border-bottom: 1px solid var(--bevel-dark);
     }
 
-    /* 리세스 스크린 (비주얼라이저 / 파형) */
     .screen-wrap {
       background: var(--screen-bg);
       border: 1px solid #090a0b;
@@ -291,26 +280,14 @@
     /* 모드 바 */
     .mode-strip {
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
-      justify-content: space-between;
-      gap: 8px;
       padding: 8px 10px;
       background: #1f2124;
       border-bottom: 1px solid var(--bevel-dark);
       box-shadow: inset 0 1px 0 #313439;
     }
-    .mode-help {
-      font-size: 11px;
-      color: #9ba1a9;
-    }
-    .mode-help strong {
-      color: var(--mono-bright);
-      font-weight: 600;
-      letter-spacing: 0.6px;
-    }
 
-    /* 하단 FPC 스타일 WASD 샘플러 패드 */
+    /* WASD 샘플러 패드 */
     .pad-area {
       display: flex;
       flex-wrap: wrap;
@@ -388,30 +365,24 @@
     }
     .pad.playing .key-cap { color: #ffffff; }
 
-    /* 모노크롬 톤 계층 */
     .pad-w { grid-column: 2; grid-row: 1; --pad-color: var(--mono-bright); }
     .pad-a { grid-column: 1; grid-row: 2; --pad-color: var(--mono-silver); }
     .pad-s { grid-column: 2; grid-row: 2; --pad-color: var(--mono-steel); }
     .pad-d { grid-column: 3; grid-row: 2; --pad-color: var(--mono-stone); }
 
-    .sampler-meta {
-      flex: 1;
-      min-width: 220px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
     .choke-switch {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 7px 10px;
+      gap: 18px;
+      min-width: 160px;
+      padding: 8px 12px;
       background: #191b1e;
       border: 1px solid #101113;
       box-shadow: inset 0 1px 0 #2f3237;
       font-size: 11px;
-      letter-spacing: 0.5px;
+      font-weight: 600;
+      letter-spacing: 1.2px;
       cursor: pointer;
     }
     .choke-switch input { display: none; }
@@ -431,29 +402,7 @@
       box-shadow: 0 0 6px rgba(244, 246, 248, 0.22);
     }
 
-    .key-legend {
-      background: #191b1e;
-      border: 1px solid #101113;
-      padding: 8px 10px;
-      font-size: 11px;
-      color: #8f959d;
-      line-height: 1.75;
-    }
-    .key-legend kbd {
-      display: inline-block;
-      font-family: var(--num);
-      font-size: 10px;
-      font-weight: 600;
-      letter-spacing: 0.5px;
-      color: #e4e7eb;
-      background: #2c2f34;
-      border: 1px solid #101113;
-      box-shadow: inset 0 1px 0 #454950;
-      padding: 0 5px;
-      margin-right: 3px;
-    }
-
-    /* 04 // 브레이크코어 드럼패드 (7, 8, 9, 0) */
+    /* 브레이크코어 드럼 패드 */
     .drum-area {
       flex: 1;
       padding: 12px 14px;
@@ -480,8 +429,8 @@
       background: linear-gradient(180deg, #323539 0%, #25272b 100%);
       border: 1px solid #101113;
       box-shadow: inset 0 1px 0 #484c52, 0 2px 3px rgba(0, 0, 0, 0.45);
-      padding: 7px 8px 9px;
-      min-height: 82px;
+      padding: 7px 8px 10px;
+      min-height: 76px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -501,7 +450,7 @@
       display: flex;
       align-items: baseline;
       justify-content: space-between;
-      margin: 6px 0 3px;
+      margin: 6px 0 4px;
     }
     .drum-key {
       font-family: var(--num);
@@ -525,13 +474,6 @@
       letter-spacing: 1.1px;
       color: #d6dae0;
       text-transform: uppercase;
-    }
-    .drum-sub {
-      font-family: var(--num);
-      font-size: 9px;
-      letter-spacing: 0.6px;
-      color: #747a82;
-      margin-top: 2px;
     }
     .drum-pad.hit {
       background: #42464c;
@@ -561,19 +503,22 @@
       cursor: pointer;
     }
 
-    /* 우측: FX 랙 */
+    /* 우측 FX 랙 */
     .fx-rack-body {
       flex: 1;
       display: flex;
       flex-direction: column;
-      background: #191b1e;
+      background: var(--panel);
     }
 
     .fx-unit {
       background: var(--panel);
       border-bottom: 1px solid var(--bevel-dark);
       box-shadow: inset 0 1px 0 #373a40;
-      padding: 9px 12px 11px;
+      padding: 10px 12px 12px;
+    }
+    .fx-unit:last-child {
+      border-bottom: none;
     }
     .fx-unit.bypassed { opacity: 0.45; }
     .fx-unit-head {
@@ -590,13 +535,15 @@
       gap: 7px;
       cursor: pointer;
     }
+    .fx-title-wrap.static {
+      cursor: default;
+    }
     .fx-power {
       width: 8px;
       height: 8px;
       background: var(--mono-bright);
       border: 1px solid #0e0f11;
       box-shadow: 0 0 6px rgba(244, 246, 248, 0.75);
-      cursor: pointer;
     }
     .fx-unit.bypassed .fx-power {
       background: #35383e;
@@ -629,7 +576,7 @@
       cursor: pointer;
     }
 
-    /* 아날로그 로터리 노브 */
+    /* 로터리 노브 */
     .knob-row {
       display: flex;
       align-items: flex-start;
@@ -683,12 +630,15 @@
       border-color: #5c616a;
     }
 
-    /* 05 // 피치 옆 BPM & 움직이는 바(슬라이더) 모듈 */
+    /* 피치 옆 BPM 모듈 */
     .master-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
+    }
+    @media (max-width: 480px) {
+      .master-row { flex-wrap: wrap; justify-content: center; }
     }
     .bpm-strip {
       flex: 1;
@@ -779,7 +729,6 @@
       cursor: default;
     }
 
-    /* 모노크롬 BPM 슬라이더 바 */
     .bpm-slider {
       -webkit-appearance: none;
       appearance: none;
@@ -832,7 +781,6 @@
       letter-spacing: 0.5px;
     }
 
-    /* 더블클릭 인라인 숫자 입력 필드 */
     .inline-num-input {
       font-family: var(--num);
       font-variant-numeric: tabular-nums;
@@ -857,19 +805,6 @@
       font-size: 10px;
       max-width: 40px;
     }
-
-    .rack-footer {
-      margin-top: auto;
-      padding: 7px 12px;
-      background: #17191b;
-      border-top: 1px solid #2e3136;
-      font-family: var(--num);
-      font-size: 10px;
-      letter-spacing: 0.8px;
-      color: #6c7179;
-      display: flex;
-      justify-content: space-between;
-    }
   </style>
 </head>
 <body>
@@ -880,7 +815,6 @@
       <div class="brand">
         <div class="brand-led"></div>
         <div class="brand-title">PRIME SAMPLER</div>
-        <div class="brand-sub">MK-II // BREAKCORE</div>
       </div>
 
       <div class="transport-group">
@@ -894,18 +828,16 @@
       <div class="lcd-readout">
         <span id="currentTimeDisplay" class="lcd-time">00:00.00</span>
         <span id="durationDisplay" class="lcd-dur">/ 00:00.00</span>
-        <span id="statusText" class="lcd-status">BREAKCORE KIT READY [7 8 9 0]</span>
+        <span id="statusText" class="lcd-status">READY</span>
       </div>
     </div>
 
     <!-- 메인 작업 영역 -->
     <div class="workspace">
-      <!-- 좌측: 비주얼라이저 + 파형 + WASD 패드 + 브레이크코어 드럼 -->
       <div class="col-left">
         <!-- 01. 실시간 스펙트럼 / 오실로스코프 -->
         <div class="section-header">
           <span>01 // REALTIME ANALYZER &amp; MASTER PEAK</span>
-          <span class="hint">SPECTRUM + OSCILLOSCOPE</span>
         </div>
         <div class="module-body">
           <div class="vis-grid">
@@ -922,12 +854,12 @@
         <div class="section-header">
           <span>02 // WAVEFORM &amp; TIMEBAR SCRUBBER</span>
           <div class="header-controls">
-            <span class="hint">←/→ STEP:</span>
-            <select id="nudgeStepSelect" class="hw-select" title="좌우 방향키 타임바 이동 단위">
-              <option value="0.01">0.01s (ULTRA FINE)</option>
-              <option value="0.05" selected>0.05s (FINE)</option>
-              <option value="0.20">0.20s (NORMAL)</option>
-              <option value="1.00">1.00s (COARSE)</option>
+            <span class="hint">STEP</span>
+            <select id="nudgeStepSelect" class="hw-select">
+              <option value="0.01">0.01s</option>
+              <option value="0.05" selected>0.05s</option>
+              <option value="0.20">0.20s</option>
+              <option value="1.00">1.00s</option>
             </select>
           </div>
         </div>
@@ -937,21 +869,17 @@
           </div>
         </div>
 
-        <!-- 모드 전환 스트립 -->
+        <!-- 모드 전환 -->
         <div class="mode-strip">
           <div class="transport-group">
             <button id="btnModeSet" class="hw-btn active-soft"><span class="led"></span>SET CUE MODE</button>
             <button id="btnModePlay" class="hw-btn"><span class="led"></span>PLAY TRIGGER MODE</button>
-          </div>
-          <div class="mode-help" id="modeDesc">
-            재생 또는 타임바 이동 후 <strong>W A S D</strong>를 눌러 현재 위치를 샘플 시작점으로 지정하세요.
           </div>
         </div>
 
         <!-- 03. WASD 샘플러 패드 -->
         <div class="section-header">
           <span>03 // WASD SAMPLER PADS</span>
-          <span class="hint">ZERO-LATENCY TRIGGER</span>
         </div>
         <div class="pad-area">
           <div class="dpad-housing">
@@ -975,35 +903,27 @@
             </div>
           </div>
 
-          <div class="sampler-meta">
-            <label class="choke-switch">
-              <span>CHOKE / CUT ITSELF (모노 컷)</span>
-              <input type="checkbox" id="chkChoke" checked />
-              <span class="switch-pill" id="chokePill">ON</span>
-            </label>
-
-            <div class="key-legend">
-              <div><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 샘플 지정(SET) / 연주(PLAY) &nbsp; <kbd>7</kbd><kbd>8</kbd><kbd>9</kbd><kbd>0</kbd> 브레이크코어 드럼</div>
-              <div><kbd>←</kbd><kbd>→</kbd> 타임바 이동 &nbsp; <kbd>Shift</kbd>+<kbd>←/→</kbd> 0.01초 &nbsp; <kbd>Ctrl</kbd>+<kbd>←/→</kbd> 1초</div>
-              <div><kbd>Tab</kbd> SET↔PLAY &nbsp; <kbd>Shift</kbd>+<kbd>WASD</kbd> 덮어쓰기 &nbsp; <kbd>Space</kbd> 재생 &nbsp; <kbd>Esc</kbd> 정지</div>
-            </div>
-          </div>
+          <label class="choke-switch">
+            <span>CHOKE</span>
+            <input type="checkbox" id="chkChoke" checked />
+            <span class="switch-pill" id="chokePill">ON</span>
+          </label>
         </div>
 
-        <!-- 04. 브레이크코어 드럼패드 (7, 8, 9, 0) -->
+        <!-- 04. 브레이크코어 드럼 패드 -->
         <div class="section-header">
-          <span>04 // BREAKCORE DRUM PADS [7 8 9 0]</span>
+          <span>04 // BREAKCORE DRUM PADS</span>
           <div class="header-controls">
             <div class="ctrl-pair">
               <span class="hint">GRIT</span>
-              <input type="range" id="drumGritSlider" class="mini-range" min="0" max="1" step="0.02" value="0.50" title="아카이/테이프 비트 크런치 &amp; 새추레이션" />
-              <span id="drumGritVal" class="ctrl-val" title="더블클릭하여 숫자 직접 입력">50%</span>
+              <input type="range" id="drumGritSlider" class="mini-range" min="0" max="1" step="0.02" value="0.50" />
+              <span id="drumGritVal" class="ctrl-val">50%</span>
             </div>
             <div class="ctrl-pair">
               <span class="hint">VOL</span>
-              <input type="range" id="drumVolSlider" class="mini-range" min="0" max="1.2" step="0.02" value="0.90" title="드럼 볼륨" />
+              <input type="range" id="drumVolSlider" class="mini-range" min="0" max="1.2" step="0.02" value="0.90" />
             </div>
-            <button id="btnDrumFx" class="hw-btn" style="padding: 2px 7px; font-size: 9px;" title="드럼 소리를 우측 FX 랙으로 통과시키기">
+            <button id="btnDrumFx" class="hw-btn hw-btn-compact">
               <span class="led"></span>DRUM → FX
             </button>
           </div>
@@ -1016,55 +936,43 @@
                   <span class="drum-key">7</span>
                   <span class="drum-tag">CH-01</span>
                 </div>
-                <div>
-                  <div class="drum-name">AMEN HAT</div>
-                  <div class="drum-sub">CLOSED // PITCHED</div>
-                </div>
+                <div class="drum-name">AMEN HAT</div>
               </div>
               <div class="drum-pad drum-kick" data-drum="kick">
                 <div class="drum-pad-mid">
                   <span class="drum-key">8</span>
                   <span class="drum-tag">CH-02</span>
                 </div>
-                <div>
-                  <div class="drum-name">SUB KICK</div>
-                  <div class="drum-sub">DEEP // WARM</div>
-                </div>
+                <div class="drum-name">SUB KICK</div>
               </div>
               <div class="drum-pad drum-snr" data-drum="snare">
                 <div class="drum-pad-mid">
                   <span class="drum-key">9</span>
                   <span class="drum-tag">CH-03</span>
                 </div>
-                <div>
-                  <div class="drum-name">AMEN SNARE</div>
-                  <div class="drum-sub">RING + ROOM SNAP</div>
-                </div>
+                <div class="drum-name">AMEN SNARE</div>
               </div>
               <div class="drum-pad drum-perc" data-drum="perc">
                 <div class="drum-pad-mid">
                   <span class="drum-key">0</span>
                   <span class="drum-tag">CH-04</span>
                 </div>
-                <div>
-                  <div class="drum-name">FM PERC</div>
-                  <div class="drum-sub">RIM // GLITCH HIT</div>
-                </div>
+                <div class="drum-name">FM PERC</div>
               </div>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- 우측: FL 스타일 모노크롬 FX 랙 -->
+      <!-- 우측: FX 랙 -->
       <div class="col-right">
         <div class="section-header">
           <span>FX INSERT RACK</span>
-          <button id="btnResetFx" class="hw-btn" style="padding: 2px 7px; font-size: 9px;">RESET ALL</button>
+          <button id="btnResetFx" class="hw-btn hw-btn-compact">RESET ALL</button>
         </div>
 
         <div class="fx-rack-body">
-          <!-- FX 1: FILTER -->
+          <!-- FX 01 -->
           <div class="fx-unit" id="unit-filter">
             <div class="fx-unit-head">
               <div class="fx-title-wrap" data-bypass="filter">
@@ -1073,26 +981,26 @@
                 <span class="fx-name">ANALOG FILTER</span>
               </div>
               <select id="filterType" class="hw-select">
-                <option value="lowpass">LPF (LOW-PASS)</option>
-                <option value="highpass">HPF (HIGH-PASS)</option>
-                <option value="bandpass">BPF (BAND-PASS)</option>
+                <option value="lowpass">LPF</option>
+                <option value="highpass">HPF</option>
+                <option value="bandpass">BPF</option>
               </select>
             </div>
             <div class="knob-row">
               <div class="knob-wrap">
                 <div class="knob" id="knob-filterFreq" data-color="#e8ecef"></div>
                 <div class="knob-label">CUTOFF</div>
-                <div class="knob-val" id="val-filterFreq" title="더블클릭하여 숫자 직접 입력 (60–20000 Hz)">20000 Hz</div>
+                <div class="knob-val" id="val-filterFreq">20000 Hz</div>
               </div>
               <div class="knob-wrap">
                 <div class="knob" id="knob-filterQ" data-color="#c4c9d0"></div>
                 <div class="knob-label">RES (Q)</div>
-                <div class="knob-val" id="val-filterQ" title="더블클릭하여 숫자 직접 입력 (0.5–18.0)">1.0</div>
+                <div class="knob-val" id="val-filterQ">1.0</div>
               </div>
             </div>
           </div>
 
-          <!-- FX 2: REVERB -->
+          <!-- FX 02 -->
           <div class="fx-unit" id="unit-reverb">
             <div class="fx-unit-head">
               <div class="fx-title-wrap" data-bypass="reverb">
@@ -1100,23 +1008,22 @@
                 <span class="fx-slot-num">02</span>
                 <span class="fx-name">CONVOLVER REVERB</span>
               </div>
-              <span class="fx-slot-num">STEREO IR</span>
             </div>
             <div class="knob-row">
               <div class="knob-wrap">
                 <div class="knob" id="knob-reverbMix" data-color="#e8ecef"></div>
                 <div class="knob-label">WET MIX</div>
-                <div class="knob-val" id="val-reverbMix" title="더블클릭하여 숫자 직접 입력 (0–100%)">0%</div>
+                <div class="knob-val" id="val-reverbMix">0%</div>
               </div>
               <div class="knob-wrap">
                 <div class="knob" id="knob-reverbSize" data-color="#c4c9d0"></div>
                 <div class="knob-label">DECAY</div>
-                <div class="knob-val" id="val-reverbSize" title="더블클릭하여 숫자 직접 입력 (0.4–5.0 s)">2.2 s</div>
+                <div class="knob-val" id="val-reverbSize">2.2 s</div>
               </div>
             </div>
           </div>
 
-          <!-- FX 3: DELAY -->
+          <!-- FX 03 -->
           <div class="fx-unit" id="unit-delay">
             <div class="fx-unit-head">
               <div class="fx-title-wrap" data-bypass="delay">
@@ -1124,28 +1031,27 @@
                 <span class="fx-slot-num">03</span>
                 <span class="fx-name">TAPE DELAY</span>
               </div>
-              <span class="fx-slot-num">FEEDBACK</span>
             </div>
             <div class="knob-row">
               <div class="knob-wrap">
                 <div class="knob" id="knob-delayMix" data-color="#e8ecef"></div>
                 <div class="knob-label">MIX</div>
-                <div class="knob-val" id="val-delayMix" title="더블클릭하여 숫자 직접 입력 (0–90%)">0%</div>
+                <div class="knob-val" id="val-delayMix">0%</div>
               </div>
               <div class="knob-wrap">
                 <div class="knob" id="knob-delayTime" data-color="#c4c9d0"></div>
                 <div class="knob-label">TIME</div>
-                <div class="knob-val" id="val-delayTime" title="더블클릭하여 숫자 직접 입력 (0.05–1.00 s)">0.30 s</div>
+                <div class="knob-val" id="val-delayTime">0.30 s</div>
               </div>
               <div class="knob-wrap">
                 <div class="knob" id="knob-delayFb" data-color="#a6acb5"></div>
                 <div class="knob-label">F.BACK</div>
-                <div class="knob-val" id="val-delayFb" title="더블클릭하여 숫자 직접 입력 (0–85%)">40%</div>
+                <div class="knob-val" id="val-delayFb">40%</div>
               </div>
             </div>
           </div>
 
-          <!-- FX 4: DISTORTION -->
+          <!-- FX 04 -->
           <div class="fx-unit" id="unit-distortion">
             <div class="fx-unit-head">
               <div class="fx-title-wrap" data-bypass="distortion">
@@ -1153,53 +1059,49 @@
                 <span class="fx-slot-num">04</span>
                 <span class="fx-name">FAST DISTORTION</span>
               </div>
-              <span class="fx-slot-num">OVERDRIVE</span>
             </div>
             <div class="knob-row">
               <div class="knob-wrap">
                 <div class="knob" id="knob-distortion" data-color="#e8ecef"></div>
                 <div class="knob-label">DRIVE</div>
-                <div class="knob-val" id="val-distortion" title="더블클릭하여 숫자 직접 입력 (0–100%)">0%</div>
+                <div class="knob-val" id="val-distortion">0%</div>
               </div>
             </div>
           </div>
 
-          <!-- FX 5: PITCH / BPM & MASTER -->
+          <!-- FX 05 -->
           <div class="fx-unit" id="unit-master">
             <div class="fx-unit-head">
-              <div class="fx-title-wrap" style="cursor:default;">
+              <div class="fx-title-wrap static">
                 <div class="fx-power"></div>
                 <span class="fx-slot-num">05</span>
                 <span class="fx-name">PITCH / BPM &amp; MASTER OUT</span>
               </div>
-              <span class="fx-slot-num">MAIN BUS</span>
             </div>
             <div class="master-row">
               <div class="knob-wrap">
                 <div class="knob" id="knob-rate" data-color="#c4c9d0"></div>
                 <div class="knob-label">PITCH / SPD</div>
-                <div class="knob-val" id="val-rate" title="더블클릭하여 숫자 직접 입력 (0.50–2.00x)">1.00x</div>
+                <div class="knob-val" id="val-rate">1.00x</div>
               </div>
 
-              <!-- 피치 칸 옆 BPM 표시 + 움직이는 속도 바 -->
               <div class="bpm-strip">
                 <div class="bpm-strip-head">
                   <div class="bpm-title-group">
                     <span class="bpm-label">BPM</span>
-                    <span class="bpm-base-tag" id="bpmBaseLabel">ORIG: ---.-</span>
+                    <span class="bpm-base-tag" id="bpmBaseLabel">---.-</span>
                   </div>
                   <div class="bpm-mini-btns">
-                    <button id="btnBpmHalf" class="bpm-mini-btn" disabled title="감지된 기준 BPM을 절반(÷2)으로 보정">÷2</button>
-                    <button id="btnBpmDouble" class="bpm-mini-btn" disabled title="감지된 기준 BPM을 두 배(×2)로 보정">×2</button>
+                    <button id="btnBpmHalf" class="bpm-mini-btn" disabled>÷2</button>
+                    <button id="btnBpmDouble" class="bpm-mini-btn" disabled>×2</button>
                   </div>
                 </div>
                 <div class="bpm-control-row">
-                  <div class="bpm-readout empty" id="val-bpm" title="더블클릭하여 목표 BPM 직접 입력">---.-</div>
-                  <input type="range" id="bpmSlider" class="bpm-slider" min="60" max="240" step="0.1" value="120" disabled title="드래그하여 BPM으로 피치·속도 조절" />
+                  <div class="bpm-readout empty" id="val-bpm">---.-</div>
+                  <input type="range" id="bpmSlider" class="bpm-slider" min="60" max="240" step="0.01" value="120" disabled />
                 </div>
                 <div class="bpm-scale-hint">
                   <span id="bpmMinLabel">0.5×</span>
-                  <span>BPM → SPEED LINK</span>
                   <span id="bpmMaxLabel">2.0×</span>
                 </div>
               </div>
@@ -1207,14 +1109,9 @@
               <div class="knob-wrap">
                 <div class="knob" id="knob-volume" data-color="#f4f6f8"></div>
                 <div class="knob-label">MASTER</div>
-                <div class="knob-val" id="val-volume" title="더블클릭하여 숫자 직접 입력 (0–120%)">85%</div>
+                <div class="knob-val" id="val-volume">85%</div>
               </div>
             </div>
-          </div>
-
-          <div class="rack-footer">
-            <span>NUM DBL-CLICK: TYPE VALUE</span>
-            <span>KNOB DBL-CLICK: RESET</span>
           </div>
         </div>
       </div>
@@ -1222,15 +1119,20 @@
   </div>
 
 <script>
-  // ====== 상태 변수 ======
+(() => {
+  'use strict';
+
+  const $ = (id) => document.getElementById(id);
+
+  // ====== 상태 ======
   let audioCtx = null;
   let audioBuffer = null;
   let noiseBuffer = null;
   let snareRoomBuffer = null;
-  let mode = 'SET'; // 'SET' | 'PLAY'
+  let mode = 'SET';
   let playbackRate = 1.0;
+  let loadSeq = 0;
 
-  // 정밀 BPM 상태
   let hasDetectedBpm = false;
   let baseBPM = 120.0;
   let currentBPM = 120.0;
@@ -1241,10 +1143,10 @@
   let lastFrameTime = performance.now();
   let isScrubbingWave = false;
 
-  // 브레이크코어 드럼 상태
   let drumToFx = false;
   let drumVolume = 0.90;
   let drumGrit = 0.50;
+  let lastGritKey = 0.50;
   let activeHiHatStopper = null;
   let activeKickStopper = null;
   let activeSnareStopper = null;
@@ -1270,27 +1172,14 @@
     volume: 0.85
   };
 
-  // WASD 샘플 큐 포인트 (모노크롬 톤 계층)
-  const cuePoints = {
-    KeyW: null,
-    KeyA: null,
-    KeyS: null,
-    KeyD: null
-  };
-  const cueColors = {
-    KeyW: '#f4f6f8',
-    KeyA: '#c8cdd3',
-    KeyS: '#9ca2aa',
-    KeyD: '#dad7d0'
-  };
-  const cueLabels = {
-    KeyW: 'W',
-    KeyA: 'A',
-    KeyS: 'S',
-    KeyD: 'D'
-  };
+  let lastDistortionKey = 'off';
+  let lastReverbSize = 2.2;
 
-  // 숫자키 7890 -> 드럼 매핑
+  const cuePoints = { KeyW: null, KeyA: null, KeyS: null, KeyD: null };
+  const cueColors = { KeyW: '#f4f6f8', KeyA: '#c8cdd3', KeyS: '#9ca2aa', KeyD: '#dad7d0' };
+  const cueLabels = { KeyW: 'W', KeyA: 'A', KeyS: 'S', KeyD: 'D' };
+  const cueKeys = Object.keys(cuePoints);
+
   const drumKeyMap = {
     Digit7: 'hihat', Numpad7: 'hihat',
     Digit8: 'kick',  Numpad8: 'kick',
@@ -1310,83 +1199,166 @@
   let reverbNode, reverbWetGain;
   let drumPreGain, drumGritNode, drumComp, drumBus;
   let masterGain, analyser;
-
-  // 사전 계산된 드럼 내부 셰이퍼 커브
   let subKickCurve = null;
   let snareSnapCurve = null;
+  let freqData = null;
+  let timeData = null;
 
-  // 파형 데이터 & 피크 홀드
+  // 시각화 캐시
   let wavePeaks = [];
   const PEAK_BINS = 64;
   const peakHold = new Float32Array(PEAK_BINS);
   let meterPeakHold = 0;
 
-  // DOM 요소
-  const fileInput = document.getElementById('fileInput');
-  const btnPlayPause = document.getElementById('btnPlayPause');
-  const btnStop = document.getElementById('btnStop');
-  const btnAutoSlice = document.getElementById('btnAutoSlice');
-  const btnModeSet = document.getElementById('btnModeSet');
-  const btnModePlay = document.getElementById('btnModePlay');
-  const btnDrumFx = document.getElementById('btnDrumFx');
-  const drumVolSlider = document.getElementById('drumVolSlider');
-  const drumGritSlider = document.getElementById('drumGritSlider');
-  const drumGritVal = document.getElementById('drumGritVal');
-  const modeDesc = document.getElementById('modeDesc');
-  const statusText = document.getElementById('statusText');
-  const chkChoke = document.getElementById('chkChoke');
-  const chokePill = document.getElementById('chokePill');
-  const currentTimeDisplay = document.getElementById('currentTimeDisplay');
-  const durationDisplay = document.getElementById('durationDisplay');
-  const filterTypeSelect = document.getElementById('filterType');
-  const nudgeStepSelect = document.getElementById('nudgeStepSelect');
+  // DOM 참조 캐시
+  const dom = {
+    fileInput: $('fileInput'),
+    btnPlayPause: $('btnPlayPause'),
+    btnStop: $('btnStop'),
+    btnAutoSlice: $('btnAutoSlice'),
+    btnModeSet: $('btnModeSet'),
+    btnModePlay: $('btnModePlay'),
+    btnDrumFx: $('btnDrumFx'),
+    btnResetFx: $('btnResetFx'),
+    drumVolSlider: $('drumVolSlider'),
+    drumGritSlider: $('drumGritSlider'),
+    drumGritVal: $('drumGritVal'),
+    statusText: $('statusText'),
+    chkChoke: $('chkChoke'),
+    chokePill: $('chokePill'),
+    currentTimeDisplay: $('currentTimeDisplay'),
+    durationDisplay: $('durationDisplay'),
+    filterTypeSelect: $('filterType'),
+    nudgeStepSelect: $('nudgeStepSelect'),
+    valBpm: $('val-bpm'),
+    bpmBaseLabel: $('bpmBaseLabel'),
+    bpmSlider: $('bpmSlider'),
+    bpmMinLabel: $('bpmMinLabel'),
+    bpmMaxLabel: $('bpmMaxLabel'),
+    btnBpmHalf: $('btnBpmHalf'),
+    btnBpmDouble: $('btnBpmDouble'),
+    valFilterFreq: $('val-filterFreq'),
+    valFilterQ: $('val-filterQ'),
+    valReverbMix: $('val-reverbMix'),
+    valReverbSize: $('val-reverbSize'),
+    valDelayMix: $('val-delayMix'),
+    valDelayTime: $('val-delayTime'),
+    valDelayFb: $('val-delayFb'),
+    valDistortion: $('val-distortion'),
+    valRate: $('val-rate'),
+    valVolume: $('val-volume'),
+    visCanvas: $('visualizerCanvas'),
+    meterCanvas: $('meterCanvas'),
+    waveCanvas: $('waveformCanvas')
+  };
 
-  // BPM DOM 요소
-  const valBpm = document.getElementById('val-bpm');
-  const bpmBaseLabel = document.getElementById('bpmBaseLabel');
-  const bpmSlider = document.getElementById('bpmSlider');
-  const bpmMinLabel = document.getElementById('bpmMinLabel');
-  const bpmMaxLabel = document.getElementById('bpmMaxLabel');
-  const btnBpmHalf = document.getElementById('btnBpmHalf');
-  const btnBpmDouble = document.getElementById('btnBpmDouble');
+  const padEls = {};
+  const cueEls = {};
+  cueKeys.forEach(k => {
+    padEls[k] = document.querySelector(`.pad[data-key="${k}"]`);
+    cueEls[k] = $(`cue-${k}`);
+  });
 
-  const visCanvas = document.getElementById('visualizerCanvas');
-  const visCtx = visCanvas.getContext('2d');
-  const meterCanvas = document.getElementById('meterCanvas');
-  const meterCtx = meterCanvas.getContext('2d');
-  const waveCanvas = document.getElementById('waveformCanvas');
-  const waveCtx = waveCanvas.getContext('2d');
+  const drumPadEls = {};
+  document.querySelectorAll('.drum-pad').forEach(el => {
+    drumPadEls[el.dataset.drum] = el;
+  });
 
-  // ====== HiDPI 캔버스 리사이즈 ======
+  const visCtx = dom.visCanvas.getContext('2d');
+  const meterCtx = dom.meterCanvas.getContext('2d');
+  const waveCtx = dom.waveCanvas.getContext('2d');
+  const waveCacheCanvas = document.createElement('canvas');
+  const waveCacheCtx = waveCacheCanvas.getContext('2d');
+  let waveCacheDirty = true;
+
+  const canvasSizes = {
+    vis: { w: 0, h: 0 },
+    meter: { w: 0, h: 0 },
+    wave: { w: 0, h: 0 }
+  };
+
+  // ====== HiDPI 리사이즈 & 오프스크린 파형 캐시 ======
   function resizeCanvases() {
     const dpr = window.devicePixelRatio || 1;
-    [visCanvas, meterCanvas, waveCanvas].forEach(c => {
-      const rect = c.getBoundingClientRect();
+    const entries = [
+      ['vis', dom.visCanvas],
+      ['meter', dom.meterCanvas],
+      ['wave', dom.waveCanvas]
+    ];
+    for (const [key, canvas] of entries) {
+      const rect = canvas.getBoundingClientRect();
       if (rect.width > 0 && rect.height > 0) {
-        c.width = Math.round(rect.width * dpr);
-        c.height = Math.round(rect.height * dpr);
-        c.getContext('2d').setTransform(dpr, 0, 0, dpr, 0, 0);
+        canvasSizes[key].w = rect.width;
+        canvasSizes[key].h = rect.height;
+        canvas.width = Math.round(rect.width * dpr);
+        canvas.height = Math.round(rect.height * dpr);
+        canvas.getContext('2d').setTransform(dpr, 0, 0, dpr, 0, 0);
       }
-    });
+    }
+    waveCacheDirty = true;
   }
   window.addEventListener('resize', resizeCanvases);
   resizeCanvases();
 
-  // ====== 숫자 더블클릭 인라인 입력 편집기 ======
+  function drawGrid(ctx, w, h, cols, rows) {
+    ctx.strokeStyle = 'rgba(220, 226, 234, 0.06)';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    for (let i = 1; i < cols; i++) {
+      const x = Math.round((w / cols) * i) + 0.5;
+      ctx.moveTo(x, 0);
+      ctx.lineTo(x, h);
+    }
+    for (let j = 1; j < rows; j++) {
+      const y = Math.round((h / rows) * j) + 0.5;
+      ctx.moveTo(0, y);
+      ctx.lineTo(w, y);
+    }
+    ctx.stroke();
+  }
+
+  function rebuildWaveCache() {
+    const { w, h } = canvasSizes.wave;
+    if (w <= 0 || h <= 0) return;
+    const dpr = window.devicePixelRatio || 1;
+    waveCacheCanvas.width = Math.round(w * dpr);
+    waveCacheCanvas.height = Math.round(h * dpr);
+    waveCacheCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    waveCacheCtx.fillStyle = '#0c0d0e';
+    waveCacheCtx.fillRect(0, 0, w, h);
+    drawGrid(waveCacheCtx, w, h, 8, 4);
+
+    waveCacheCtx.strokeStyle = 'rgba(220, 226, 234, 0.14)';
+    waveCacheCtx.beginPath();
+    waveCacheCtx.moveTo(0, Math.round(h / 2) + 0.5);
+    waveCacheCtx.lineTo(w, Math.round(h / 2) + 0.5);
+    waveCacheCtx.stroke();
+
+    if (audioBuffer && wavePeaks.length > 0) {
+      const stepX = w / wavePeaks.length;
+      const barW = Math.max(1, stepX - 0.3);
+      waveCacheCtx.fillStyle = '#737982';
+      for (let i = 0; i < wavePeaks.length; i++) {
+        const amp = wavePeaks[i] * (h * 0.86);
+        waveCacheCtx.fillRect(i * stepX, (h - amp) / 2, barW, amp);
+      }
+    }
+    waveCacheDirty = false;
+  }
+
+  // ====== 인라인 숫자 직접 입력 ======
   function attachInlineNumberEdit(el, getCurrentNumber, onCommit, canEdit = () => true) {
     el.addEventListener('dblclick', (e) => {
       e.stopPropagation();
-      if (!canEdit()) return;
-      if (el.querySelector('input')) return;
+      if (!canEdit() || el.querySelector('input')) return;
 
       const originalText = el.textContent;
-      const startNum = getCurrentNumber();
-
       const input = document.createElement('input');
       input.type = 'text';
       input.inputMode = 'decimal';
       input.className = 'inline-num-input';
-      input.value = String(startNum);
+      input.value = String(getCurrentNumber());
 
       el.textContent = '';
       el.appendChild(input);
@@ -1394,19 +1366,18 @@
       input.select();
 
       let finished = false;
-      function finish(apply) {
+      const finish = (apply) => {
         if (finished) return;
         finished = true;
         if (apply) {
-          const cleaned = input.value.replace(/[^0-9.\-]/g, '');
-          const parsed = parseFloat(cleaned);
+          const parsed = parseFloat(input.value.replace(/[^0-9.\-]/g, ''));
           if (Number.isFinite(parsed)) {
             onCommit(parsed);
             return;
           }
         }
         el.textContent = originalText;
-      }
+      };
 
       input.addEventListener('keydown', (ke) => {
         ke.stopPropagation();
@@ -1425,29 +1396,31 @@
 
   // ====== BPM 포맷 & 동기화 ======
   function formatBpm(v) {
-    if (Math.abs(v * 10 - Math.round(v * 10)) > 0.009) {
-      return v.toFixed(2);
-    }
-    return v.toFixed(1);
+    return Math.abs(v * 10 - Math.round(v * 10)) > 0.009 ? v.toFixed(2) : v.toFixed(1);
   }
 
   function formatRate(v) {
-    if (Math.abs(v * 100 - Math.round(v * 100)) > 0.0009) {
-      return `${v.toFixed(3)}x`;
-    }
-    return `${v.toFixed(2)}x`;
+    return Math.abs(v * 100 - Math.round(v * 100)) > 0.0009 ? `${v.toFixed(3)}x` : `${v.toFixed(2)}x`;
+  }
+
+  function formatTime(sec) {
+    const safe = Math.max(0, sec);
+    const m = Math.floor(safe / 60);
+    const s = Math.floor(safe % 60);
+    const cs = Math.floor((safe % 1) * 100);
+    return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}.${String(cs).padStart(2, '0')}`;
   }
 
   function syncBpmUI() {
     if (!hasDetectedBpm) {
-      valBpm.textContent = '---.-';
-      valBpm.classList.add('empty');
-      bpmBaseLabel.textContent = 'ORIG: ---.-';
-      bpmSlider.disabled = true;
-      btnBpmHalf.disabled = true;
-      btnBpmDouble.disabled = true;
-      bpmMinLabel.textContent = '0.5×';
-      bpmMaxLabel.textContent = '2.0×';
+      dom.valBpm.textContent = '---.-';
+      dom.valBpm.classList.add('empty');
+      dom.bpmBaseLabel.textContent = '---.-';
+      dom.bpmSlider.disabled = true;
+      dom.btnBpmHalf.disabled = true;
+      dom.btnBpmDouble.disabled = true;
+      dom.bpmMinLabel.textContent = '0.5×';
+      dom.bpmMaxLabel.textContent = '2.0×';
       return;
     }
 
@@ -1455,119 +1428,103 @@
     const maxBpm = baseBPM * 2.0;
     currentBPM = baseBPM * playbackRate;
 
-    valBpm.classList.remove('empty');
-    valBpm.textContent = formatBpm(currentBPM);
-    bpmBaseLabel.textContent = `ORIG: ${formatBpm(baseBPM)}`;
+    dom.valBpm.classList.remove('empty');
+    dom.valBpm.textContent = formatBpm(currentBPM);
+    dom.bpmBaseLabel.textContent = formatBpm(baseBPM);
 
-    bpmSlider.disabled = false;
-    btnBpmHalf.disabled = false;
-    btnBpmDouble.disabled = false;
+    dom.bpmSlider.disabled = false;
+    dom.btnBpmHalf.disabled = false;
+    dom.btnBpmDouble.disabled = false;
 
-    bpmSlider.min = minBpm.toFixed(2);
-    bpmSlider.max = maxBpm.toFixed(2);
-    bpmSlider.step = '0.05';
-    bpmSlider.value = Math.max(minBpm, Math.min(maxBpm, currentBPM));
+    dom.bpmSlider.min = minBpm.toFixed(2);
+    dom.bpmSlider.max = maxBpm.toFixed(2);
+    dom.bpmSlider.value = Math.max(minBpm, Math.min(maxBpm, currentBPM));
 
-    bpmMinLabel.textContent = formatBpm(minBpm);
-    bpmMaxLabel.textContent = formatBpm(maxBpm);
+    dom.bpmMinLabel.textContent = formatBpm(minBpm);
+    dom.bpmMaxLabel.textContent = formatBpm(maxBpm);
   }
 
   function applyPlaybackRate(rate, { updateKnob = true, updateBpm = true } = {}) {
-    const clamped = Math.max(0.5, Math.min(2.0, rate));
-    const clean = Number(clamped.toFixed(6));
+    const clean = Number(Math.max(0.5, Math.min(2.0, rate)).toFixed(6));
     fxState.rate = clean;
     playbackRate = clean;
 
-    document.getElementById('val-rate').textContent = formatRate(clean);
+    dom.valRate.textContent = formatRate(clean);
     if (updateKnob && knobs['knob-rate']) {
       knobs['knob-rate'].setValue(clean, false, true);
     }
     if (audioCtx) {
-      activeSources.forEach(s => {
-        try { s.playbackRate.setTargetAtTime(clean, audioCtx.currentTime, 0.02); } catch (e) {}
-      });
+      const now = audioCtx.currentTime;
+      for (let i = 0; i < activeSources.length; i++) {
+        try { activeSources[i].playbackRate.setTargetAtTime(clean, now, 0.02); } catch (e) {}
+      }
     }
     if (updateBpm) syncBpmUI();
   }
 
-  // BPM 슬라이더 이동 -> 피치처럼 속도 조절
-  bpmSlider.addEventListener('input', () => {
-    if (!hasDetectedBpm) return;
-    const targetBpm = parseFloat(bpmSlider.value);
-    if (!Number.isFinite(targetBpm) || baseBPM <= 0) return;
+  dom.bpmSlider.addEventListener('input', () => {
+    if (!hasDetectedBpm || baseBPM <= 0) return;
+    const targetBpm = parseFloat(dom.bpmSlider.value);
+    if (!Number.isFinite(targetBpm)) return;
     applyPlaybackRate(targetBpm / baseBPM, { updateKnob: true, updateBpm: false });
-    valBpm.textContent = formatBpm(baseBPM * playbackRate);
+    currentBPM = baseBPM * playbackRate;
+    dom.valBpm.textContent = formatBpm(currentBPM);
   });
-  bpmSlider.addEventListener('change', () => bpmSlider.blur());
+  dom.bpmSlider.addEventListener('change', () => dom.bpmSlider.blur());
 
-  // BPM 더블클릭 직접 입력 -> 목표 BPM에 맞춰 피치/속도 조절
   attachInlineNumberEdit(
-    valBpm,
+    dom.valBpm,
     () => Number(currentBPM.toFixed(2)),
     (enteredBpm) => {
       if (!hasDetectedBpm || baseBPM <= 0) return;
       const desiredRate = enteredBpm / baseBPM;
       const clampedRate = Math.max(0.5, Math.min(2.0, desiredRate));
       applyPlaybackRate(clampedRate, { updateKnob: true, updateBpm: true });
-      if (Math.abs(desiredRate - clampedRate) > 0.001) {
-        statusText.textContent = `BPM RANGE: ${formatBpm(baseBPM * 0.5)}–${formatBpm(baseBPM * 2.0)}`;
-      } else {
-        statusText.textContent = `BPM SET: ${formatBpm(currentBPM)} (${formatRate(playbackRate)})`;
-      }
+      dom.statusText.textContent = Math.abs(desiredRate - clampedRate) > 0.001
+        ? `${formatBpm(baseBPM * 0.5)}–${formatBpm(baseBPM * 2.0)} BPM`
+        : `${formatBpm(currentBPM)} BPM (${formatRate(playbackRate)})`;
     },
     () => hasDetectedBpm
   );
 
-  // ÷2 / ×2 옥타브 보정 (재생 속도는 유지하고 기준 BPM만 2배/절반으로 보정)
-  btnBpmHalf.addEventListener('click', () => {
-    if (!hasDetectedBpm) return;
-    if (baseBPM * 0.5 < 35) return;
+  dom.btnBpmHalf.addEventListener('click', () => {
+    if (!hasDetectedBpm || baseBPM * 0.5 < 35) return;
     baseBPM = Number((baseBPM * 0.5).toFixed(2));
     syncBpmUI();
-    statusText.textContent = `BPM ÷2 -> ${formatBpm(baseBPM)} BPM`;
-    btnBpmHalf.blur();
+    dom.statusText.textContent = `÷2 ${formatBpm(baseBPM)} BPM`;
+    dom.btnBpmHalf.blur();
   });
 
-  btnBpmDouble.addEventListener('click', () => {
-    if (!hasDetectedBpm) return;
-    if (baseBPM * 2.0 > 380) return;
+  dom.btnBpmDouble.addEventListener('click', () => {
+    if (!hasDetectedBpm || baseBPM * 2.0 > 380) return;
     baseBPM = Number((baseBPM * 2.0).toFixed(2));
     syncBpmUI();
-    statusText.textContent = `BPM ×2 -> ${formatBpm(baseBPM)} BPM`;
-    btnBpmDouble.blur();
+    dom.statusText.textContent = `×2 ${formatBpm(baseBPM)} BPM`;
+    dom.btnBpmDouble.blur();
   });
 
-  // ====== 정밀 BPM 측정 DSP (3밴드 온셋 + 다중 마디 자기상관 + 초정밀 그리드) ======
+  // ====== 정밀 BPM 분석 (3밴드 온셋 + 다중 마디 자기상관 + 초정밀 그리드) ======
   function createBiquad(type, fc, Q, sr) {
     const safeFc = Math.max(20, Math.min(fc, sr * 0.45));
     const w0 = (2 * Math.PI * safeFc) / sr;
     const cosw = Math.cos(w0);
     const sinw = Math.sin(w0);
     const alpha = sinw / (2 * Q);
-    let b0, b1, b2, a0, a1, a2;
+    let b0, b1, b2;
 
     if (type === 'lowpass') {
-      b0 = (1 - cosw) * 0.5;
-      b1 = 1 - cosw;
-      b2 = (1 - cosw) * 0.5;
+      b0 = (1 - cosw) * 0.5; b1 = 1 - cosw; b2 = (1 - cosw) * 0.5;
     } else if (type === 'highpass') {
-      b0 = (1 + cosw) * 0.5;
-      b1 = -(1 + cosw);
-      b2 = (1 + cosw) * 0.5;
+      b0 = (1 + cosw) * 0.5; b1 = -(1 + cosw); b2 = (1 + cosw) * 0.5;
     } else {
-      b0 = alpha;
-      b1 = 0;
-      b2 = -alpha;
+      b0 = alpha; b1 = 0; b2 = -alpha;
     }
-    a0 = 1 + alpha;
-    a1 = -2 * cosw;
-    a2 = 1 - alpha;
-
+    const a0 = 1 + alpha;
     const nb0 = b0 / a0, nb1 = b1 / a0, nb2 = b2 / a0;
-    const na1 = a1 / a0, na2 = a2 / a0;
+    const na1 = (-2 * cosw) / a0, na2 = (1 - alpha) / a0;
     let x1 = 0, x2 = 0, y1 = 0, y2 = 0;
 
-    return function process(x) {
+    return (x) => {
       const y = nb0 * x + nb1 * x1 + nb2 * x2 - na1 * y1 - na2 * y2;
       x2 = x1; x1 = x;
       y2 = y1; y1 = y;
@@ -1583,26 +1540,22 @@
     const ch0 = buffer.getChannelData(0);
     const ch1 = buffer.numberOfChannels > 1 ? buffer.getChannelData(1) : null;
 
-    // 1) 가장 에너지가 풍부한 대표 구간 선택 (최대 45초)
-    const maxSec = 45;
-    const targetLen = Math.min(totalLen, Math.floor(sr * maxSec));
+    const targetLen = Math.min(totalLen, Math.floor(sr * 45));
     let startIdx = 0;
 
     if (totalLen > targetLen) {
-      const secLen = sr;
-      const numSecs = Math.floor(totalLen / secLen);
+      const numSecs = Math.floor(totalLen / sr);
       const secEnergy = new Float64Array(numSecs);
       for (let s = 0; s < numSecs; s++) {
         let sum = 0;
-        const base = s * secLen;
-        const stride = 64;
-        for (let i = 0; i < secLen; i += stride) {
+        const base = s * sr;
+        for (let i = 0; i < sr; i += 64) {
           const v = ch1 ? (ch0[base + i] + ch1[base + i]) * 0.5 : ch0[base + i];
           sum += v * v;
         }
         secEnergy[s] = sum;
       }
-      const winSecs = Math.min(numSecs, Math.floor(targetLen / secLen));
+      const winSecs = Math.min(numSecs, Math.floor(targetLen / sr));
       let bestSum = -1;
       let bestSec = 0;
       let curSum = 0;
@@ -1614,10 +1567,9 @@
           bestSec = s - winSecs + 1;
         }
       }
-      startIdx = bestSec * secLen;
+      startIdx = bestSec * sr;
     }
 
-    // 2) 3밴드 필터(저·중·고역) 동시 통과 -> 5ms hop RMS 에너지 엔벨로프 추출
     const hop = Math.max(1, Math.round(sr * 0.005));
     const fps = sr / hop;
     const numFrames = Math.floor(targetLen / hop);
@@ -1638,7 +1590,7 @@
       for (let i = 0; i < hop; i++) {
         const idx = base + i;
         const x = ch1 ? (ch0[idx] + ch1[idx]) * 0.5 : ch0[idx];
-        const ax = Math.abs(x);
+        const ax = x < 0 ? -x : x;
         if (ax > maxAbs) maxAbs = ax;
         const yL = lp(x);
         const yM = bp(x);
@@ -1651,16 +1603,12 @@
       eMid[f] = Math.sqrt(sM / hop);
       eHigh[f] = Math.sqrt(sH / hop);
     }
-
     if (maxAbs < 1e-4) return null;
 
-    // 3) 로그 압축 + 양의 1차 미분(Spectral Flux) + 밴드별 정규화
-    function bandFlux(arr) {
+    const bandFlux = (arr) => {
       let mean = 0;
       for (let i = 0; i < numFrames; i++) mean += arr[i];
-      mean /= numFrames;
-      const invMean = 1 / (mean + 1e-9);
-
+      const invMean = 1 / (mean / numFrames + 1e-9);
       const flux = new Float32Array(numFrames);
       let prev = Math.log1p(10 * arr[0] * invMean);
       let sum = 0;
@@ -1679,7 +1627,7 @@
         for (let i = 0; i < numFrames; i++) flux[i] *= norm;
       }
       return flux;
-    }
+    };
 
     const fLow = bandFlux(eLow);
     const fMid = bandFlux(eMid);
@@ -1690,7 +1638,6 @@
       rawOnset[i] = 0.50 * fLow[i] + 0.35 * fMid[i] + 0.15 * fHigh[i];
     }
 
-    // 4) 적응형 이동 평균 차감으로 서스테인/배경음 제거 및 트랜지언트 강조
     const rad = Math.max(4, Math.round(fps * 0.06));
     const prefix = new Float64Array(numFrames + 1);
     for (let i = 0; i < numFrames; i++) prefix[i + 1] = prefix[i] + rawOnset[i];
@@ -1700,8 +1647,7 @@
     for (let i = 0; i < numFrames; i++) {
       const a = Math.max(0, i - rad);
       const b = Math.min(numFrames, i + rad + 1);
-      const localAvg = (prefix[b] - prefix[a]) / (b - a);
-      const v = rawOnset[i] - localAvg * 1.05;
+      const v = rawOnset[i] - ((prefix[b] - prefix[a]) / (b - a)) * 1.05;
       if (v > 0) {
         onset[i] = v;
         onsetSum += v;
@@ -1709,78 +1655,57 @@
     }
     const signal = onsetSum > 1e-6 ? onset : rawOnset;
 
-    // 5) 자기상관 캐시 함수 (비편향 정규화)
-    const acfCache = new Map();
     const maxSafeLag = Math.floor(numFrames * 0.72);
+    const acfCache = new Float64Array(maxSafeLag + 2);
+    acfCache.fill(-1);
 
-    function getLagInt(lag) {
+    const getLagInt = (lag) => {
       if (lag < 1 || lag > maxSafeLag) return 0;
-      const hit = acfCache.get(lag);
-      if (hit !== undefined) return hit;
+      let val = acfCache[lag];
+      if (val >= 0) return val;
       const count = numFrames - lag;
       let sum = 0;
-      for (let i = 0; i < count; i++) {
-        sum += signal[i] * signal[i + lag];
-      }
-      const val = sum / count;
-      acfCache.set(lag, val);
+      for (let i = 0; i < count; i++) sum += signal[i] * signal[i + lag];
+      val = sum / count;
+      acfCache[lag] = val;
       return val;
-    }
+    };
 
-    function getLagInterp(lagF) {
+    const getLagInterp = (lagF) => {
       const i0 = Math.floor(lagF);
       if (i0 < 1 || i0 + 1 > maxSafeLag) return 0;
       const frac = lagF - i0;
       return getLagInt(i0) * (1 - frac) + getLagInt(i0 + 1) * frac;
-    }
+    };
 
-    // 다중 마디(1·2·4·8박) 공명 자기상관 평가
-    function evalHarmonicBpm(bpm, useEight = true) {
+    const evalHarmonicBpm = (bpm, useEight) => {
       const period = (fps * 60) / bpm;
-      const h1 = getLagInterp(period);
-      let score = h1;
+      let score = getLagInterp(period);
       let weight = 1.0;
-
-      if (period * 2 <= maxSafeLag) {
-        score += 0.85 * getLagInterp(period * 2);
-        weight += 0.85;
-      }
-      if (period * 4 <= maxSafeLag) {
-        score += 0.65 * getLagInterp(period * 4);
-        weight += 0.65;
-      }
-      if (useEight && period * 8 <= maxSafeLag) {
-        score += 0.45 * getLagInterp(period * 8);
-        weight += 0.45;
-      }
+      if (period * 2 <= maxSafeLag) { score += 0.85 * getLagInterp(period * 2); weight += 0.85; }
+      if (period * 4 <= maxSafeLag) { score += 0.65 * getLagInterp(period * 4); weight += 0.65; }
+      if (useEight && period * 8 <= maxSafeLag) { score += 0.45 * getLagInterp(period * 8); weight += 0.45; }
       return score / weight;
-    }
+    };
 
-    // 자연스러운 템포 옥타브 가중치 (중심 128 BPM, 넓은 폭으로 80–200 BPM 포용)
-    function tempoPrior(bpm) {
+    const tempoPrior = (bpm) => {
       const oct = Math.log2(bpm / 128);
       return Math.exp(-0.5 * (oct / 0.72) * (oct / 0.72));
-    }
+    };
 
-    // Pass 1: Coarse 스캔 (58 ~ 225 BPM)
-    const bpmMin = 58;
-    const bpmMax = 225;
-    const minLag = Math.max(2, Math.floor((fps * 60) / bpmMax));
-    const maxLag = Math.min(maxSafeLag, Math.ceil((fps * 60) / bpmMin));
+    const minLag = Math.max(2, Math.floor((fps * 60) / 225));
+    const maxLag = Math.min(maxSafeLag, Math.ceil((fps * 60) / 58));
 
     const coarseBpm = [];
     const coarseScore = [];
     for (let lag = maxLag; lag >= minLag; lag--) {
       const bpm = (fps * 60) / lag;
-      if (bpm < bpmMin || bpm > bpmMax) continue;
-      const s = evalHarmonicBpm(bpm, false) * tempoPrior(bpm);
+      if (bpm < 58 || bpm > 225) continue;
       coarseBpm.push(bpm);
-      coarseScore.push(s);
+      coarseScore.push(evalHarmonicBpm(bpm, false) * tempoPrior(bpm));
     }
-
     if (coarseScore.length === 0) return null;
 
-    // 상위 로컬 피크 후보 추출
     const peaks = [];
     for (let i = 1; i < coarseScore.length - 1; i++) {
       if (coarseScore[i] >= coarseScore[i - 1] && coarseScore[i] >= coarseScore[i + 1]) {
@@ -1804,14 +1729,12 @@
       }
     }
 
-    // 상위 후보의 절반/두배 옥타브도 후보에 추가 검증
     const seedList = [...candidates];
     candidates.slice(0, 2).forEach(b => {
       if (b * 2 <= 225 && seedList.every(x => Math.abs(x - b * 2) > 3.5)) seedList.push(b * 2);
       if (b * 0.5 >= 60 && seedList.every(x => Math.abs(x - b * 0.5) > 3.5)) seedList.push(b * 0.5);
     });
 
-    // Pass 2: 각 후보 중심을 바이어스 없이 미세 정렬(±2.4 BPM, 0.1 step) 후 옥타브 최종 선정
     let winningBpm = seedList[0];
     let winningTotal = -Infinity;
 
@@ -1820,7 +1743,6 @@
       let bestLocalRaw = -Infinity;
       const lo = Math.max(52, center - 2.4);
       const hi = Math.min(235, center + 2.4);
-
       for (let b = lo; b <= hi; b += 0.1) {
         const raw = evalHarmonicBpm(b, true);
         if (raw > bestLocalRaw) {
@@ -1828,7 +1750,6 @@
           bestLocalBpm = b;
         }
       }
-
       const ranked = bestLocalRaw * tempoPrior(bestLocalBpm);
       if (ranked > winningTotal) {
         winningTotal = ranked;
@@ -1836,7 +1757,6 @@
       }
     }
 
-    // Pass 3: 초정밀 무바이어스 탐색 (±0.25 BPM, 0.01 step)
     let finalBpm = winningBpm;
     let finalScore = -Infinity;
     for (let b = winningBpm - 0.25; b <= winningBpm + 0.25; b += 0.01) {
@@ -1850,10 +1770,10 @@
     return Math.round(finalBpm * 100) / 100;
   }
 
-  // ====== 아날로그 로터리 노브 컴포넌트 ======
+  // ====== 아날로그 로터리 노브 ======
   const knobs = {};
   function createKnob(id, { min, max, value, defaultValue, step = 0.01, onChange, onRelease }) {
-    const el = document.getElementById(id);
+    const el = $(id);
     const accent = el.dataset.color || '#e8ecef';
     const gradId = `knobGrad-${id}`;
     const R = 20;
@@ -1884,29 +1804,26 @@
     const ptrEl = el.querySelector('.k-ptr');
     let current = value;
 
-    function render(v) {
+    const render = (v) => {
       const norm = (v - min) / (max - min);
       arcEl.setAttribute('stroke-dasharray', `${norm * SWEEP} ${C}`);
-      const deg = -135 + norm * 270;
-      ptrEl.setAttribute('transform', `rotate(${deg} 26 26)`);
-    }
+      ptrEl.setAttribute('transform', `rotate(${-135 + norm * 270} 26 26)`);
+    };
 
-    function setValue(v, trigger = true, skipStep = false) {
+    const setValue = (v, trigger = true, skipStep = false) => {
       let clamped = Math.max(min, Math.min(max, v));
-      if (step && !skipStep) {
-        clamped = Math.round(clamped / step) * step;
-      }
-      clamped = Number(clamped.toFixed(6));
-      current = Math.max(min, Math.min(max, clamped));
+      if (step && !skipStep) clamped = Math.round(clamped / step) * step;
+      current = Math.max(min, Math.min(max, Number(clamped.toFixed(6))));
       render(current);
       if (trigger && onChange) onChange(current);
-    }
+    };
 
     let dragging = false;
     let startY = 0;
     let startVal = 0;
 
     el.addEventListener('pointerdown', (e) => {
+      if (e.button === 2) return;
       if (e.altKey || e.button === 1) {
         e.preventDefault();
         setValue(defaultValue, true);
@@ -1922,23 +1839,22 @@
     el.addEventListener('pointermove', (e) => {
       if (!dragging) return;
       const sensitivity = e.shiftKey ? 450 : 140;
-      const dy = startY - e.clientY;
-      const delta = (dy / sensitivity) * (max - min);
-      setValue(startVal + delta, true);
+      setValue(startVal + ((startY - e.clientY) / sensitivity) * (max - min), true);
     });
 
-    el.addEventListener('pointerup', (e) => {
+    const endDrag = (e) => {
       if (!dragging) return;
       dragging = false;
-      el.releasePointerCapture(e.pointerId);
+      try { el.releasePointerCapture(e.pointerId); } catch (err) {}
       if (onRelease) onRelease(current);
-    });
+    };
+    el.addEventListener('pointerup', endDrag);
+    el.addEventListener('pointercancel', endDrag);
 
     el.addEventListener('wheel', (e) => {
       e.preventDefault();
       const dir = e.deltaY < 0 ? 1 : -1;
-      const inc = (max - min) * (e.shiftKey ? 0.01 : 0.04);
-      setValue(current + dir * inc, true);
+      setValue(current + dir * (max - min) * (e.shiftKey ? 0.01 : 0.04), true);
       if (onRelease) onRelease(current);
     }, { passive: false });
 
@@ -1951,11 +1867,14 @@
     knobs[id] = {
       setValue,
       getValue: () => current,
-      reset: () => { setValue(defaultValue, true); if (onRelease) onRelease(current); }
+      reset: () => {
+        setValue(defaultValue, true);
+        if (onRelease) onRelease(current);
+      }
     };
   }
 
-  // ====== 새추레이션 / 12-bit 비트크런치 커브 생성기 ======
+  // ====== 웨이브셰이퍼 커브 ======
   function makeTanhCurve(drive) {
     const samples = 4096;
     const curve = new Float32Array(samples);
@@ -1992,22 +1911,21 @@
   function makeDistortionCurve(amount) {
     if (amount <= 0) return null;
     const k = amount * 3.8;
-    const samples = 44100;
+    const samples = 4096;
     const curve = new Float32Array(samples);
     const deg = Math.PI / 180;
     for (let i = 0; i < samples; i++) {
-      const x = (i * 2) / samples - 1;
+      const x = (i * 2) / (samples - 1) - 1;
       curve[i] = ((3 + k) * x * 20 * deg) / (Math.PI + k * Math.abs(x));
     }
     return curve;
   }
 
-  // ====== Web Audio 엔진 & 라우팅 ======
+  // ====== Web Audio 엔진 & 개별 FX 적용 ======
   function initAudio() {
     if (audioCtx) return;
     audioCtx = new (window.AudioContext || window.webkitAudioContext)();
 
-    // 샘플러 FX 체인
     inputGain = audioCtx.createGain();
     filterNode = audioCtx.createBiquadFilter();
     distortionNode = audioCtx.createWaveShaper();
@@ -2022,15 +1940,16 @@
 
     reverbNode = audioCtx.createConvolver();
     reverbNode.buffer = createReverbIR(fxState.reverbSize);
+    lastReverbSize = fxState.reverbSize;
     reverbWetGain = audioCtx.createGain();
 
-    // 드럼 전용 버스 (기존 7/9/0 사운드 유지를 위해 100% 동일 파라미터 유지)
     drumPreGain = audioCtx.createGain();
     drumPreGain.gain.value = 1.0;
 
     drumGritNode = audioCtx.createWaveShaper();
     drumGritNode.oversample = 'none';
     drumGritNode.curve = makeBreakcoreGritCurve(drumGrit);
+    lastGritKey = drumGrit;
 
     drumComp = audioCtx.createDynamicsCompressor();
     drumComp.threshold.value = -7;
@@ -2046,13 +1965,13 @@
     drumGritNode.connect(drumComp);
     drumComp.connect(drumBus);
 
-    // 마스터 & 비주얼라이저
     masterGain = audioCtx.createGain();
     analyser = audioCtx.createAnalyser();
     analyser.fftSize = 256;
     analyser.smoothingTimeConstant = 0.78;
+    freqData = new Uint8Array(analyser.frequencyBinCount);
+    timeData = new Uint8Array(analyser.fftSize);
 
-    // 샘플러 -> FX -> 마스터
     inputGain.connect(filterNode);
     filterNode.connect(distortionNode);
 
@@ -2070,11 +1989,9 @@
     reverbWetGain.connect(masterGain);
 
     connectDrumBus();
-
     masterGain.connect(analyser);
     analyser.connect(audioCtx.destination);
 
-    // 드럼 합성용 버퍼 & 셰이퍼 사전 생성
     noiseBuffer = createNoiseBuffer();
     snareRoomBuffer = createSnareRoomIR();
     subKickCurve = makeTanhCurve(1.45);
@@ -2086,20 +2003,14 @@
   function connectDrumBus() {
     if (!drumBus) return;
     try { drumBus.disconnect(); } catch (e) {}
-    if (drumToFx) {
-      drumBus.connect(inputGain);
-    } else {
-      drumBus.connect(masterGain);
-    }
+    drumBus.connect(drumToFx ? inputGain : masterGain);
   }
 
   function createNoiseBuffer() {
     const length = audioCtx.sampleRate;
     const buffer = audioCtx.createBuffer(1, length, audioCtx.sampleRate);
     const data = buffer.getChannelData(0);
-    for (let i = 0; i < length; i++) {
-      data[i] = Math.random() * 2 - 1;
-    }
+    for (let i = 0; i < length; i++) data[i] = Math.random() * 2 - 1;
     return buffer;
   }
 
@@ -2119,9 +2030,7 @@
       }
       taps.forEach((delaySec, idx) => {
         const pos = Math.floor((delaySec + ch * 0.0018) * rate);
-        if (pos < length) {
-          data[pos] += (idx % 2 === 0 ? 1 : -1) * (0.45 / (idx + 1));
-        }
+        if (pos < length) data[pos] += (idx % 2 === 0 ? 1 : -1) * (0.45 / (idx + 1));
       });
     }
     return buffer;
@@ -2134,30 +2043,30 @@
     for (let ch = 0; ch < 2; ch++) {
       const data = impulse.getChannelData(ch);
       for (let i = 0; i < length; i++) {
-        const decay = Math.pow(1 - i / length, 2.7);
-        data[i] = (Math.random() * 2 - 1) * decay;
+        data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / length, 2.7);
       }
     }
     return impulse;
   }
 
+  function updateReverbIR(size) {
+    if (!reverbNode || !audioCtx || Math.abs(size - lastReverbSize) < 1e-4) return;
+    lastReverbSize = size;
+    reverbNode.buffer = createReverbIR(size);
+  }
+
   function normToFreq(n) {
-    const minLog = Math.log(60);
-    const maxLog = Math.log(20000);
-    return Math.exp(minLog + n * (maxLog - minLog));
+    return Math.exp(Math.log(60) + n * (Math.log(20000) - Math.log(60)));
   }
 
   function freqToNorm(freq) {
     const clamped = Math.max(60, Math.min(20000, freq));
-    const minLog = Math.log(60);
-    const maxLog = Math.log(20000);
-    return (Math.log(clamped) - minLog) / (maxLog - minLog);
+    return (Math.log(clamped) - Math.log(60)) / (Math.log(20000) - Math.log(60));
   }
 
-  function applyAllFxParams() {
+  function applyFilter() {
     if (!audioCtx) return;
     const now = audioCtx.currentTime;
-
     if (fxEnabled.filter) {
       filterNode.type = fxState.filterType;
       filterNode.frequency.setTargetAtTime(normToFreq(fxState.filterFreqNorm), now, 0.015);
@@ -2166,39 +2075,77 @@
       filterNode.type = 'peaking';
       filterNode.gain.setTargetAtTime(0, now, 0.015);
     }
+  }
 
-    reverbWetGain.gain.setTargetAtTime(fxEnabled.reverb ? fxState.reverbMix : 0, now, 0.02);
+  function applyReverb() {
+    if (!audioCtx) return;
+    reverbWetGain.gain.setTargetAtTime(fxEnabled.reverb ? fxState.reverbMix : 0, audioCtx.currentTime, 0.02);
+  }
 
+  function applyDelay() {
+    if (!audioCtx) return;
+    const now = audioCtx.currentTime;
     delayWetGain.gain.setTargetAtTime(fxEnabled.delay ? fxState.delayMix : 0, now, 0.02);
     delayNode.delayTime.setTargetAtTime(fxState.delayTime, now, 0.03);
     delayFeedback.gain.setTargetAtTime(fxState.delayFb, now, 0.02);
-
-    distortionNode.curve = (fxEnabled.distortion && fxState.distortion > 0)
-      ? makeDistortionCurve(fxState.distortion)
-      : null;
-
-    masterGain.gain.setTargetAtTime(fxState.volume, now, 0.02);
   }
 
-  function chokeGainAt(gainParam, now, fadeSec = 0.005) {
-    gainParam.cancelScheduledValues(now);
-    const cur = Math.max(0.0001, gainParam.value);
-    gainParam.setValueAtTime(cur, now);
-    gainParam.exponentialRampToValueAtTime(0.0001, now + fadeSec);
+  function applyDistortion() {
+    if (!audioCtx) return;
+    const key = fxEnabled.distortion && fxState.distortion > 0 ? fxState.distortion : 'off';
+    if (key === lastDistortionKey) return;
+    lastDistortionKey = key;
+    distortionNode.curve = key === 'off' ? null : makeDistortionCurve(key);
   }
 
-  // ====== 드럼 신스 엔진 (7·9·0 100% 유지 / 8만 묵직하고 절제된 서브 킥으로 교체) ======
+  function applyMaster() {
+    if (!audioCtx) return;
+    masterGain.gain.setTargetAtTime(fxState.volume, audioCtx.currentTime, 0.02);
+  }
+
+  function applyAllFxParams() {
+    applyFilter();
+    applyReverb();
+    applyDelay();
+    applyDistortion();
+    applyMaster();
+  }
+
+  // ====== 안전한 보이스 초크 & 자동 메모리 해제 ======
+  function chokeGainAt(gainParam, now, fadeSec) {
+    if (typeof gainParam.cancelAndHoldAtTime === 'function') {
+      gainParam.cancelAndHoldAtTime(now);
+    } else {
+      gainParam.cancelScheduledValues(now);
+      gainParam.setValueAtTime(Math.max(0.0001, gainParam.value), now);
+    }
+    gainParam.linearRampToValueAtTime(0.0001, now + fadeSec);
+  }
+
+  function bindVoiceStopper(tailNode, gainParam, sources, longestSource, fadeSec) {
+    let cleaned = false;
+    longestSource.onended = () => {
+      if (cleaned) return;
+      cleaned = true;
+      try { tailNode.disconnect(); } catch (e) {}
+    };
+    return (t) => {
+      chokeGainAt(gainParam, t, fadeSec);
+      const stopAt = t + fadeSec + 0.005;
+      for (let i = 0; i < sources.length; i++) {
+        try { sources[i].stop(stopAt); } catch (e) {}
+      }
+    };
+  }
+
+  // ====== 드럼 신스 엔진 (사운드 100% 동일) ======
   function triggerDrum(type) {
     initAudio();
     if (audioCtx.state === 'suspended') audioCtx.resume();
-
     const now = audioCtx.currentTime;
 
-    // 7: AMEN HAT (기존 100% 유지)
     if (type === 'hihat') {
-      if (activeHiHatStopper) {
-        try { activeHiHatStopper(now); } catch (e) {}
-      }
+      if (activeHiHatStopper) activeHiHatStopper(now);
 
       const voiceOut = audioCtx.createGain();
       voiceOut.gain.setValueAtTime(0.76, now);
@@ -2226,7 +2173,6 @@
       bp.connect(noiseGain);
       noiseGain.connect(voiceOut);
 
-      const metalRatios = [272, 405, 492, 694, 718, 1060];
       const metalHp = audioCtx.createBiquadFilter();
       metalHp.type = 'highpass';
       metalHp.frequency.setValueAtTime(8400, now);
@@ -2236,33 +2182,30 @@
       metalGain.gain.linearRampToValueAtTime(0.14, now + 0.001);
       metalGain.gain.exponentialRampToValueAtTime(0.001, now + 0.036);
 
-      metalRatios.forEach(freq => {
+      const sources = [noise];
+      [272, 405, 492, 694, 718, 1060].forEach(freq => {
         const osc = audioCtx.createOscillator();
         osc.type = 'square';
         osc.frequency.setValueAtTime(freq, now);
         osc.connect(metalHp);
         osc.start(now);
         osc.stop(now + 0.05);
+        sources.push(osc);
       });
       metalHp.connect(metalGain);
       metalGain.connect(voiceOut);
 
       noise.start(now);
       noise.stop(now + 0.055);
-
-      activeHiHatStopper = (t) => chokeGainAt(voiceOut.gain, t, 0.003);
+      activeHiHatStopper = bindVoiceStopper(voiceOut, voiceOut.gain, sources, noise, 0.003);
     }
 
-    // 8: SUB KICK — 묵직하고 둥글게 내려앉는 절제된 아날로그 딥 서브 킥 (교체됨)
     else if (type === 'kick') {
-      if (activeKickStopper) {
-        try { activeKickStopper(now); } catch (e) {}
-      }
+      if (activeKickStopper) activeKickStopper(now);
 
       const voiceOut = audioCtx.createGain();
       voiceOut.gain.setValueAtTime(0.76, now);
 
-      // 과한 클리핑 없이 따뜻한 저역 윤곽만 보강
       const warmShelf = audioCtx.createBiquadFilter();
       warmShelf.type = 'lowshelf';
       warmShelf.frequency.setValueAtTime(64, now);
@@ -2282,7 +2225,6 @@
       softTape.connect(smoothLp);
       smoothLp.connect(drumPreGain);
 
-      // 1) 깊고 안정적인 메인 서브 바디 (부드러운 어택 & 묵직한 피치 하강)
       const body = audioCtx.createOscillator();
       body.type = 'sine';
       body.frequency.setValueAtTime(146, now);
@@ -2301,7 +2243,6 @@
       body.start(now);
       body.stop(now + 0.32);
 
-      // 2) 낮은 로우패스 삼각파로 울림이 있는 가슴 펀치 질감만 은은하게 추가
       const chest = audioCtx.createOscillator();
       chest.type = 'triangle';
       chest.frequency.setValueAtTime(118, now);
@@ -2322,7 +2263,6 @@
       chest.start(now);
       chest.stop(now + 0.11);
 
-      // 3) 둥글고 둔탁한 펠트 비터 어택 (날카로운 고역 클릭 제거)
       const beater = audioCtx.createBufferSource();
       beater.buffer = noiseBuffer;
 
@@ -2341,14 +2281,11 @@
       beater.start(now);
       beater.stop(now + 0.022);
 
-      activeKickStopper = (t) => chokeGainAt(voiceOut.gain, t, 0.01);
+      activeKickStopper = bindVoiceStopper(smoothLp, voiceOut.gain, [body, chest, beater], body, 0.01);
     }
 
-    // 9: AMEN SNARE (기존 100% 유지)
     else if (type === 'snare') {
-      if (activeSnareStopper) {
-        try { activeSnareStopper(now); } catch (e) {}
-      }
+      if (activeSnareStopper) activeSnareStopper(now);
 
       const voiceOut = audioCtx.createGain();
       voiceOut.gain.setValueAtTime(0.95, now);
@@ -2452,10 +2389,9 @@
       room.start(now);
       room.stop(now + 0.17);
 
-      activeSnareStopper = (t) => chokeGainAt(voiceOut.gain, t, 0.006);
+      activeSnareStopper = bindVoiceStopper(snapClip, voiceOut.gain, [body, ring1, ring2, wire, room], room, 0.006);
     }
 
-    // 0: FM PERC (기존 100% 유지)
     else if (type === 'perc') {
       const voiceOut = audioCtx.createGain();
       voiceOut.gain.setValueAtTime(0.84, now);
@@ -2527,300 +2463,274 @@
       stickGain.connect(voiceOut);
       stick.start(now);
       stick.stop(now + 0.028);
+
+      carrier.onended = () => {
+        try { voiceOut.disconnect(); } catch (e) {}
+      };
     }
 
-    flashDrumPad(type);
-    statusText.textContent = `BREAKCORE // ${drumDisplayNames[type]}`;
+    flashElement(drumPadEls[type], 'hit', 95);
+    dom.statusText.textContent = drumDisplayNames[type];
   }
 
-  function flashDrumPad(type) {
-    const pad = document.querySelector(`.drum-pad[data-drum="${type}"]`);
-    if (!pad) return;
-    pad.classList.remove('hit');
-    void pad.offsetWidth;
-    pad.classList.add('hit');
-    clearTimeout(pad._hitTimer);
-    pad._hitTimer = setTimeout(() => pad.classList.remove('hit'), 95);
+  function flashElement(el, className, durationMs) {
+    if (!el) return;
+    el.classList.remove(className);
+    void el.offsetWidth;
+    el.classList.add(className);
+    clearTimeout(el._flashTimer);
+    el._flashTimer = setTimeout(() => el.classList.remove(className), durationMs);
   }
 
-  // 드럼 UI 이벤트
-  document.querySelectorAll('.drum-pad').forEach(pad => {
+  Object.entries(drumPadEls).forEach(([drum, pad]) => {
     pad.addEventListener('pointerdown', (e) => {
+      if (e.button !== 0 && e.pointerType === 'mouse') return;
       e.preventDefault();
-      triggerDrum(pad.dataset.drum);
+      triggerDrum(drum);
     });
   });
 
-  btnDrumFx.addEventListener('click', () => {
+  dom.btnDrumFx.addEventListener('click', () => {
     drumToFx = !drumToFx;
-    btnDrumFx.classList.toggle('active-lit', drumToFx);
+    dom.btnDrumFx.classList.toggle('active-lit', drumToFx);
     connectDrumBus();
-    statusText.textContent = drumToFx ? 'DRUM ROUTE: FX RACK' : 'DRUM ROUTE: CLEAN MASTER';
-    btnDrumFx.blur();
+    dom.statusText.textContent = drumToFx ? 'DRUM: FX' : 'DRUM: MASTER';
+    dom.btnDrumFx.blur();
   });
 
-  drumVolSlider.addEventListener('input', () => {
-    drumVolume = parseFloat(drumVolSlider.value);
+  dom.drumVolSlider.addEventListener('input', () => {
+    drumVolume = parseFloat(dom.drumVolSlider.value);
     if (drumBus && audioCtx) {
       drumBus.gain.setTargetAtTime(drumVolume, audioCtx.currentTime, 0.015);
     }
   });
-  drumVolSlider.addEventListener('change', () => drumVolSlider.blur());
+  dom.drumVolSlider.addEventListener('change', () => dom.drumVolSlider.blur());
 
-  drumGritSlider.addEventListener('input', () => {
-    drumGrit = parseFloat(drumGritSlider.value);
-    drumGritVal.textContent = `${Math.round(drumGrit * 100)}%`;
-    if (drumGritNode) {
+  const applyDrumGrit = (val) => {
+    drumGrit = Math.max(0, Math.min(1, val));
+    dom.drumGritSlider.value = drumGrit;
+    dom.drumGritVal.textContent = `${Math.round(drumGrit * 100)}%`;
+    if (drumGritNode && Math.abs(drumGrit - lastGritKey) > 1e-4) {
+      lastGritKey = drumGrit;
       drumGritNode.curve = makeBreakcoreGritCurve(drumGrit);
     }
-  });
-  drumGritSlider.addEventListener('change', () => drumGritSlider.blur());
+  };
 
-  attachInlineNumberEdit(
-    drumGritVal,
-    () => Math.round(drumGrit * 100),
-    (pct) => {
-      const clamped = Math.max(0, Math.min(100, pct));
-      drumGrit = clamped / 100;
-      drumGritSlider.value = drumGrit;
-      drumGritVal.textContent = `${Math.round(clamped)}%`;
-      if (drumGritNode) {
-        drumGritNode.curve = makeBreakcoreGritCurve(drumGrit);
-      }
-    }
-  );
+  dom.drumGritSlider.addEventListener('input', () => applyDrumGrit(parseFloat(dom.drumGritSlider.value)));
+  dom.drumGritSlider.addEventListener('change', () => dom.drumGritSlider.blur());
+  attachInlineNumberEdit(dom.drumGritVal, () => Math.round(drumGrit * 100), (pct) => applyDrumGrit(pct / 100));
 
-  // ====== 노브 초기화 + 모든 노브 숫자 더블클릭 직접 입력 연결 ======
+  // ====== 노브 초기화 & 직접 입력 ======
   createKnob('knob-filterFreq', {
     min: 0, max: 1, value: 1, defaultValue: 1, step: 0.002,
     onChange: (v) => {
       fxState.filterFreqNorm = v;
-      document.getElementById('val-filterFreq').textContent = `${Math.round(normToFreq(v))} Hz`;
-      applyAllFxParams();
+      dom.valFilterFreq.textContent = `${Math.round(normToFreq(v))} Hz`;
+      applyFilter();
     }
   });
-  attachInlineNumberEdit(
-    document.getElementById('val-filterFreq'),
-    () => Math.round(normToFreq(fxState.filterFreqNorm)),
-    (hz) => {
-      const norm = freqToNorm(hz);
-      knobs['knob-filterFreq'].setValue(norm, true, true);
-    }
-  );
+  attachInlineNumberEdit(dom.valFilterFreq, () => Math.round(normToFreq(fxState.filterFreqNorm)), (hz) => {
+    knobs['knob-filterFreq'].setValue(freqToNorm(hz), true, true);
+  });
 
   createKnob('knob-filterQ', {
     min: 0.5, max: 18, value: 1.0, defaultValue: 1.0, step: 0.1,
     onChange: (v) => {
       fxState.filterQ = v;
-      document.getElementById('val-filterQ').textContent = v.toFixed(1);
-      applyAllFxParams();
+      dom.valFilterQ.textContent = v.toFixed(1);
+      applyFilter();
     }
   });
-  attachInlineNumberEdit(
-    document.getElementById('val-filterQ'),
-    () => Number(fxState.filterQ.toFixed(2)),
-    (val) => knobs['knob-filterQ'].setValue(val, true, true)
-  );
+  attachInlineNumberEdit(dom.valFilterQ, () => Number(fxState.filterQ.toFixed(2)), (val) => {
+    knobs['knob-filterQ'].setValue(val, true, true);
+  });
 
   createKnob('knob-reverbMix', {
     min: 0, max: 1, value: 0, defaultValue: 0, step: 0.01,
     onChange: (v) => {
       fxState.reverbMix = v;
-      document.getElementById('val-reverbMix').textContent = `${Math.round(v * 100)}%`;
-      applyAllFxParams();
+      dom.valReverbMix.textContent = `${Math.round(v * 100)}%`;
+      applyReverb();
     }
   });
-  attachInlineNumberEdit(
-    document.getElementById('val-reverbMix'),
-    () => Math.round(fxState.reverbMix * 100),
-    (pct) => knobs['knob-reverbMix'].setValue(pct / 100, true, true)
-  );
+  attachInlineNumberEdit(dom.valReverbMix, () => Math.round(fxState.reverbMix * 100), (pct) => {
+    knobs['knob-reverbMix'].setValue(pct / 100, true, true);
+  });
 
   createKnob('knob-reverbSize', {
     min: 0.4, max: 5.0, value: 2.2, defaultValue: 2.2, step: 0.1,
     onChange: (v) => {
       fxState.reverbSize = v;
-      document.getElementById('val-reverbSize').textContent = `${v.toFixed(1)} s`;
+      dom.valReverbSize.textContent = `${v.toFixed(1)} s`;
     },
-    onRelease: (v) => {
-      if (reverbNode && audioCtx) reverbNode.buffer = createReverbIR(v);
-    }
+    onRelease: updateReverbIR
   });
-  attachInlineNumberEdit(
-    document.getElementById('val-reverbSize'),
-    () => Number(fxState.reverbSize.toFixed(2)),
-    (sec) => {
-      knobs['knob-reverbSize'].setValue(sec, true, true);
-      if (reverbNode && audioCtx) reverbNode.buffer = createReverbIR(fxState.reverbSize);
-    }
-  );
+  attachInlineNumberEdit(dom.valReverbSize, () => Number(fxState.reverbSize.toFixed(2)), (sec) => {
+    knobs['knob-reverbSize'].setValue(sec, true, true);
+    updateReverbIR(fxState.reverbSize);
+  });
 
   createKnob('knob-delayMix', {
     min: 0, max: 0.9, value: 0, defaultValue: 0, step: 0.01,
     onChange: (v) => {
       fxState.delayMix = v;
-      document.getElementById('val-delayMix').textContent = `${Math.round(v * 100)}%`;
-      applyAllFxParams();
+      dom.valDelayMix.textContent = `${Math.round(v * 100)}%`;
+      applyDelay();
     }
   });
-  attachInlineNumberEdit(
-    document.getElementById('val-delayMix'),
-    () => Math.round(fxState.delayMix * 100),
-    (pct) => knobs['knob-delayMix'].setValue(pct / 100, true, true)
-  );
+  attachInlineNumberEdit(dom.valDelayMix, () => Math.round(fxState.delayMix * 100), (pct) => {
+    knobs['knob-delayMix'].setValue(pct / 100, true, true);
+  });
 
   createKnob('knob-delayTime', {
     min: 0.05, max: 1.0, value: 0.30, defaultValue: 0.30, step: 0.01,
     onChange: (v) => {
       fxState.delayTime = v;
-      document.getElementById('val-delayTime').textContent = `${v.toFixed(2)} s`;
-      applyAllFxParams();
+      dom.valDelayTime.textContent = `${v.toFixed(2)} s`;
+      applyDelay();
     }
   });
-  attachInlineNumberEdit(
-    document.getElementById('val-delayTime'),
-    () => Number(fxState.delayTime.toFixed(3)),
-    (sec) => knobs['knob-delayTime'].setValue(sec, true, true)
-  );
+  attachInlineNumberEdit(dom.valDelayTime, () => Number(fxState.delayTime.toFixed(3)), (sec) => {
+    knobs['knob-delayTime'].setValue(sec, true, true);
+  });
 
   createKnob('knob-delayFb', {
     min: 0, max: 0.85, value: 0.40, defaultValue: 0.40, step: 0.01,
     onChange: (v) => {
       fxState.delayFb = v;
-      document.getElementById('val-delayFb').textContent = `${Math.round(v * 100)}%`;
-      applyAllFxParams();
+      dom.valDelayFb.textContent = `${Math.round(v * 100)}%`;
+      applyDelay();
     }
   });
-  attachInlineNumberEdit(
-    document.getElementById('val-delayFb'),
-    () => Math.round(fxState.delayFb * 100),
-    (pct) => knobs['knob-delayFb'].setValue(pct / 100, true, true)
-  );
+  attachInlineNumberEdit(dom.valDelayFb, () => Math.round(fxState.delayFb * 100), (pct) => {
+    knobs['knob-delayFb'].setValue(pct / 100, true, true);
+  });
 
   createKnob('knob-distortion', {
     min: 0, max: 100, value: 0, defaultValue: 0, step: 1,
     onChange: (v) => {
       fxState.distortion = v;
-      document.getElementById('val-distortion').textContent = `${Math.round(v)}%`;
-      applyAllFxParams();
+      dom.valDistortion.textContent = `${Math.round(v)}%`;
+      applyDistortion();
     }
   });
-  attachInlineNumberEdit(
-    document.getElementById('val-distortion'),
-    () => Math.round(fxState.distortion),
-    (val) => knobs['knob-distortion'].setValue(val, true, true)
-  );
+  attachInlineNumberEdit(dom.valDistortion, () => Math.round(fxState.distortion), (val) => {
+    knobs['knob-distortion'].setValue(val, true, true);
+  });
 
   createKnob('knob-rate', {
     min: 0.5, max: 2.0, value: 1.0, defaultValue: 1.0, step: 0.01,
-    onChange: (v) => {
-      applyPlaybackRate(v, { updateKnob: false, updateBpm: true });
-    }
+    onChange: (v) => applyPlaybackRate(v, { updateKnob: false, updateBpm: true })
   });
-  attachInlineNumberEdit(
-    document.getElementById('val-rate'),
-    () => Number(fxState.rate.toFixed(3)),
-    (val) => knobs['knob-rate'].setValue(val, true, true)
-  );
+  attachInlineNumberEdit(dom.valRate, () => Number(fxState.rate.toFixed(3)), (val) => {
+    knobs['knob-rate'].setValue(val, true, true);
+  });
 
   createKnob('knob-volume', {
     min: 0, max: 1.2, value: 0.85, defaultValue: 0.85, step: 0.01,
     onChange: (v) => {
       fxState.volume = v;
-      document.getElementById('val-volume').textContent = `${Math.round(v * 100)}%`;
-      applyAllFxParams();
+      dom.valVolume.textContent = `${Math.round(v * 100)}%`;
+      applyMaster();
     }
   });
-  attachInlineNumberEdit(
-    document.getElementById('val-volume'),
-    () => Math.round(fxState.volume * 100),
-    (pct) => knobs['knob-volume'].setValue(pct / 100, true, true)
-  );
-
-  filterTypeSelect.addEventListener('change', () => {
-    fxState.filterType = filterTypeSelect.value;
-    applyAllFxParams();
-    filterTypeSelect.blur();
+  attachInlineNumberEdit(dom.valVolume, () => Math.round(fxState.volume * 100), (pct) => {
+    knobs['knob-volume'].setValue(pct / 100, true, true);
   });
-  nudgeStepSelect.addEventListener('change', () => nudgeStepSelect.blur());
 
-  // FX 바이패스 LED 토글
+  dom.filterTypeSelect.addEventListener('change', () => {
+    fxState.filterType = dom.filterTypeSelect.value;
+    applyFilter();
+    dom.filterTypeSelect.blur();
+  });
+  dom.nudgeStepSelect.addEventListener('change', () => dom.nudgeStepSelect.blur());
+
+  const bypassHandlers = {
+    filter: applyFilter,
+    reverb: applyReverb,
+    delay: applyDelay,
+    distortion: applyDistortion
+  };
   document.querySelectorAll('[data-bypass]').forEach(el => {
     el.addEventListener('click', () => {
       const key = el.dataset.bypass;
       fxEnabled[key] = !fxEnabled[key];
-      document.getElementById(`unit-${key}`).classList.toggle('bypassed', !fxEnabled[key]);
-      applyAllFxParams();
+      $(`unit-${key}`).classList.toggle('bypassed', !fxEnabled[key]);
+      bypassHandlers[key]();
     });
   });
 
-  document.getElementById('btnResetFx').addEventListener('click', () => {
-    filterTypeSelect.value = 'lowpass';
+  dom.btnResetFx.addEventListener('click', () => {
+    dom.filterTypeSelect.value = 'lowpass';
     fxState.filterType = 'lowpass';
     Object.keys(fxEnabled).forEach(k => {
       fxEnabled[k] = true;
-      document.getElementById(`unit-${k}`).classList.remove('bypassed');
+      $(`unit-${k}`).classList.remove('bypassed');
     });
     Object.values(knobs).forEach(k => k.reset());
     syncBpmUI();
+    dom.btnResetFx.blur();
   });
 
-  // ====== MP3 업로드 & 자동 정밀 BPM 측정 ======
-  fileInput.addEventListener('change', async (e) => {
+  // ====== 오디오 로드 & BPM 분석 ======
+  dom.fileInput.addEventListener('change', async (e) => {
     const file = e.target.files[0];
+    dom.fileInput.value = '';
     if (!file) return;
 
+    const myLoadId = ++loadSeq;
     initAudio();
     if (audioCtx.state === 'suspended') await audioCtx.resume();
     stopAll();
 
-    statusText.textContent = 'DECODING AUDIO...';
+    dom.statusText.textContent = 'DECODING...';
     try {
       const buf = await file.arrayBuffer();
-      audioBuffer = await audioCtx.decodeAudioData(buf);
+      const decoded = await audioCtx.decodeAudioData(buf);
+      if (myLoadId !== loadSeq) return;
 
+      audioBuffer = decoded;
       playheadPos = 0;
       computeWavePeaks(audioBuffer, 1000);
-      durationDisplay.textContent = `/ ${formatTime(audioBuffer.duration)}`;
-      currentTimeDisplay.textContent = formatTime(0);
+      dom.durationDisplay.textContent = `/ ${formatTime(audioBuffer.duration)}`;
+      dom.currentTimeDisplay.textContent = formatTime(0);
 
-      Object.keys(cuePoints).forEach(k => setCuePoint(k, null));
+      cueKeys.forEach(k => setCuePoint(k, null));
 
-      btnPlayPause.disabled = false;
-      btnStop.disabled = false;
-      btnAutoSlice.disabled = false;
+      dom.btnPlayPause.disabled = false;
+      dom.btnStop.disabled = false;
+      dom.btnAutoSlice.disabled = false;
 
-      // 정밀 BPM 분석 (UI 멈춤 없이 표시 후 실행)
       hasDetectedBpm = false;
-      valBpm.textContent = 'SCAN';
-      bpmBaseLabel.textContent = 'ANALYZING...';
-      statusText.textContent = 'ANALYZING BPM...';
+      dom.valBpm.textContent = '...';
+      dom.bpmBaseLabel.textContent = '...';
+      dom.statusText.textContent = 'ANALYZING...';
 
       setTimeout(() => {
+        if (myLoadId !== loadSeq) return;
         const detected = detectBPM(audioBuffer);
         if (detected !== null && Number.isFinite(detected)) {
           baseBPM = detected;
           hasDetectedBpm = true;
           syncBpmUI();
-          statusText.textContent = `${file.name.toUpperCase()}  |  ${formatBpm(detected)} BPM`;
+          dom.statusText.textContent = `${file.name.toUpperCase()} | ${formatBpm(detected)} BPM`;
         } else {
           hasDetectedBpm = false;
           syncBpmUI();
-          statusText.textContent = `${file.name.toUpperCase()}  |  BPM N/A`;
+          dom.statusText.textContent = file.name.toUpperCase();
         }
       }, 15);
     } catch (err) {
-      statusText.textContent = 'DECODE ERROR';
-      alert('오디오 파일을 읽을 수 없습니다. MP3/WAV 파일을 선택해 주세요.');
+      if (myLoadId !== loadSeq) return;
+      dom.statusText.textContent = 'DECODE ERROR';
     }
   });
 
-  // ====== 재생 / 정지 / 타임바 이동 ======
+  // ====== 재생 / 정지 / 이동 ======
   function playFrom(offsetSec, choke = true) {
     if (!audioBuffer) return;
     initAudio();
     if (audioCtx.state === 'suspended') audioCtx.resume();
-
     if (choke) stopSourcesOnly();
 
     const startOffset = Math.max(0, Math.min(offsetSec, audioBuffer.duration - 0.01));
@@ -2847,36 +2757,29 @@
 
   function seekTo(targetSec, label = '') {
     if (!audioBuffer) return;
-    const clamped = Math.max(0, Math.min(audioBuffer.duration - 0.005, targetSec));
-    playheadPos = clamped;
+    playheadPos = Math.max(0, Math.min(audioBuffer.duration - 0.005, targetSec));
     lastFrameTime = performance.now();
-    currentTimeDisplay.textContent = formatTime(playheadPos);
-    if (label) {
-      statusText.textContent = `${label} ${formatTime(playheadPos)}`;
-    }
-    if (isPlaying) {
-      playFrom(playheadPos, true);
-    }
+    dom.currentTimeDisplay.textContent = formatTime(playheadPos);
+    if (label) dom.statusText.textContent = `${label} ${formatTime(playheadPos)}`;
+    if (isPlaying) playFrom(playheadPos, true);
   }
 
   function nudgePlayhead(deltaSec) {
     if (!audioBuffer) return;
     const sign = deltaSec >= 0 ? '+' : '';
-    seekTo(playheadPos + deltaSec, `SEEK (${sign}${deltaSec.toFixed(2)}s)`);
+    seekTo(playheadPos + deltaSec, `${sign}${deltaSec.toFixed(2)}s`);
   }
 
   function updatePlayBtnUI(playing) {
-    btnPlayPause.classList.toggle('active-lit', playing);
-    btnPlayPause.innerHTML = playing
-      ? '<span class="led"></span>PAUSE'
-      : '<span class="led"></span>PLAY';
+    dom.btnPlayPause.classList.toggle('active-lit', playing);
+    dom.btnPlayPause.innerHTML = playing ? '<span class="led"></span>PAUSE' : '<span class="led"></span>PLAY';
   }
 
   function stopSourcesOnly() {
-    activeSources.forEach(src => {
-      src.onended = null;
-      try { src.stop(); } catch (e) {}
-    });
+    for (let i = 0; i < activeSources.length; i++) {
+      activeSources[i].onended = null;
+      try { activeSources[i].stop(); } catch (e) {}
+    }
     activeSources = [];
   }
 
@@ -2885,7 +2788,7 @@
     isPlaying = false;
     playheadPos = 0;
     updatePlayBtnUI(false);
-    currentTimeDisplay.textContent = formatTime(0);
+    dom.currentTimeDisplay.textContent = formatTime(0);
   }
 
   function togglePlayPause() {
@@ -2900,10 +2803,10 @@
     }
   }
 
-  btnPlayPause.addEventListener('click', () => { togglePlayPause(); btnPlayPause.blur(); });
-  btnStop.addEventListener('click', () => { stopAll(); btnStop.blur(); });
+  dom.btnPlayPause.addEventListener('click', () => { togglePlayPause(); dom.btnPlayPause.blur(); });
+  dom.btnStop.addEventListener('click', () => { stopAll(); dom.btnStop.blur(); });
 
-  btnAutoSlice.addEventListener('click', () => {
+  dom.btnAutoSlice.addEventListener('click', () => {
     if (!audioBuffer) return;
     const d = audioBuffer.duration;
     setCuePoint('KeyW', 0);
@@ -2911,42 +2814,32 @@
     setCuePoint('KeyS', d * 0.50);
     setCuePoint('KeyD', d * 0.75);
     setMode('PLAY');
-    statusText.textContent = 'AUTO 4-SLICE APPLIED';
-    btnAutoSlice.blur();
+    dom.statusText.textContent = '4-SLICE';
+    dom.btnAutoSlice.blur();
   });
 
-  chkChoke.addEventListener('change', () => {
-    chokePill.textContent = chkChoke.checked ? 'ON' : 'OFF';
+  dom.chkChoke.addEventListener('change', () => {
+    dom.chokePill.textContent = dom.chkChoke.checked ? 'ON' : 'OFF';
+    dom.chkChoke.blur();
   });
 
-  // ====== 모드 전환 ======
   function setMode(newMode) {
     mode = newMode;
-    if (mode === 'SET') {
-      btnModeSet.classList.add('active-soft');
-      btnModePlay.classList.remove('active-lit');
-      modeDesc.innerHTML = '재생 또는 타임바 이동 후 <strong>W A S D</strong>를 눌러 현재 위치를 샘플 시작점으로 지정하세요.';
-    } else {
-      btnModeSet.classList.remove('active-soft');
-      btnModePlay.classList.add('active-lit');
-      modeDesc.innerHTML = '<strong>W A S D</strong>를 누르면 지정된 구간부터 즉시 재생됩니다.';
-    }
+    dom.btnModeSet.classList.toggle('active-soft', mode === 'SET');
+    dom.btnModePlay.classList.toggle('active-lit', mode === 'PLAY');
   }
-  btnModeSet.addEventListener('click', () => { setMode('SET'); btnModeSet.blur(); });
-  btnModePlay.addEventListener('click', () => { setMode('PLAY'); btnModePlay.blur(); });
+  dom.btnModeSet.addEventListener('click', () => { setMode('SET'); dom.btnModeSet.blur(); });
+  dom.btnModePlay.addEventListener('click', () => { setMode('PLAY'); dom.btnModePlay.blur(); });
 
-  // ====== WASD 큐 지정 & 트리거 ======
   function setCuePoint(key, timeSec) {
     cuePoints[key] = timeSec;
-    const pad = document.querySelector(`.pad[data-key="${key}"]`);
-    const label = document.getElementById(`cue-${key}`);
     if (timeSec === null) {
-      pad.classList.remove('has-cue');
-      label.textContent = '--:--.--';
+      padEls[key].classList.remove('has-cue');
+      cueEls[key].textContent = '--:--.--';
     } else {
-      pad.classList.add('has-cue');
-      label.textContent = formatTime(timeSec);
-      flashPad(key);
+      padEls[key].classList.add('has-cue');
+      cueEls[key].textContent = formatTime(timeSec);
+      flashElement(padEls[key], 'playing', 140);
     }
   }
 
@@ -2954,40 +2847,42 @@
     if (!audioBuffer) return;
     if (mode === 'SET' || forceSet) {
       setCuePoint(key, playheadPos);
-      statusText.textContent = `SET [${cueLabels[key]}] @ ${formatTime(playheadPos)}`;
+      dom.statusText.textContent = `SET [${cueLabels[key]}] ${formatTime(playheadPos)}`;
+    } else if (cuePoints[key] === null) {
+      dom.statusText.textContent = `[${cueLabels[key]}] EMPTY`;
     } else {
-      if (cuePoints[key] === null) {
-        statusText.textContent = `[${cueLabels[key]}] CUE EMPTY`;
-        return;
-      }
-      playFrom(cuePoints[key], chkChoke.checked);
-      flashPad(key);
-      statusText.textContent = `TRIG [${cueLabels[key]}] @ ${formatTime(cuePoints[key])}`;
+      playFrom(cuePoints[key], dom.chkChoke.checked);
+      flashElement(padEls[key], 'playing', 140);
+      dom.statusText.textContent = `TRIG [${cueLabels[key]}] ${formatTime(cuePoints[key])}`;
     }
   }
 
-  function flashPad(key) {
-    const pad = document.querySelector(`.pad[data-key="${key}"]`);
-    if (!pad) return;
-    pad.classList.add('playing');
-    setTimeout(() => pad.classList.remove('playing'), 140);
-  }
+  cueKeys.forEach(k => {
+    padEls[k].addEventListener('pointerdown', (e) => {
+      if (e.button !== 0 && e.pointerType === 'mouse') return;
+      e.preventDefault();
+      handlePadAction(k, false);
+    });
+  });
 
-  // ====== 키보드 이벤트 (인라인 숫자 입력 중 단축키 차단) ======
+  // ====== 키보드 입력 (포커스 충돌 방지) ======
   window.addEventListener('keydown', (e) => {
     const active = document.activeElement;
-    if (active && (active.classList.contains('inline-num-input') || active.tagName === 'TEXTAREA')) {
-      return;
+    if (active) {
+      if (active.classList.contains('inline-num-input') || active.tagName === 'TEXTAREA') return;
+      if (active.tagName === 'INPUT' || active.tagName === 'SELECT') {
+        if (e.code === 'ArrowLeft' || e.code === 'ArrowRight' || e.code === 'ArrowUp' || e.code === 'ArrowDown') return;
+        if (active.tagName === 'SELECT' && e.code === 'Space') return;
+      }
     }
 
-    if (['ArrowLeft', 'ArrowRight', 'Space', 'Tab'].includes(e.code)) {
+    if (e.code === 'ArrowLeft' || e.code === 'ArrowRight' || e.code === 'Space' || e.code === 'Tab') {
       e.preventDefault();
     }
 
-    // 좌우 방향키: 타임바 미세 이동 (꾹 누르기 repeat 허용)
     if (e.code === 'ArrowLeft' || e.code === 'ArrowRight') {
       if (!audioBuffer) return;
-      let step = parseFloat(nudgeStepSelect.value) || 0.05;
+      let step = parseFloat(dom.nudgeStepSelect.value) || 0.05;
       if (e.shiftKey) step = 0.01;
       else if (e.ctrlKey || e.metaKey) step = 1.00;
       nudgePlayhead(e.code === 'ArrowLeft' ? -step : step);
@@ -2996,9 +2891,9 @@
 
     if (e.repeat) return;
 
-    // 드럼패드 (7: Amen Hat, 8: Sub Kick, 9: Amen Snare, 0: FM Perc)
-    if (drumKeyMap[e.code]) {
-      triggerDrum(drumKeyMap[e.code]);
+    const drum = drumKeyMap[e.code];
+    if (drum) {
+      triggerDrum(drum);
       return;
     }
 
@@ -3008,122 +2903,78 @@
       stopAll();
     } else if (e.code === 'Tab') {
       setMode(mode === 'SET' ? 'PLAY' : 'SET');
-    } else if (cuePoints.hasOwnProperty(e.code)) {
+    } else if (Object.prototype.hasOwnProperty.call(cuePoints, e.code)) {
       handlePadAction(e.code, e.shiftKey);
     }
   });
 
-  // 화면 WASD 패드 클릭 지원
-  document.querySelectorAll('.pad').forEach(pad => {
-    pad.addEventListener('pointerdown', (e) => {
-      e.preventDefault();
-      handlePadAction(pad.dataset.key, false);
-    });
-  });
-
-  // ====== 파형 클릭·드래그 및 휠로 타임바 미세 조절 ======
+  // ====== 파형 스크러빙 ======
   function seekFromPointer(e) {
     if (!audioBuffer) return;
-    const rect = waveCanvas.getBoundingClientRect();
+    const rect = dom.waveCanvas.getBoundingClientRect();
+    if (rect.width <= 0) return;
     const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
     seekTo(ratio * audioBuffer.duration, 'SEEK');
   }
 
-  waveCanvas.addEventListener('pointerdown', (e) => {
-    if (!audioBuffer) return;
+  dom.waveCanvas.addEventListener('pointerdown', (e) => {
+    if (!audioBuffer || (e.button !== 0 && e.pointerType === 'mouse')) return;
     isScrubbingWave = true;
-    waveCanvas.setPointerCapture(e.pointerId);
+    dom.waveCanvas.setPointerCapture(e.pointerId);
     seekFromPointer(e);
   });
-
-  waveCanvas.addEventListener('pointermove', (e) => {
-    if (!isScrubbingWave) return;
-    seekFromPointer(e);
+  dom.waveCanvas.addEventListener('pointermove', (e) => {
+    if (isScrubbingWave) seekFromPointer(e);
   });
-
-  waveCanvas.addEventListener('pointerup', (e) => {
+  const endWaveScrub = (e) => {
     if (!isScrubbingWave) return;
     isScrubbingWave = false;
-    waveCanvas.releasePointerCapture(e.pointerId);
-  });
+    try { dom.waveCanvas.releasePointerCapture(e.pointerId); } catch (err) {}
+  };
+  dom.waveCanvas.addEventListener('pointerup', endWaveScrub);
+  dom.waveCanvas.addEventListener('pointercancel', endWaveScrub);
 
-  waveCanvas.addEventListener('wheel', (e) => {
+  dom.waveCanvas.addEventListener('wheel', (e) => {
     if (!audioBuffer) return;
     e.preventDefault();
-    let step = parseFloat(nudgeStepSelect.value) || 0.05;
+    let step = parseFloat(dom.nudgeStepSelect.value) || 0.05;
     if (e.shiftKey) step = 0.01;
-    const dir = e.deltaY < 0 ? 1 : -1;
-    nudgePlayhead(dir * step);
+    nudgePlayhead((e.deltaY < 0 ? 1 : -1) * step);
   }, { passive: false });
 
-  // ====== 모노크롬 파형 / 스펙트럼 / dB 미터 렌더링 ======
+  // ====== 렌더링 ======
   function computeWavePeaks(buffer, bins) {
     const data = buffer.getChannelData(0);
     const step = Math.max(1, Math.floor(data.length / bins));
-    wavePeaks = [];
+    const stride = Math.max(1, Math.floor(step / 60));
+    wavePeaks = new Array(bins);
     for (let i = 0; i < bins; i++) {
       let max = 0;
       const start = i * step;
-      const stride = Math.max(1, Math.floor(step / 60));
       for (let j = 0; j < step; j += stride) {
-        const val = Math.abs(data[start + j] || 0);
-        if (val > max) max = val;
+        const v = data[start + j] || 0;
+        const av = v < 0 ? -v : v;
+        if (av > max) max = av;
       }
-      wavePeaks.push(max);
+      wavePeaks[i] = max;
     }
-  }
-
-  function drawGrid(ctx, w, h, cols, rows) {
-    ctx.strokeStyle = 'rgba(220, 226, 234, 0.06)';
-    ctx.lineWidth = 1;
-    ctx.beginPath();
-    for (let i = 1; i < cols; i++) {
-      const x = Math.round((w / cols) * i) + 0.5;
-      ctx.moveTo(x, 0);
-      ctx.lineTo(x, h);
-    }
-    for (let j = 1; j < rows; j++) {
-      const y = Math.round((h / rows) * j) + 0.5;
-      ctx.moveTo(0, y);
-      ctx.lineTo(w, y);
-    }
-    ctx.stroke();
+    waveCacheDirty = true;
   }
 
   function drawWaveform() {
-    const w = waveCanvas.clientWidth;
-    const h = waveCanvas.clientHeight;
-    waveCtx.fillStyle = '#0c0d0e';
-    waveCtx.fillRect(0, 0, w, h);
+    const { w, h } = canvasSizes.wave;
+    if (w <= 0 || h <= 0) return;
+    if (waveCacheDirty) rebuildWaveCache();
+    waveCtx.drawImage(waveCacheCanvas, 0, 0, w, h);
+    if (!audioBuffer) return;
 
-    drawGrid(waveCtx, w, h, 8, 4);
+    const invDur = 1 / audioBuffer.duration;
 
-    waveCtx.strokeStyle = 'rgba(220, 226, 234, 0.14)';
-    waveCtx.beginPath();
-    waveCtx.moveTo(0, Math.round(h / 2) + 0.5);
-    waveCtx.lineTo(w, Math.round(h / 2) + 0.5);
-    waveCtx.stroke();
-
-    if (!audioBuffer || wavePeaks.length === 0) {
-      waveCtx.fillStyle = '#575c64';
-      waveCtx.font = '500 11px "Jost", "Futura", sans-serif';
-      waveCtx.textAlign = 'center';
-      waveCtx.fillText('LOAD AN MP3 TO DISPLAY WAVEFORM  //  BREAKCORE DRUMS [7 8 9 0] ACTIVE', w / 2, h / 2 + 4);
-      return;
-    }
-
-    const stepX = w / wavePeaks.length;
-    waveCtx.fillStyle = '#737982';
-    for (let i = 0; i < wavePeaks.length; i++) {
-      const amp = wavePeaks[i] * (h * 0.86);
-      const x = i * stepX;
-      waveCtx.fillRect(x, (h - amp) / 2, Math.max(1, stepX - 0.3), amp);
-    }
-
-    Object.keys(cuePoints).forEach(key => {
+    for (let i = 0; i < cueKeys.length; i++) {
+      const key = cueKeys[i];
       const t = cuePoints[key];
-      if (t === null) return;
-      const x = Math.round((t / audioBuffer.duration) * w) + 0.5;
+      if (t === null) continue;
+      const x = Math.round(t * invDur * w) + 0.5;
       waveCtx.strokeStyle = cueColors[key];
       waveCtx.lineWidth = 1.5;
       waveCtx.beginPath();
@@ -3137,9 +2988,9 @@
       waveCtx.font = '700 11px "Jost", "Futura", sans-serif';
       waveCtx.textAlign = 'center';
       waveCtx.fillText(cueLabels[key], x + 8, 12);
-    });
+    }
 
-    const px = Math.round((playheadPos / audioBuffer.duration) * w) + 0.5;
+    const px = Math.round(playheadPos * invDur * w) + 0.5;
     waveCtx.strokeStyle = '#ffffff';
     waveCtx.lineWidth = 1.5;
     waveCtx.beginPath();
@@ -3157,94 +3008,79 @@
   }
 
   function drawVisualizerAndMeter() {
-    const w = visCanvas.clientWidth;
-    const h = visCanvas.clientHeight;
+    const { w, h } = canvasSizes.vis;
+    const { w: mw, h: mh } = canvasSizes.meter;
+    if (w <= 0 || h <= 0 || mw <= 0 || mh <= 0) return;
+
     visCtx.fillStyle = '#0c0d0e';
     visCtx.fillRect(0, 0, w, h);
     drawGrid(visCtx, w, h, 8, 4);
 
-    const mw = meterCanvas.clientWidth;
-    const mh = meterCanvas.clientHeight;
     meterCtx.fillStyle = '#0c0d0e';
     meterCtx.fillRect(0, 0, mw, mh);
 
-    if (!analyser) return;
+    if (!analyser || !freqData || !timeData) return;
 
-    const freqData = new Uint8Array(analyser.frequencyBinCount);
     analyser.getByteFrequencyData(freqData);
-
     const barW = w / PEAK_BINS;
+    const drawW = Math.max(1, barW - 2);
+    const usableH = h - 8;
+
     for (let i = 0; i < PEAK_BINS; i++) {
       const val = freqData[i] / 255;
-      if (val > peakHold[i]) peakHold[i] = val;
-      else peakHold[i] = Math.max(0, peakHold[i] - 0.012);
+      peakHold[i] = val > peakHold[i] ? val : Math.max(0, peakHold[i] - 0.012);
 
-      const barH = val * (h - 8);
-      const x = i * barW;
-
+      const barH = val * usableH;
+      const x = i * barW + 1;
       visCtx.fillStyle = val > 0.78 ? '#dfe3e8' : '#5e646c';
-      visCtx.fillRect(x + 1, h - barH, Math.max(1, barW - 2), barH);
+      visCtx.fillRect(x, h - barH, drawW, barH);
 
       if (peakHold[i] > 0.02) {
-        const py = h - peakHold[i] * (h - 8) - 2;
         visCtx.fillStyle = peakHold[i] > 0.8 ? '#ffffff' : '#aeb4bc';
-        visCtx.fillRect(x + 1, py, Math.max(1, barW - 2), 2);
+        visCtx.fillRect(x, h - peakHold[i] * usableH - 2, drawW, 2);
       }
     }
 
-    const timeData = new Uint8Array(analyser.fftSize);
     analyser.getByteTimeDomainData(timeData);
-
     let maxAmp = 0;
+    const sliceW = w / timeData.length;
     visCtx.lineWidth = 1.5;
     visCtx.strokeStyle = '#eef1f5';
     visCtx.beginPath();
-    const sliceW = w / timeData.length;
     for (let i = 0; i < timeData.length; i++) {
       const norm = (timeData[i] - 128) / 128;
-      if (Math.abs(norm) > maxAmp) maxAmp = Math.abs(norm);
-      const y = (h / 2) + norm * (h * 0.44);
+      const an = norm < 0 ? -norm : norm;
+      if (an > maxAmp) maxAmp = an;
+      const y = h * 0.5 + norm * (h * 0.44);
       if (i === 0) visCtx.moveTo(0, y);
       else visCtx.lineTo(i * sliceW, y);
     }
     visCtx.stroke();
 
-    if (maxAmp > meterPeakHold) meterPeakHold = maxAmp;
-    else meterPeakHold = Math.max(0, meterPeakHold - 0.015);
-
+    meterPeakHold = maxAmp > meterPeakHold ? maxAmp : Math.max(0, meterPeakHold - 0.015);
     const segs = 22;
     const segH = (mh - 6) / segs;
+    const rectH = Math.max(1, segH - 2);
     const activeSegs = Math.round(Math.min(1, maxAmp * 1.15) * segs);
     const peakSeg = Math.round(Math.min(1, meterPeakHold * 1.15) * segs);
 
     for (let s = 0; s < segs; s++) {
-      const y = mh - 3 - (s + 1) * segH;
-      const isLit = s < activeSegs || s === peakSeg - 1;
+      const y = mh - 3 - (s + 1) * segH + 1;
       let col = '#1a1c1f';
-      if (isLit) {
-        if (s >= segs - 3) col = '#ffffff';
-        else if (s >= segs - 7) col = '#c2c7ce';
-        else col = '#7a8089';
+      if (s < activeSegs || s === peakSeg - 1) {
+        col = s >= segs - 3 ? '#ffffff' : (s >= segs - 7 ? '#c2c7ce' : '#7a8089');
       }
       meterCtx.fillStyle = col;
-      meterCtx.fillRect(3, y + 1, mw - 6, Math.max(1, segH - 2));
+      meterCtx.fillRect(3, y, mw - 6, rectH);
     }
-  }
-
-  function formatTime(sec) {
-    const m = Math.floor(sec / 60);
-    const s = Math.floor(sec % 60);
-    const ms = Math.floor((sec % 1) * 100);
-    return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}.${String(ms).padStart(2, '0')}`;
   }
 
   // ====== 메인 루프 ======
   function loop(now) {
     if (isPlaying && audioBuffer) {
-      const dt = (now - lastFrameTime) / 1000;
-      playheadPos += dt * playbackRate;
-      if (playheadPos >= audioBuffer.duration) playheadPos = audioBuffer.duration;
-      currentTimeDisplay.textContent = formatTime(playheadPos);
+      const dt = Math.min(0.1, Math.max(0, (now - lastFrameTime) / 1000));
+      playheadPos = Math.min(audioBuffer.duration, playheadPos + dt * playbackRate);
+      dom.currentTimeDisplay.textContent = formatTime(playheadPos);
     }
     lastFrameTime = now;
 
@@ -3253,6 +3089,7 @@
     requestAnimationFrame(loop);
   }
   requestAnimationFrame(loop);
+})();
 </script>
 </body>
 </html>
