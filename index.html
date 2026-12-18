@@ -434,7 +434,7 @@
       box-shadow: 0 0 6px rgba(244, 246, 248, 0.22);
     }
 
-    /* 브레이크코어 드럼 패드 */
+    /* 드럼 패드 */
     .drum-area {
       flex: 1;
       padding: 12px 14px;
@@ -526,7 +526,7 @@
     .drum-hh   { --drum-color: var(--mono-silver); }
     .drum-kick { --drum-color: var(--mono-bright); }
     .drum-snr  { --drum-color: var(--mono-stone); }
-    .drum-perc { --drum-color: var(--mono-steel); }
+    .drum-rim  { --drum-color: var(--mono-steel); }
 
     .mini-range {
       width: 64px;
@@ -922,14 +922,14 @@
           </label>
         </div>
 
-        <!-- 04. 브레이크코어 드럼 패드 -->
+        <!-- 04. 드럼 패드 -->
         <div class="section-header">
           <span>04 // BREAKCORE DRUM PADS</span>
           <div class="header-controls">
             <div class="ctrl-pair">
               <span class="hint">GRIT</span>
-              <input type="range" id="drumGritSlider" class="mini-range" min="0" max="1" step="0.02" value="0.50" />
-              <span id="drumGritVal" class="ctrl-val">50%</span>
+              <input type="range" id="drumGritSlider" class="mini-range" min="0" max="1" step="0.02" value="0.00" />
+              <span id="drumGritVal" class="ctrl-val">0%</span>
             </div>
             <div class="ctrl-pair">
               <span class="hint">VOL</span>
@@ -948,28 +948,28 @@
                   <span class="drum-key">7</span>
                   <span class="drum-tag">CH-01</span>
                 </div>
-                <div class="drum-name">AMEN HAT</div>
+                <div class="drum-name">HI-HAT</div>
               </div>
               <div class="drum-pad drum-kick" data-drum="kick">
                 <div class="drum-pad-mid">
                   <span class="drum-key">8</span>
                   <span class="drum-tag">CH-02</span>
                 </div>
-                <div class="drum-name">BREAK KICK</div>
+                <div class="drum-name">KICK</div>
               </div>
               <div class="drum-pad drum-snr" data-drum="snare">
                 <div class="drum-pad-mid">
                   <span class="drum-key">9</span>
                   <span class="drum-tag">CH-03</span>
                 </div>
-                <div class="drum-name">CRACK SNARE</div>
+                <div class="drum-name">SNARE</div>
               </div>
-              <div class="drum-pad drum-perc" data-drum="perc">
+              <div class="drum-pad drum-rim" data-drum="rimshot">
                 <div class="drum-pad-mid">
                   <span class="drum-key">0</span>
                   <span class="drum-tag">CH-04</span>
                 </div>
-                <div class="drum-name">FM PERC</div>
+                <div class="drum-name">RIMSHOT</div>
               </div>
             </div>
           </div>
@@ -1152,16 +1152,16 @@
   const PAD_MAP = Object.fromEntries(PADS.map(p => [p.code, p]));
 
   const DRUM_KEY_MAP = {
-    Digit7: 'hihat', Numpad7: 'hihat',
-    Digit8: 'kick',  Numpad8: 'kick',
-    Digit9: 'snare', Numpad9: 'snare',
-    Digit0: 'perc',  Numpad0: 'perc'
+    Digit7: 'hihat',   Numpad7: 'hihat',
+    Digit8: 'kick',    Numpad8: 'kick',
+    Digit9: 'snare',   Numpad9: 'snare',
+    Digit0: 'rimshot', Numpad0: 'rimshot'
   };
   const DRUM_NAMES = {
-    hihat: '7: AMEN HAT',
-    kick:  '8: BREAK KICK',
-    snare: '9: CRACK SNARE',
-    perc:  '0: FM PERC'
+    hihat:   '7: HI-HAT',
+    kick:    '8: KICK',
+    snare:   '9: SNARE',
+    rimshot: '0: RIMSHOT'
   };
 
   const MPEG_RATES = new Set([8000, 11025, 12000, 16000, 22050, 24000, 32000, 44100, 48000]);
@@ -1185,8 +1185,8 @@
     currentBPM: 120.0,
     drumToFx: false,
     drumVolume: 0.90,
-    drumGrit: 0.50,
-    lastGritKey: 0.50,
+    drumGrit: 0.00,
+    lastGritKey: 0.00,
     lastDistortionKey: 'off',
     lastReverbSize: 2.2,
     isExporting: false,
@@ -1694,7 +1694,7 @@
   }
 
   /* =========================================================================
-   * 5. WEB AUDIO ENGINE & BREAKCORE DRUM SYNTH
+   * 5. WEB AUDIO ENGINE & DRUM SYNTH
    * ========================================================================= */
   let audioCtx = null;
   let audioBuffer = null;
@@ -1708,15 +1708,14 @@
   let reverbNode, reverbWetGain;
   let drumPreGain, drumGritNode, drumComp, drumBus;
   let masterGain, previewGain, analyser;
-  let hatCrunchCurve = null;
-  let breakKickCurve = null;
-  let snareSnapCurve = null;
+  let snareWarmCurve = null;
   let freqData = null;
   let timeData = null;
 
   let activeHiHatStopper = null;
   let activeKickStopper = null;
   let activeSnareStopper = null;
+  let activeRimStopper = null;
 
   function initAudio() {
     if (audioCtx) return;
@@ -1748,11 +1747,11 @@
     state.lastGritKey = state.drumGrit;
 
     drumComp = audioCtx.createDynamicsCompressor();
-    drumComp.threshold.value = -7;
-    drumComp.knee.value = 6;
-    drumComp.ratio.value = 4.2;
-    drumComp.attack.value = 0.006;
-    drumComp.release.value = 0.08;
+    drumComp.threshold.value = -6;
+    drumComp.knee.value = 10;
+    drumComp.ratio.value = 3.0;
+    drumComp.attack.value = 0.008;
+    drumComp.release.value = 0.09;
 
     drumBus = audioCtx.createGain();
     drumBus.gain.value = state.drumVolume;
@@ -1793,9 +1792,7 @@
     analyser.connect(audioCtx.destination);
 
     noiseBuffer = createNoiseBuffer();
-    hatCrunchCurve = makeTanhCurve(2.5);
-    breakKickCurve = makeTanhCurve(3.4);
-    snareSnapCurve = makeTanhCurve(4.2);
+    snareWarmCurve = makeTanhCurve(1.35);
 
     applyAllFxParams();
   }
@@ -1911,409 +1908,324 @@
     if (audioCtx.state === 'suspended') audioCtx.resume();
     const now = audioCtx.currentTime;
 
-    /* 7: AMEN HAT — 까슬하고 메탈릭한 브레이크비트 라이드/햇 */
+    /* 7: HI-HAT — 자극 없는 부드럽고 얌전한 클로즈드 햇 */
     if (type === 'hihat') {
       if (activeHiHatStopper) activeHiHatStopper(now);
 
       const voiceOut = audioCtx.createGain();
-      voiceOut.gain.setValueAtTime(0.84, now);
+      voiceOut.gain.setValueAtTime(0.56, now);
 
       const hatHp = audioCtx.createBiquadFilter();
       hatHp.type = 'highpass';
-      hatHp.frequency.setValueAtTime(4800, now);
-      hatHp.Q.setValueAtTime(0.7, now);
+      hatHp.frequency.setValueAtTime(6200, now);
+      hatHp.Q.setValueAtTime(0.6, now);
 
-      const hatAir = audioCtx.createBiquadFilter();
-      hatAir.type = 'highshelf';
-      hatAir.frequency.setValueAtTime(9200, now);
-      hatAir.gain.setValueAtTime(4.2, now);
-
-      const hatCrunch = audioCtx.createWaveShaper();
-      hatCrunch.curve = hatCrunchCurve;
-      hatCrunch.oversample = 'none';
+      const hatLp = audioCtx.createBiquadFilter();
+      hatLp.type = 'lowpass';
+      hatLp.frequency.setValueAtTime(10200, now);
+      hatLp.Q.setValueAtTime(0.7, now);
 
       voiceOut.connect(hatHp);
-      hatHp.connect(hatAir);
-      hatAir.connect(hatCrunch);
-      hatCrunch.connect(drumPreGain);
+      hatHp.connect(hatLp);
+      hatLp.connect(drumPreGain);
 
-      // 1) 빈티지 브레이크비트 시즐 노이즈
+      // 1) 부드러운 필터 노이즈
       const noise = audioCtx.createBufferSource();
       noise.buffer = noiseBuffer;
       noise.loop = true;
 
       const noiseBp = audioCtx.createBiquadFilter();
       noiseBp.type = 'bandpass';
-      noiseBp.frequency.setValueAtTime(8600, now);
-      noiseBp.Q.setValueAtTime(0.65, now);
+      noiseBp.frequency.setValueAtTime(8400, now);
+      noiseBp.Q.setValueAtTime(0.85, now);
 
       const noiseGain = audioCtx.createGain();
       noiseGain.gain.setValueAtTime(0.001, now);
-      noiseGain.gain.linearRampToValueAtTime(0.88, now + 0.001);
-      noiseGain.gain.exponentialRampToValueAtTime(0.24, now + 0.028);
-      noiseGain.gain.exponentialRampToValueAtTime(0.001, now + 0.105);
+      noiseGain.gain.linearRampToValueAtTime(0.45, now + 0.002);
+      noiseGain.gain.exponentialRampToValueAtTime(0.001, now + 0.048);
 
       noise.connect(noiseBp);
       noiseBp.connect(noiseGain);
       noiseGain.connect(voiceOut);
 
-      // 2) 스틱 팁 어택 클릭
-      const stick = audioCtx.createBufferSource();
-      stick.buffer = noiseBuffer;
-      stick.loop = true;
-
-      const stickBp = audioCtx.createBiquadFilter();
-      stickBp.type = 'bandpass';
-      stickBp.frequency.setValueAtTime(5400, now);
-      stickBp.Q.setValueAtTime(2.2, now);
-
-      const stickGain = audioCtx.createGain();
-      stickGain.gain.setValueAtTime(0.58, now);
-      stickGain.gain.exponentialRampToValueAtTime(0.001, now + 0.009);
-
-      stick.connect(stickBp);
-      stickBp.connect(stickGain);
-      stickGain.connect(voiceOut);
-
-      // 3) 브론즈 심벌 비화성 메탈 클러스터
+      // 2) 절제된 메탈릭 질감
       const metalBp = audioCtx.createBiquadFilter();
       metalBp.type = 'bandpass';
-      metalBp.frequency.setValueAtTime(7800, now);
-      metalBp.Q.setValueAtTime(0.9, now);
+      metalBp.frequency.setValueAtTime(8200, now);
+      metalBp.Q.setValueAtTime(1.5, now);
 
       const metalGain = audioCtx.createGain();
       metalGain.gain.setValueAtTime(0.001, now);
-      metalGain.gain.linearRampToValueAtTime(0.42, now + 0.001);
-      metalGain.gain.exponentialRampToValueAtTime(0.14, now + 0.032);
-      metalGain.gain.exponentialRampToValueAtTime(0.001, now + 0.102);
+      metalGain.gain.linearRampToValueAtTime(0.11, now + 0.002);
+      metalGain.gain.exponentialRampToValueAtTime(0.001, now + 0.036);
 
-      const sources = [noise, stick];
-      [318, 476, 567, 812, 864, 1245].forEach(freq => {
+      const sources = [noise];
+      [296, 444, 528, 756, 804, 1160].forEach(freq => {
         const osc = audioCtx.createOscillator();
         osc.type = 'square';
         osc.frequency.setValueAtTime(freq, now);
         osc.connect(metalBp);
         osc.start(now);
-        osc.stop(now + 0.11);
+        osc.stop(now + 0.048);
         sources.push(osc);
       });
       metalBp.connect(metalGain);
       metalGain.connect(voiceOut);
 
       noise.start(now, Math.random() * 1.2);
-      noise.stop(now + 0.115);
-      stick.start(now, Math.random() * 1.2);
-      stick.stop(now + 0.014);
+      noise.stop(now + 0.062);
 
-      activeHiHatStopper = bindVoiceStopper(hatCrunch, voiceOut.gain, sources, noise, 0.003);
+      activeHiHatStopper = bindVoiceStopper(hatLp, voiceOut.gain, sources, noise, 0.003);
     }
 
-    /* 8: BREAK KICK — 타이트하고 펀치감 강한 브레이크코어/아멘 킥 */
+    /* 8: KICK — 단순하고 깔끔한 단일 사인파 킥 */
     else if (type === 'kick') {
       if (activeKickStopper) activeKickStopper(now);
 
       const voiceOut = audioCtx.createGain();
       voiceOut.gain.setValueAtTime(0.92, now);
 
-      const subCleanHp = audioCtx.createBiquadFilter();
-      subCleanHp.type = 'highpass';
-      subCleanHp.frequency.setValueAtTime(36, now);
+      const kickHp = audioCtx.createBiquadFilter();
+      kickHp.type = 'highpass';
+      kickHp.frequency.setValueAtTime(32, now);
 
-      const mudScoop = audioCtx.createBiquadFilter();
-      mudScoop.type = 'peaking';
-      mudScoop.frequency.setValueAtTime(320, now);
-      mudScoop.Q.setValueAtTime(1.2, now);
-      mudScoop.gain.setValueAtTime(-4.5, now);
+      const kickLp = audioCtx.createBiquadFilter();
+      kickLp.type = 'lowpass';
+      kickLp.frequency.setValueAtTime(700, now);
 
-      const punchBoost = audioCtx.createBiquadFilter();
-      punchBoost.type = 'peaking';
-      punchBoost.frequency.setValueAtTime(98, now);
-      punchBoost.Q.setValueAtTime(1.1, now);
-      punchBoost.gain.setValueAtTime(4.0, now);
+      voiceOut.connect(kickHp);
+      kickHp.connect(kickLp);
+      kickLp.connect(drumPreGain);
 
-      const kickClip = audioCtx.createWaveShaper();
-      kickClip.curve = breakKickCurve;
-      kickClip.oversample = '2x';
-
-      voiceOut.connect(subCleanHp);
-      subCleanHp.connect(mudScoop);
-      mudScoop.connect(punchBoost);
-      punchBoost.connect(kickClip);
-      kickClip.connect(drumPreGain);
-
-      // 1) 초고속 피치 드롭 코어 (고속 연타에도 뭉개지지 않는 짧은 테일)
       const body = audioCtx.createOscillator();
       body.type = 'sine';
-      body.frequency.setValueAtTime(265, now);
-      body.frequency.exponentialRampToValueAtTime(96, now + 0.013);
-      body.frequency.exponentialRampToValueAtTime(56, now + 0.068);
-      body.frequency.exponentialRampToValueAtTime(46, now + 0.135);
+      body.frequency.setValueAtTime(165, now);
+      body.frequency.exponentialRampToValueAtTime(54, now + 0.042);
+      body.frequency.exponentialRampToValueAtTime(44, now + 0.20);
 
       const bodyGain = audioCtx.createGain();
       bodyGain.gain.setValueAtTime(0.001, now);
-      bodyGain.gain.linearRampToValueAtTime(0.96, now + 0.0015);
-      bodyGain.gain.exponentialRampToValueAtTime(0.46, now + 0.044);
-      bodyGain.gain.exponentialRampToValueAtTime(0.001, now + 0.142);
+      bodyGain.gain.linearRampToValueAtTime(0.94, now + 0.003);
+      bodyGain.gain.exponentialRampToValueAtTime(0.50, now + 0.065);
+      bodyGain.gain.exponentialRampToValueAtTime(0.001, now + 0.225);
 
       body.connect(bodyGain);
       bodyGain.connect(voiceOut);
       body.start(now);
-      body.stop(now + 0.15);
+      body.stop(now + 0.25);
 
-      // 2) 어쿠스틱 셸 펀치 레이어
+      activeKickStopper = bindVoiceStopper(kickLp, voiceOut.gain, [body], body, 0.008);
+    }
+
+    /* 9: SNARE — 저음 묵직하고 따뜻한 스네어 (기본음 ~156Hz) */
+    else if (type === 'snare') {
+      if (activeSnareStopper) activeSnareStopper(now);
+
+      const voiceOut = audioCtx.createGain();
+      voiceOut.gain.setValueAtTime(0.90, now);
+
+      const snareHp = audioCtx.createBiquadFilter();
+      snareHp.type = 'highpass';
+      snareHp.frequency.setValueAtTime(78, now);
+      snareHp.Q.setValueAtTime(0.7, now);
+
+      const snareLowBoost = audioCtx.createBiquadFilter();
+      snareLowBoost.type = 'peaking';
+      snareLowBoost.frequency.setValueAtTime(165, now);
+      snareLowBoost.Q.setValueAtTime(1.0, now);
+      snareLowBoost.gain.setValueAtTime(3.5, now);
+
+      const snareLp = audioCtx.createBiquadFilter();
+      snareLp.type = 'lowpass';
+      snareLp.frequency.setValueAtTime(6400, now);
+
+      const snareWarm = audioCtx.createWaveShaper();
+      snareWarm.curve = snareWarmCurve;
+      snareWarm.oversample = 'none';
+
+      voiceOut.connect(snareHp);
+      snareHp.connect(snareLowBoost);
+      snareLowBoost.connect(snareLp);
+      snareLp.connect(snareWarm);
+      snareWarm.connect(drumPreGain);
+
+      // 1) 묵직한 저음 바디
+      const body = audioCtx.createOscillator();
+      body.type = 'sine';
+      body.frequency.setValueAtTime(255, now);
+      body.frequency.exponentialRampToValueAtTime(152, now + 0.028);
+      body.frequency.exponentialRampToValueAtTime(132, now + 0.14);
+
+      const bodyGain = audioCtx.createGain();
+      bodyGain.gain.setValueAtTime(0.001, now);
+      bodyGain.gain.linearRampToValueAtTime(0.92, now + 0.002);
+      bodyGain.gain.exponentialRampToValueAtTime(0.42, now + 0.062);
+      bodyGain.gain.exponentialRampToValueAtTime(0.001, now + 0.155);
+
+      body.connect(bodyGain);
+      bodyGain.connect(voiceOut);
+      body.start(now);
+      body.stop(now + 0.162);
+
+      // 2) 따뜻한 셸 배음 (림샷과 공통 질감)
       const shell = audioCtx.createOscillator();
       shell.type = 'triangle';
       shell.frequency.setValueAtTime(215, now);
-      shell.frequency.exponentialRampToValueAtTime(84, now + 0.022);
+      shell.frequency.exponentialRampToValueAtTime(158, now + 0.03);
 
       const shellLp = audioCtx.createBiquadFilter();
       shellLp.type = 'lowpass';
-      shellLp.frequency.setValueAtTime(760, now);
+      shellLp.frequency.setValueAtTime(580, now);
 
       const shellGain = audioCtx.createGain();
       shellGain.gain.setValueAtTime(0.001, now);
-      shellGain.gain.linearRampToValueAtTime(0.46, now + 0.0012);
-      shellGain.gain.exponentialRampToValueAtTime(0.001, now + 0.058);
+      shellGain.gain.linearRampToValueAtTime(0.40, now + 0.002);
+      shellGain.gain.exponentialRampToValueAtTime(0.001, now + 0.095);
 
       shell.connect(shellLp);
       shellLp.connect(shellGain);
       shellGain.connect(voiceOut);
       shell.start(now);
-      shell.stop(now + 0.066);
+      shell.stop(now + 0.105);
 
-      // 3) 하드 비터 클릭 (2.8kHz 대역 스냅)
-      const beater = audioCtx.createBufferSource();
-      beater.buffer = noiseBuffer;
-      beater.loop = true;
-
-      const beaterBp = audioCtx.createBiquadFilter();
-      beaterBp.type = 'bandpass';
-      beaterBp.frequency.setValueAtTime(2800, now);
-      beaterBp.Q.setValueAtTime(1.25, now);
-
-      const beaterGain = audioCtx.createGain();
-      beaterGain.gain.setValueAtTime(0.72, now);
-      beaterGain.gain.exponentialRampToValueAtTime(0.001, now + 0.011);
-
-      beater.connect(beaterBp);
-      beaterBp.connect(beaterGain);
-      beaterGain.connect(voiceOut);
-      beater.start(now, Math.random() * 1.2);
-      beater.stop(now + 0.016);
-
-      const clickOsc = audioCtx.createOscillator();
-      clickOsc.type = 'triangle';
-      clickOsc.frequency.setValueAtTime(1480, now);
-      clickOsc.frequency.exponentialRampToValueAtTime(260, now + 0.009);
-
-      const clickGain = audioCtx.createGain();
-      clickGain.gain.setValueAtTime(0.36, now);
-      clickGain.gain.exponentialRampToValueAtTime(0.001, now + 0.01);
-
-      clickOsc.connect(clickGain);
-      clickGain.connect(voiceOut);
-      clickOsc.start(now);
-      clickOsc.stop(now + 0.014);
-
-      activeKickStopper = bindVoiceStopper(kickClip, voiceOut.gain, [body, shell, beater, clickOsc], body, 0.004);
-    }
-
-    /* 9: CRACK SNARE — 저음 뭉침 없이 클랩처럼 날카롭게 갈라지는 브레이크코어 스네어 */
-    else if (type === 'snare') {
-      if (activeSnareStopper) activeSnareStopper(now);
-
-      const voiceOut = audioCtx.createGain();
-      voiceOut.gain.setValueAtTime(0.95, now);
-
-      const cleanHp = audioCtx.createBiquadFilter();
-      cleanHp.type = 'highpass';
-      cleanHp.frequency.setValueAtTime(185, now);
-      cleanHp.Q.setValueAtTime(0.7, now);
-
-      const crackPeak = audioCtx.createBiquadFilter();
-      crackPeak.type = 'peaking';
-      crackPeak.frequency.setValueAtTime(4200, now);
-      crackPeak.Q.setValueAtTime(1.1, now);
-      crackPeak.gain.setValueAtTime(5.2, now);
-
-      const airShelf = audioCtx.createBiquadFilter();
-      airShelf.type = 'highshelf';
-      airShelf.frequency.setValueAtTime(7500, now);
-      airShelf.gain.setValueAtTime(3.0, now);
-
-      const snapClip = audioCtx.createWaveShaper();
-      snapClip.curve = snareSnapCurve;
-      snapClip.oversample = 'none';
-
-      voiceOut.connect(cleanHp);
-      cleanHp.connect(crackPeak);
-      crackPeak.connect(airShelf);
-      airShelf.connect(snapClip);
-      snapClip.connect(drumPreGain);
-
-      // 1) 클랩형 3단 분할 트랜지언트 (0ms · 7.5ms · 15ms 마이크로 플램) + 메인 크랙 테일
-      const clapNoise = audioCtx.createBufferSource();
-      clapNoise.buffer = noiseBuffer;
-      clapNoise.loop = true;
-
-      const clapBp = audioCtx.createBiquadFilter();
-      clapBp.type = 'bandpass';
-      clapBp.frequency.setValueAtTime(2450, now);
-      clapBp.Q.setValueAtTime(0.85, now);
-
-      const clapEnv = audioCtx.createGain();
-      clapEnv.gain.setValueAtTime(0.001, now);
-      // Tap 1 (즉각 어택)
-      clapEnv.gain.linearRampToValueAtTime(0.96, now + 0.001);
-      clapEnv.gain.exponentialRampToValueAtTime(0.11, now + 0.0068);
-      // Tap 2 (1차 갈라짐)
-      clapEnv.gain.linearRampToValueAtTime(1.00, now + 0.0078);
-      clapEnv.gain.exponentialRampToValueAtTime(0.13, now + 0.0142);
-      // Tap 3 (2차 갈라짐 + 날카로운 크랙 테일)
-      clapEnv.gain.linearRampToValueAtTime(1.06, now + 0.0154);
-      clapEnv.gain.exponentialRampToValueAtTime(0.32, now + 0.042);
-      clapEnv.gain.exponentialRampToValueAtTime(0.001, now + 0.128);
-
-      clapNoise.connect(clapBp);
-      clapBp.connect(clapEnv);
-      clapEnv.connect(voiceOut);
-      clapNoise.start(now, Math.random() * 1.2);
-      clapNoise.stop(now + 0.138);
-
-      // 2) 하이 와이어 시즐 (갈라지는 고역 찢어짐 보강)
-      const wireNoise = audioCtx.createBufferSource();
-      wireNoise.buffer = noiseBuffer;
-      wireNoise.loop = true;
+      // 3) 부드러운 와이어 노이즈
+      const wire = audioCtx.createBufferSource();
+      wire.buffer = noiseBuffer;
+      wire.loop = true;
 
       const wireHp = audioCtx.createBiquadFilter();
       wireHp.type = 'highpass';
-      wireHp.frequency.setValueAtTime(3400, now);
+      wireHp.frequency.setValueAtTime(700, now);
 
-      const wireEnv = audioCtx.createGain();
-      wireEnv.gain.setValueAtTime(0.001, now);
-      wireEnv.gain.linearRampToValueAtTime(0.55, now + 0.0015);
-      wireEnv.gain.exponentialRampToValueAtTime(0.10, now + 0.007);
-      wireEnv.gain.linearRampToValueAtTime(0.76, now + 0.0145);
-      wireEnv.gain.exponentialRampToValueAtTime(0.001, now + 0.112);
+      const wireBp = audioCtx.createBiquadFilter();
+      wireBp.type = 'bandpass';
+      wireBp.frequency.setValueAtTime(2000, now);
+      wireBp.Q.setValueAtTime(0.7, now);
 
-      wireNoise.connect(wireHp);
-      wireHp.connect(wireEnv);
-      wireEnv.connect(voiceOut);
-      wireNoise.start(now, Math.random() * 1.2);
-      wireNoise.stop(now + 0.12);
+      const wireGain = audioCtx.createGain();
+      wireGain.gain.setValueAtTime(0.001, now);
+      wireGain.gain.linearRampToValueAtTime(0.56, now + 0.002);
+      wireGain.gain.exponentialRampToValueAtTime(0.22, now + 0.052);
+      wireGain.gain.exponentialRampToValueAtTime(0.001, now + 0.165);
 
-      // 3) 하이튠 피콜로 셸 스냅 (짧고 단단하게, 저음 뭉침 제거)
-      const shellOsc = audioCtx.createOscillator();
-      shellOsc.type = 'triangle';
-      shellOsc.frequency.setValueAtTime(485, now + 0.006);
-      shellOsc.frequency.exponentialRampToValueAtTime(242, now + 0.026);
-      shellOsc.frequency.exponentialRampToValueAtTime(215, now + 0.052);
+      wire.connect(wireHp);
+      wireHp.connect(wireBp);
+      wireBp.connect(wireGain);
+      wireGain.connect(voiceOut);
+      wire.start(now, Math.random() * 1.2);
+      wire.stop(now + 0.175);
 
-      const shellGain = audioCtx.createGain();
-      shellGain.gain.setValueAtTime(0.0001, now);
-      shellGain.gain.setValueAtTime(0.001, now + 0.0055);
-      shellGain.gain.linearRampToValueAtTime(0.56, now + 0.007);
-      shellGain.gain.exponentialRampToValueAtTime(0.001, now + 0.054);
-
-      shellOsc.connect(shellGain);
-      shellGain.connect(voiceOut);
-      shellOsc.start(now + 0.005);
-      shellOsc.stop(now + 0.062);
-
-      // 4) 짧은 림샷 메탈 핑
-      const rimOsc = audioCtx.createOscillator();
-      rimOsc.type = 'sine';
-      rimOsc.frequency.setValueAtTime(760, now);
-      rimOsc.frequency.exponentialRampToValueAtTime(620, now + 0.022);
-
-      const rimGain = audioCtx.createGain();
-      rimGain.gain.setValueAtTime(0.24, now);
-      rimGain.gain.exponentialRampToValueAtTime(0.001, now + 0.026);
-
-      rimOsc.connect(rimGain);
-      rimGain.connect(voiceOut);
-      rimOsc.start(now);
-      rimOsc.stop(now + 0.032);
-
-      activeSnareStopper = bindVoiceStopper(snapClip, voiceOut.gain, [clapNoise, wireNoise, shellOsc, rimOsc], clapNoise, 0.005);
+      activeSnareStopper = bindVoiceStopper(snareWarm, voiceOut.gain, [body, shell, wire], wire, 0.006);
     }
 
-    /* 0: FM PERC (기존 사운드 유지) */
-    else if (type === 'perc') {
+    /* 0: RIMSHOT — 스네어(~156Hz)의 2·3배음(312Hz·468Hz)과 와이어 공명을 공유하는 세트 림샷 */
+    else if (type === 'rimshot') {
+      if (activeRimStopper) activeRimStopper(now);
+
       const voiceOut = audioCtx.createGain();
-      voiceOut.gain.setValueAtTime(0.84, now);
-      voiceOut.connect(drumPreGain);
+      voiceOut.gain.setValueAtTime(0.88, now);
 
-      const carrier = audioCtx.createOscillator();
-      carrier.type = 'sine';
-      carrier.frequency.setValueAtTime(790, now);
-      carrier.frequency.exponentialRampToValueAtTime(265, now + 0.045);
+      const rimHp = audioCtx.createBiquadFilter();
+      rimHp.type = 'highpass';
+      rimHp.frequency.setValueAtTime(115, now);
 
-      const mod = audioCtx.createOscillator();
-      mod.type = 'triangle';
-      mod.frequency.setValueAtTime(1210, now);
-      mod.frequency.exponentialRampToValueAtTime(530, now + 0.036);
+      const rimLp = audioCtx.createBiquadFilter();
+      rimLp.type = 'lowpass';
+      rimLp.frequency.setValueAtTime(6200, now);
 
-      const modGain = audioCtx.createGain();
-      modGain.gain.setValueAtTime(980, now);
-      modGain.gain.exponentialRampToValueAtTime(1, now + 0.034);
+      const rimWarm = audioCtx.createWaveShaper();
+      rimWarm.curve = snareWarmCurve;
+      rimWarm.oversample = 'none';
 
-      const bodyGain = audioCtx.createGain();
-      bodyGain.gain.setValueAtTime(0.001, now);
-      bodyGain.gain.linearRampToValueAtTime(0.68, now + 0.0012);
-      bodyGain.gain.exponentialRampToValueAtTime(0.001, now + 0.095);
+      voiceOut.connect(rimHp);
+      rimHp.connect(rimLp);
+      rimLp.connect(rimWarm);
+      rimWarm.connect(drumPreGain);
 
-      mod.connect(modGain);
-      modGain.connect(carrier.frequency);
-      carrier.connect(bodyGain);
-      bodyGain.connect(voiceOut);
+      // 1) 우디 림 노크 (스네어 기본음의 2배음 312Hz)
+      const knock = audioCtx.createOscillator();
+      knock.type = 'sine';
+      knock.frequency.setValueAtTime(420, now);
+      knock.frequency.exponentialRampToValueAtTime(312, now + 0.015);
 
-      carrier.start(now);
-      mod.start(now);
-      carrier.stop(now + 0.11);
-      mod.stop(now + 0.05);
+      const knockGain = audioCtx.createGain();
+      knockGain.gain.setValueAtTime(0.001, now);
+      knockGain.gain.linearRampToValueAtTime(0.82, now + 0.001);
+      knockGain.gain.exponentialRampToValueAtTime(0.001, now + 0.048);
 
-      const clangHp = audioCtx.createBiquadFilter();
-      clangHp.type = 'bandpass';
-      clangHp.frequency.setValueAtTime(2150, now);
-      clangHp.Q.setValueAtTime(1.8, now);
+      knock.connect(knockGain);
+      knockGain.connect(voiceOut);
+      knock.start(now);
+      knock.stop(now + 0.056);
 
-      const clangGain = audioCtx.createGain();
-      clangGain.gain.setValueAtTime(0.28, now);
-      clangGain.gain.exponentialRampToValueAtTime(0.001, now + 0.048);
+      // 2) 같은 셸의 3배음 공명 (468Hz)
+      const shellHarm = audioCtx.createOscillator();
+      shellHarm.type = 'triangle';
+      shellHarm.frequency.setValueAtTime(510, now);
+      shellHarm.frequency.exponentialRampToValueAtTime(468, now + 0.018);
 
-      [1610, 2430].forEach(freq => {
-        const osc = audioCtx.createOscillator();
-        osc.type = 'square';
-        osc.frequency.setValueAtTime(freq, now);
-        osc.connect(clangHp);
-        osc.start(now);
-        osc.stop(now + 0.055);
-      });
-      clangHp.connect(clangGain);
-      clangGain.connect(voiceOut);
+      const shellLp = audioCtx.createBiquadFilter();
+      shellLp.type = 'lowpass';
+      shellLp.frequency.setValueAtTime(1800, now);
 
-      const stick = audioCtx.createBufferSource();
-      stick.buffer = noiseBuffer;
+      const shellGain = audioCtx.createGain();
+      shellGain.gain.setValueAtTime(0.001, now);
+      shellGain.gain.linearRampToValueAtTime(0.36, now + 0.001);
+      shellGain.gain.exponentialRampToValueAtTime(0.001, now + 0.036);
 
-      const stickBp = audioCtx.createBiquadFilter();
-      stickBp.type = 'bandpass';
-      stickBp.frequency.setValueAtTime(3050, now);
-      stickBp.Q.setValueAtTime(2.5, now);
+      shellHarm.connect(shellLp);
+      shellLp.connect(shellGain);
+      shellGain.connect(voiceOut);
+      shellHarm.start(now);
+      shellHarm.stop(now + 0.044);
 
-      const stickGain = audioCtx.createGain();
-      stickGain.gain.setValueAtTime(0.55, now);
-      stickGain.gain.exponentialRampToValueAtTime(0.001, now + 0.022);
+      // 3) 짧은 스틱 크랙 (스네어 와이어 대역과 동일한 2.2kHz)
+      const crack = audioCtx.createBufferSource();
+      crack.buffer = noiseBuffer;
+      crack.loop = true;
 
-      stick.connect(stickBp);
-      stickBp.connect(stickGain);
-      stickGain.connect(voiceOut);
-      stick.start(now);
-      stick.stop(now + 0.028);
+      const crackBp = audioCtx.createBiquadFilter();
+      crackBp.type = 'bandpass';
+      crackBp.frequency.setValueAtTime(2200, now);
+      crackBp.Q.setValueAtTime(1.45, now);
 
-      carrier.onended = () => {
-        try { voiceOut.disconnect(); } catch (e) {}
-      };
+      const crackGain = audioCtx.createGain();
+      crackGain.gain.setValueAtTime(0.001, now);
+      crackGain.gain.linearRampToValueAtTime(0.65, now + 0.001);
+      crackGain.gain.exponentialRampToValueAtTime(0.001, now + 0.024);
+
+      crack.connect(crackBp);
+      crackBp.connect(crackGain);
+      crackGain.connect(voiceOut);
+      crack.start(now, Math.random() * 1.2);
+      crack.stop(now + 0.03);
+
+      // 4) 미세한 스네어 와이어 공명
+      const sympWire = audioCtx.createBufferSource();
+      sympWire.buffer = noiseBuffer;
+      sympWire.loop = true;
+
+      const sympHp = audioCtx.createBiquadFilter();
+      sympHp.type = 'highpass';
+      sympHp.frequency.setValueAtTime(1100, now);
+
+      const sympLp = audioCtx.createBiquadFilter();
+      sympLp.type = 'lowpass';
+      sympLp.frequency.setValueAtTime(5000, now);
+
+      const sympGain = audioCtx.createGain();
+      sympGain.gain.setValueAtTime(0.001, now);
+      sympGain.gain.linearRampToValueAtTime(0.15, now + 0.002);
+      sympGain.gain.exponentialRampToValueAtTime(0.001, now + 0.052);
+
+      sympWire.connect(sympHp);
+      sympHp.connect(sympLp);
+      sympLp.connect(sympGain);
+      sympGain.connect(voiceOut);
+      sympWire.start(now, Math.random() * 1.2);
+      sympWire.stop(now + 0.064);
+
+      activeRimStopper = bindVoiceStopper(rimWarm, voiceOut.gain, [knock, shellHarm, crack, sympWire], sympWire, 0.004);
     }
 
     flashElement(drumPadEls[type], 'hit', 95);
