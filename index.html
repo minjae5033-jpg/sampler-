@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>WASD SAMPLER MK-II // ANALOG FX RACK</title>
+  <title>WASD SAMPLER MK-II // DRUMS & ANALOG FX RACK</title>
   <style>
     :root {
       --bg-void: #191d20;
@@ -250,9 +250,9 @@
       display: block;
       width: 100%;
     }
-    #visualizerCanvas { height: 118px; }
-    #meterCanvas { height: 118px; width: 22px; }
-    #waveformCanvas { height: 144px; cursor: ew-resize; }
+    #visualizerCanvas { height: 112px; }
+    #meterCanvas { height: 112px; width: 22px; }
+    #waveformCanvas { height: 136px; cursor: ew-resize; }
 
     /* 모드 바 */
     .mode-strip {
@@ -274,26 +274,26 @@
 
     /* 하단 FPC 스타일 WASD 샘플러 패드 */
     .pad-area {
-      flex: 1;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 18px;
-      padding: 14px 16px;
+      gap: 16px;
+      padding: 12px 14px;
       background: var(--panel-alt);
+      border-bottom: 1px solid var(--bevel-dark);
     }
 
     .dpad-housing {
       background: #22272b;
       border: 1px solid #14171a;
       box-shadow: inset 0 1px 4px rgba(0,0,0,0.65), 0 1px 0 #3c444c;
-      padding: 10px;
+      padding: 8px;
     }
     .dpad-grid {
       display: grid;
-      grid-template-columns: repeat(3, 94px);
-      grid-template-rows: repeat(2, 78px);
+      grid-template-columns: repeat(3, 90px);
+      grid-template-rows: repeat(2, 72px);
       gap: 6px;
     }
     .pad {
@@ -304,7 +304,7 @@
       flex-direction: column;
       align-items: center;
       justify-content: space-between;
-      padding: 6px 6px 8px;
+      padding: 6px 6px 7px;
       cursor: pointer;
       position: relative;
       border-radius: 1px;
@@ -324,7 +324,7 @@
     }
     .pad .key-cap {
       font-family: var(--mono);
-      font-size: 18px;
+      font-size: 17px;
       font-weight: 700;
       color: #cfd7de;
       line-height: 1;
@@ -335,7 +335,7 @@
       color: #84909b;
       background: #1a1e22;
       border: 1px solid #262c32;
-      padding: 2px 5px;
+      padding: 2px 4px;
       width: 100%;
       text-align: center;
     }
@@ -359,14 +359,14 @@
       min-width: 220px;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 8px;
     }
 
     .choke-switch {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 8px 10px;
+      padding: 7px 10px;
       background: #23282d;
       border: 1px solid #16191c;
       box-shadow: inset 0 1px 0 #373f47;
@@ -392,10 +392,10 @@
     .key-legend {
       background: #23282d;
       border: 1px solid #16191c;
-      padding: 9px 10px;
+      padding: 8px 10px;
       font-size: 11px;
       color: #939fa9;
-      line-height: 1.75;
+      line-height: 1.72;
     }
     .key-legend kbd {
       display: inline-block;
@@ -407,6 +407,108 @@
       box-shadow: inset 0 1px 0 #4f5962;
       padding: 0 5px;
       margin-right: 3px;
+    }
+
+    /* 04 // 드럼패드 모듈 (7, 8, 9, 0) */
+    .drum-area {
+      flex: 1;
+      padding: 12px 14px;
+      background: var(--panel);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .drum-housing {
+      background: #22272b;
+      border: 1px solid #14171a;
+      box-shadow: inset 0 1px 4px rgba(0,0,0,0.65), 0 1px 0 #3c444c;
+      padding: 8px;
+    }
+    .drum-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+    @media (max-width: 560px) {
+      .drum-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    .drum-pad {
+      background: linear-gradient(180deg, #3c434a 0%, #2d3339 100%);
+      border: 1px solid #15181b;
+      box-shadow: inset 0 1px 0 #525b64, 0 2px 3px rgba(0,0,0,0.45);
+      padding: 7px 8px 9px;
+      min-height: 76px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      cursor: pointer;
+      border-radius: 1px;
+      transition: transform 0.04s, background 0.04s;
+    }
+    .drum-pad::before {
+      content: "";
+      width: 100%;
+      height: 3px;
+      background: var(--drum-color);
+      opacity: 0.45;
+      transition: opacity 0.05s, box-shadow 0.05s;
+    }
+    .drum-pad-mid {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin: 6px 0 4px;
+    }
+    .drum-key {
+      font-family: var(--mono);
+      font-size: 16px;
+      font-weight: 700;
+      color: #e4ebf1;
+      background: #1b2024;
+      border: 1px solid #2b3239;
+      padding: 1px 7px;
+    }
+    .drum-tag {
+      font-family: var(--mono);
+      font-size: 9px;
+      color: #828e99;
+      letter-spacing: 0.6px;
+    }
+    .drum-name {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.7px;
+      color: #c5cfd8;
+      text-transform: uppercase;
+    }
+    .drum-pad.hit {
+      background: #48525b;
+      transform: translateY(1px);
+      box-shadow: inset 0 0 0 1px var(--drum-color), 0 0 12px rgba(0,0,0,0.5);
+    }
+    .drum-pad.hit::before {
+      opacity: 1;
+      box-shadow: 0 0 8px var(--drum-color);
+    }
+    .drum-pad.hit .drum-key {
+      color: #111417;
+      background: var(--drum-color);
+      border-color: var(--drum-color);
+    }
+    .drum-pad.hit .drum-name {
+      color: #ffffff;
+    }
+
+    .drum-hh   { --drum-color: var(--fl-cyan); }
+    .drum-kick { --drum-color: var(--fl-red); }
+    .drum-snr  { --drum-color: var(--fl-orange); }
+    .drum-perc { --drum-color: var(--fl-green); }
+
+    .mini-range {
+      width: 72px;
+      height: 4px;
+      accent-color: var(--fl-orange);
+      cursor: pointer;
     }
 
     /* 우측: FX 랙 (FL 믹서 이펙트 슬롯 스타일) */
@@ -542,7 +644,7 @@
       <div class="brand">
         <div class="brand-led"></div>
         <div class="brand-title">WASD SAMPLER</div>
-        <div class="brand-sub">MK-II // 4-CH</div>
+        <div class="brand-sub">MK-II // SAMPLER + DRUMS</div>
       </div>
 
       <div class="transport-group">
@@ -556,13 +658,13 @@
       <div class="lcd-readout">
         <span id="currentTimeDisplay" class="lcd-time">00:00.00</span>
         <span id="durationDisplay" class="lcd-dur">/ 00:00.00</span>
-        <span id="statusText" class="lcd-status">NO SAMPLE LOADED</span>
+        <span id="statusText" class="lcd-status">READY (DRUMS 7-8-9-0 ACTIVE)</span>
       </div>
     </div>
 
     <!-- 메인 작업 영역 -->
     <div class="workspace">
-      <!-- 좌측: 비주얼라이저 + 파형 + WASD 패드 -->
+      <!-- 좌측: 비주얼라이저 + 파형 + WASD 패드 + 드럼 패드 -->
       <div class="col-left">
         <!-- 1. 실시간 스펙트럼 / 오실로스코프 -->
         <div class="section-header">
@@ -645,10 +747,55 @@
             </label>
 
             <div class="key-legend">
-              <div><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 샘플 지정(SET) / 연주(PLAY)</div>
-              <div><kbd>←</kbd><kbd>→</kbd> 타임바 이동 &nbsp; <kbd>Shift</kbd>+<kbd>←/→</kbd> 0.01초 초미세</div>
-              <div><kbd>Ctrl</kbd>+<kbd>←/→</kbd> 1초 이동 &nbsp; <kbd>Tab</kbd> SET ↔ PLAY 전환</div>
-              <div><kbd>Shift</kbd>+<kbd>WASD</kbd> 즉시 덮어쓰기 &nbsp; <kbd>Space</kbd> 재생 &nbsp; <kbd>Esc</kbd> 정지</div>
+              <div><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 샘플 지정(SET) / 연주(PLAY) &nbsp; <kbd>7</kbd><kbd>8</kbd><kbd>9</kbd><kbd>0</kbd> 드럼패드</div>
+              <div><kbd>←</kbd><kbd>→</kbd> 타임바 이동 &nbsp; <kbd>Shift</kbd>+<kbd>←/→</kbd> 0.01초 &nbsp; <kbd>Ctrl</kbd>+<kbd>←/→</kbd> 1초</div>
+              <div><kbd>Tab</kbd> SET↔PLAY &nbsp; <kbd>Shift</kbd>+<kbd>WASD</kbd> 덮어쓰기 &nbsp; <kbd>Space</kbd> 재생 &nbsp; <kbd>Esc</kbd> 정지</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5. SYNTH DRUM PADS (7, 8, 9, 0) -->
+        <div class="section-header">
+          <span>04 // SYNTH DRUM PADS [7 8 9 0]</span>
+          <div class="header-controls">
+            <span class="hint">VOL</span>
+            <input type="range" id="drumVolSlider" class="mini-range" min="0" max="1.2" step="0.02" value="0.9" title="드럼 볼륨" />
+            <button id="btnDrumFx" class="hw-btn" style="padding: 2px 7px; font-size: 9px;" title="드럼 소리를 우측 FX 랙으로 통과시키기">
+              <span class="led"></span>DRUM → FX
+            </button>
+          </div>
+        </div>
+        <div class="drum-area">
+          <div class="drum-housing">
+            <div class="drum-grid">
+              <div class="drum-pad drum-hh" data-drum="hihat">
+                <div class="drum-pad-mid">
+                  <span class="drum-key">7</span>
+                  <span class="drum-tag">CH-01</span>
+                </div>
+                <div class="drum-name">CLOSED HH</div>
+              </div>
+              <div class="drum-pad drum-kick" data-drum="kick">
+                <div class="drum-pad-mid">
+                  <span class="drum-key">8</span>
+                  <span class="drum-tag">CH-02</span>
+                </div>
+                <div class="drum-name">KICK</div>
+              </div>
+              <div class="drum-pad drum-snr" data-drum="snare">
+                <div class="drum-pad-mid">
+                  <span class="drum-key">9</span>
+                  <span class="drum-tag">CH-03</span>
+                </div>
+                <div class="drum-name">SNARE</div>
+              </div>
+              <div class="drum-pad drum-perc" data-drum="perc">
+                <div class="drum-pad-mid">
+                  <span class="drum-key">0</span>
+                  <span class="drum-tag">CH-04</span>
+                </div>
+                <div class="drum-name">PERCUSSION</div>
+              </div>
             </div>
           </div>
         </div>
@@ -799,6 +946,7 @@
   // ====== 상태 변수 ======
   let audioCtx = null;
   let audioBuffer = null;
+  let noiseBuffer = null;
   let mode = 'SET'; // 'SET' | 'PLAY'
   let playbackRate = 1.0;
 
@@ -807,6 +955,11 @@
   let playheadPos = 0;
   let lastFrameTime = performance.now();
   let isScrubbingWave = false;
+
+  // 드럼 라우팅 상태
+  let drumToFx = false;
+  let drumVolume = 0.9;
+  let activeHiHatStopper = null;
 
   const fxEnabled = {
     filter: true,
@@ -849,8 +1002,26 @@
     KeyD: 'D'
   };
 
+  // 숫자키 7890 -> 드럼 매핑 (상단 숫자키 & 넘패드 지원)
+  const drumKeyMap = {
+    Digit7: 'hihat',
+    Numpad7: 'hihat',
+    Digit8: 'kick',
+    Numpad8: 'kick',
+    Digit9: 'snare',
+    Numpad9: 'snare',
+    Digit0: 'perc',
+    Numpad0: 'perc'
+  };
+  const drumDisplayNames = {
+    hihat: '7: CLOSED HI-HAT',
+    kick: '8: KICK',
+    snare: '9: SNARE',
+    perc: '0: PERCUSSION'
+  };
+
   // Web Audio 노드
-  let inputGain, filterNode, distortionNode, dryGain;
+  let inputGain, drumBus, filterNode, distortionNode, dryGain;
   let delayNode, delayFeedback, delayWetGain;
   let reverbNode, reverbWetGain;
   let masterGain, analyser;
@@ -868,6 +1039,8 @@
   const btnAutoSlice = document.getElementById('btnAutoSlice');
   const btnModeSet = document.getElementById('btnModeSet');
   const btnModePlay = document.getElementById('btnModePlay');
+  const btnDrumFx = document.getElementById('btnDrumFx');
+  const drumVolSlider = document.getElementById('drumVolSlider');
   const modeDesc = document.getElementById('modeDesc');
   const statusText = document.getElementById('statusText');
   const chkChoke = document.getElementById('chkChoke');
@@ -1006,6 +1179,9 @@
     audioCtx = new (window.AudioContext || window.webkitAudioContext)();
 
     inputGain = audioCtx.createGain();
+    drumBus = audioCtx.createGain();
+    drumBus.gain.value = drumVolume;
+
     filterNode = audioCtx.createBiquadFilter();
     distortionNode = audioCtx.createWaveShaper();
     distortionNode.oversample = '4x';
@@ -1026,6 +1202,7 @@
     analyser.fftSize = 256;
     analyser.smoothingTimeConstant = 0.78;
 
+    // 샘플러 입력 -> FX 체인 -> 마스터
     inputGain.connect(filterNode);
     filterNode.connect(distortionNode);
 
@@ -1042,10 +1219,36 @@
     reverbNode.connect(reverbWetGain);
     reverbWetGain.connect(masterGain);
 
+    // 드럼 버스 초기 연결
+    connectDrumBus();
+
     masterGain.connect(analyser);
     analyser.connect(audioCtx.destination);
 
+    // 드럼 신스용 화이트 노이즈 버퍼 사전 생성
+    noiseBuffer = createNoiseBuffer();
+
     applyAllFxParams();
+  }
+
+  function connectDrumBus() {
+    if (!drumBus) return;
+    try { drumBus.disconnect(); } catch (e) {}
+    if (drumToFx) {
+      drumBus.connect(inputGain);
+    } else {
+      drumBus.connect(masterGain);
+    }
+  }
+
+  function createNoiseBuffer() {
+    const length = audioCtx.sampleRate;
+    const buffer = audioCtx.createBuffer(1, length, audioCtx.sampleRate);
+    const data = buffer.getChannelData(0);
+    for (let i = 0; i < length; i++) {
+      data[i] = Math.random() * 2 - 1;
+    }
+    return buffer;
   }
 
   function createReverbIR(duration) {
@@ -1106,6 +1309,234 @@
 
     masterGain.gain.setTargetAtTime(fxState.volume, now, 0.02);
   }
+
+  // ====== 아날로그 드럼 신시사이저 (7: Closed HH, 8: Kick, 9: Snare, 0: Perc) ======
+  function triggerDrum(type) {
+    initAudio();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+
+    const now = audioCtx.currentTime;
+
+    if (type === 'hihat') {
+      // 이전 클로스드 하이햇 초크
+      if (activeHiHatStopper) {
+        try { activeHiHatStopper(now); } catch (e) {}
+      }
+      // 화이트 노이즈 하이패스 + 밴드패스
+      const noise = audioCtx.createBufferSource();
+      noise.buffer = noiseBuffer;
+
+      const hp = audioCtx.createBiquadFilter();
+      hp.type = 'highpass';
+      hp.frequency.setValueAtTime(7200, now);
+
+      const bp = audioCtx.createBiquadFilter();
+      bp.type = 'bandpass';
+      bp.frequency.setValueAtTime(10800, now);
+      bp.Q.setValueAtTime(0.9, now);
+
+      const gain = audioCtx.createGain();
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.linearRampToValueAtTime(0.62, now + 0.002);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.055);
+
+      noise.connect(hp);
+      hp.connect(bp);
+      bp.connect(gain);
+      gain.connect(drumBus);
+
+      // 금속성 배음 추가 (TR-808 느낌)
+      const ratios = [2.0, 3.12, 4.17];
+      const oscs = [];
+      const metalGain = audioCtx.createGain();
+      metalGain.gain.setValueAtTime(0.09, now);
+      metalGain.gain.exponentialRampToValueAtTime(0.001, now + 0.042);
+
+      const metalHp = audioCtx.createBiquadFilter();
+      metalHp.type = 'highpass';
+      metalHp.frequency.setValueAtTime(8500, now);
+
+      ratios.forEach(r => {
+        const osc = audioCtx.createOscillator();
+        osc.type = 'square';
+        osc.frequency.setValueAtTime(320 * r, now);
+        osc.connect(metalHp);
+        osc.start(now);
+        osc.stop(now + 0.05);
+        oscs.push(osc);
+      });
+      metalHp.connect(metalGain);
+      metalGain.connect(drumBus);
+
+      noise.start(now);
+      noise.stop(now + 0.065);
+
+      activeHiHatStopper = (t) => {
+        gain.gain.cancelScheduledValues(t);
+        gain.gain.setValueAtTime(0.0001, t);
+        metalGain.gain.cancelScheduledValues(t);
+        metalGain.gain.setValueAtTime(0.0001, t);
+      };
+    }
+
+    else if (type === 'kick') {
+      // 메인 저음 바디 (Sine 피치 드롭)
+      const osc = audioCtx.createOscillator();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(155, now);
+      osc.frequency.exponentialRampToValueAtTime(48, now + 0.045);
+      osc.frequency.exponentialRampToValueAtTime(32, now + 0.28);
+
+      const gain = audioCtx.createGain();
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.linearRampToValueAtTime(1.0, now + 0.003);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.34);
+
+      osc.connect(gain);
+      gain.connect(drumBus);
+      osc.start(now);
+      osc.stop(now + 0.36);
+
+      // 어택 펀치 클릭 레이어
+      const clickOsc = audioCtx.createOscillator();
+      clickOsc.type = 'triangle';
+      clickOsc.frequency.setValueAtTime(340, now);
+      clickOsc.frequency.exponentialRampToValueAtTime(85, now + 0.018);
+
+      const clickGain = audioCtx.createGain();
+      clickGain.gain.setValueAtTime(0.38, now);
+      clickGain.gain.exponentialRampToValueAtTime(0.001, now + 0.022);
+
+      clickOsc.connect(clickGain);
+      clickGain.connect(drumBus);
+      clickOsc.start(now);
+      clickOsc.stop(now + 0.028);
+    }
+
+    else if (type === 'snare') {
+      // 스네어 와이어 노이즈
+      const noise = audioCtx.createBufferSource();
+      noise.buffer = noiseBuffer;
+
+      const hp = audioCtx.createBiquadFilter();
+      hp.type = 'highpass';
+      hp.frequency.setValueAtTime(1350, now);
+
+      const noiseGain = audioCtx.createGain();
+      noiseGain.gain.setValueAtTime(0.001, now);
+      noiseGain.gain.linearRampToValueAtTime(0.75, now + 0.002);
+      noiseGain.gain.exponentialRampToValueAtTime(0.001, now + 0.17);
+
+      noise.connect(hp);
+      hp.connect(noiseGain);
+      noiseGain.connect(drumBus);
+      noise.start(now);
+      noise.stop(now + 0.19);
+
+      // 스네어 통 울림 (Triangle 바디)
+      const bodyOsc = audioCtx.createOscillator();
+      bodyOsc.type = 'triangle';
+      bodyOsc.frequency.setValueAtTime(220, now);
+      bodyOsc.frequency.exponentialRampToValueAtTime(118, now + 0.065);
+
+      const bodyGain = audioCtx.createGain();
+      bodyGain.gain.setValueAtTime(0.68, now);
+      bodyGain.gain.exponentialRampToValueAtTime(0.001, now + 0.125);
+
+      bodyOsc.connect(bodyGain);
+      bodyGain.connect(drumBus);
+      bodyOsc.start(now);
+      bodyOsc.stop(now + 0.14);
+    }
+
+    else if (type === 'perc') {
+      // 우드/림/봉고 스타일 타격 퍼커션
+      const osc1 = audioCtx.createOscillator();
+      osc1.type = 'triangle';
+      osc1.frequency.setValueAtTime(590, now);
+      osc1.frequency.exponentialRampToValueAtTime(265, now + 0.048);
+
+      const gain1 = audioCtx.createGain();
+      gain1.gain.setValueAtTime(0.001, now);
+      gain1.gain.linearRampToValueAtTime(0.62, now + 0.002);
+      gain1.gain.exponentialRampToValueAtTime(0.001, now + 0.115);
+
+      osc1.connect(gain1);
+      gain1.connect(drumBus);
+      osc1.start(now);
+      osc1.stop(now + 0.13);
+
+      // 배음 공명 (림샷 느낌)
+      const osc2 = audioCtx.createOscillator();
+      osc2.type = 'sine';
+      osc2.frequency.setValueAtTime(1240, now);
+      osc2.frequency.exponentialRampToValueAtTime(760, now + 0.025);
+
+      const gain2 = audioCtx.createGain();
+      gain2.gain.setValueAtTime(0.30, now);
+      gain2.gain.exponentialRampToValueAtTime(0.001, now + 0.042);
+
+      osc2.connect(gain2);
+      gain2.connect(drumBus);
+      osc2.start(now);
+      osc2.stop(now + 0.05);
+
+      // 짧은 스틱 어택 노이즈
+      const stick = audioCtx.createBufferSource();
+      stick.buffer = noiseBuffer;
+      const bp = audioCtx.createBiquadFilter();
+      bp.type = 'bandpass';
+      bp.frequency.setValueAtTime(2600, now);
+      bp.Q.setValueAtTime(2.8, now);
+
+      const stickGain = audioCtx.createGain();
+      stickGain.gain.setValueAtTime(0.45, now);
+      stickGain.gain.exponentialRampToValueAtTime(0.001, now + 0.022);
+
+      stick.connect(bp);
+      bp.connect(stickGain);
+      stickGain.connect(drumBus);
+      stick.start(now);
+      stick.stop(now + 0.03);
+    }
+
+    flashDrumPad(type);
+    statusText.textContent = `DRUM // ${drumDisplayNames[type]}`;
+  }
+
+  function flashDrumPad(type) {
+    const pad = document.querySelector(`.drum-pad[data-drum="${type}"]`);
+    if (!pad) return;
+    pad.classList.remove('hit');
+    void pad.offsetWidth; // 연속 타격 시 애니메이션 리트리거
+    pad.classList.add('hit');
+    clearTimeout(pad._hitTimer);
+    pad._hitTimer = setTimeout(() => pad.classList.remove('hit'), 115);
+  }
+
+  // 드럼 UI 이벤트
+  document.querySelectorAll('.drum-pad').forEach(pad => {
+    pad.addEventListener('pointerdown', (e) => {
+      e.preventDefault();
+      triggerDrum(pad.dataset.drum);
+    });
+  });
+
+  btnDrumFx.addEventListener('click', () => {
+    drumToFx = !drumToFx;
+    btnDrumFx.classList.toggle('active-green', drumToFx);
+    connectDrumBus();
+    statusText.textContent = drumToFx ? 'DRUM ROUTE: FX RACK' : 'DRUM ROUTE: CLEAN MASTER';
+    btnDrumFx.blur();
+  });
+
+  drumVolSlider.addEventListener('input', () => {
+    drumVolume = parseFloat(drumVolSlider.value);
+    if (drumBus && audioCtx) {
+      drumBus.gain.setTargetAtTime(drumVolume, audioCtx.currentTime, 0.015);
+    }
+  });
+  drumVolSlider.addEventListener('change', () => drumVolSlider.blur());
 
   // ====== 노브 초기화 ======
   createKnob('knob-filterFreq', {
@@ -1196,7 +1627,6 @@
     }
   });
 
-  // 셀렉트 변경 후 포커스 해제 (방향키/스페이스바 간섭 방지)
   filterTypeSelect.addEventListener('change', () => {
     fxState.filterType = filterTypeSelect.value;
     applyAllFxParams();
@@ -1342,8 +1772,8 @@
     }
   }
 
-  btnPlayPause.addEventListener('click', togglePlayPause);
-  btnStop.addEventListener('click', stopAll);
+  btnPlayPause.addEventListener('click', () => { togglePlayPause(); btnPlayPause.blur(); });
+  btnStop.addEventListener('click', () => { stopAll(); btnStop.blur(); });
 
   btnAutoSlice.addEventListener('click', () => {
     if (!audioBuffer) return;
@@ -1354,6 +1784,7 @@
     setCuePoint('KeyD', d * 0.75);
     setMode('PLAY');
     statusText.textContent = 'AUTO 4-SLICE APPLIED';
+    btnAutoSlice.blur();
   });
 
   chkChoke.addEventListener('change', () => {
@@ -1373,8 +1804,8 @@
       modeDesc.innerHTML = '<strong style="color:var(--fl-green)">W A S D</strong>를 누르면 지정된 구간부터 즉시 재생됩니다.';
     }
   }
-  btnModeSet.addEventListener('click', () => setMode('SET'));
-  btnModePlay.addEventListener('click', () => setMode('PLAY'));
+  btnModeSet.addEventListener('click', () => { setMode('SET'); btnModeSet.blur(); });
+  btnModePlay.addEventListener('click', () => { setMode('PLAY'); btnModePlay.blur(); });
 
   // ====== WASD 큐 지정 & 트리거 ======
   function setCuePoint(key, timeSec) {
@@ -1424,14 +1855,20 @@
     if (e.code === 'ArrowLeft' || e.code === 'ArrowRight') {
       if (!audioBuffer) return;
       let step = parseFloat(nudgeStepSelect.value) || 0.05;
-      if (e.shiftKey) step = 0.01;        // Shift: 초미세 10ms
-      else if (e.ctrlKey || e.metaKey) step = 1.00; // Ctrl/Cmd: 1초 이동
+      if (e.shiftKey) step = 0.01;
+      else if (e.ctrlKey || e.metaKey) step = 1.00;
       nudgePlayhead(e.code === 'ArrowLeft' ? -step : step);
       return;
     }
 
     // 나머지 키는 중복 입력 방지
     if (e.repeat) return;
+
+    // 드럼패드 (7: 하이햇, 8: 킥, 9: 스네어, 0: 퍼커션)
+    if (drumKeyMap[e.code]) {
+      triggerDrum(drumKeyMap[e.code]);
+      return;
+    }
 
     if (e.code === 'Space') {
       togglePlayPause();
@@ -1446,7 +1883,10 @@
 
   // 화면 WASD 패드 클릭 지원
   document.querySelectorAll('.pad').forEach(pad => {
-    pad.addEventListener('mousedown', () => handlePadAction(pad.dataset.key, false));
+    pad.addEventListener('pointerdown', (e) => {
+      e.preventDefault();
+      handlePadAction(pad.dataset.key, false);
+    });
   });
 
   // ====== 파형 클릭·드래그 및 휠로 타임바 미세 조절 ======
@@ -1537,7 +1977,7 @@
       waveCtx.fillStyle = '#4e5b66';
       waveCtx.font = '11px monospace';
       waveCtx.textAlign = 'center';
-      waveCtx.fillText('LOAD AN MP3 FILE TO DISPLAY WAVEFORM', w / 2, h / 2 + 4);
+      waveCtx.fillText('LOAD AN MP3 FILE TO DISPLAY WAVEFORM (OR JAM WITH DRUMS 7 8 9 0)', w / 2, h / 2 + 4);
       return;
     }
 
